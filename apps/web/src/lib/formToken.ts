@@ -30,8 +30,11 @@ function resolveSecret(): Buffer {
     process.env.LOG_HASH_SALT
   if (derived) return createHash('sha256').update(`form-token:derived:${derived}`).digest()
 
-  // Last resort: per-process key. Tokens fail across instances or restarts.
-  return randomBytes(32)
+  // Last resort: one random key per process, shared by every route bundle that
+  // includes this module. Tokens fail across replicas or restarts.
+  const store = globalThis as typeof globalThis & { __velkorFormTokenKey?: Buffer }
+  store.__velkorFormTokenKey ??= randomBytes(32)
+  return store.__velkorFormTokenKey
 }
 
 const SECRET = resolveSecret()
