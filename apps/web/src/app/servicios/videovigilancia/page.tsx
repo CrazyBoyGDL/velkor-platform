@@ -190,7 +190,7 @@ export default function VideovigilanciaPage() {
             <span className="badge text-[10px] font-mono" style={{ color: '#3d88a5', backgroundColor: '#3d88a518' }}>
               VIDEOVIGILANCIA IP
             </span>
-            <span className="text-zinc-700 text-[10px] font-mono">AXIS ACSR CERTIFIED</span>
+            <span className="text-zinc-400 text-[10px] font-mono">ESPECIALISTAS AXIS</span>
           </div>
           <h1 className="text-4xl sm:text-5xl font-black text-noc-white leading-tight mb-4">
             Ve todo.<br />{' '}

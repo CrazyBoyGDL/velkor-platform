@@ -156,7 +156,7 @@ export default function FortinetHardeningPage() {
             <span className="badge text-[10px] font-mono" style={{ color: '#4878b0', backgroundColor: '#4878b018' }}>
               REDES & CIBERSEGURIDAD
             </span>
-            <span className="text-zinc-700 text-[10px] font-mono">12 min · Revisado por ingenieros Fortinet</span>
+            <span className="text-zinc-400 text-[10px] font-mono">12 min · Especialistas Fortinet</span>
           </div>
           <h1 className="text-3xl sm:text-4xl font-black text-noc-white leading-tight mb-4">
             {CONTENT.title}

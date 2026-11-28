@@ -72,7 +72,7 @@ export default function HumanConsultiveLayer() {
       <div className="max-w-7xl mx-auto">
         <div className="human-consultive-grid">
           <div className="human-consultive-copy">
-            <span className="label block mb-5">Operadores reales</span>
+            <span className="label block mb-5">Cómo trabajamos</span>
             <h2 className="section-heading max-w-2xl mb-5">
               Antes de proponer, escuchamos cómo se mueve tu operación.
             </h2>

@@ -154,7 +154,7 @@ export default function IntuneChecklistPage() {
             <span className="badge text-[10px] font-mono" style={{ color: '#3a7858', backgroundColor: '#3a785818' }}>
               IDENTIDAD & ACCESO
             </span>
-            <span className="text-zinc-700 text-[10px] font-mono">10 min · 30+ puntos</span>
+            <span className="text-zinc-400 text-[10px] font-mono">10 min · 30+ puntos</span>
           </div>
           <h1 className="text-3xl sm:text-4xl font-black text-noc-white leading-tight mb-4">
             {CONTENT.title}

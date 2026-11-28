@@ -155,7 +155,7 @@ export default function CctvEvaluacionPage() {
             <span className="badge text-[10px] font-mono" style={{ color: '#3d88a5', backgroundColor: '#3d88a518' }}>
               VIDEOVIGILANCIA IP
             </span>
-            <span className="text-zinc-700 text-[10px] font-mono">8 min · ACSR verified</span>
+            <span className="text-zinc-400 text-[10px] font-mono">8 min · Especialistas Axis</span>
           </div>
           <h1 className="text-3xl sm:text-4xl font-black text-noc-white leading-tight mb-4">
             {CONTENT.title}

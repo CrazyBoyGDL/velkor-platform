@@ -190,7 +190,7 @@ export default function CiberseguridadPage() {
             <span className="badge text-[10px] font-mono" style={{ color: '#4878b0', backgroundColor: '#4878b018' }}>
               REDES & CIBERSEGURIDAD
             </span>
-            <span className="text-zinc-700 text-[10px] font-mono">ESPECIALISTAS FORTINET</span>
+            <span className="text-zinc-400 text-[10px] font-mono">ESPECIALISTAS FORTINET</span>
           </div>
           <h1 className="text-4xl sm:text-5xl font-black text-noc-white leading-tight mb-4">
             Tu red, blindada<br />{' '}

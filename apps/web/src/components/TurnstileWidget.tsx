@@ -14,6 +14,7 @@ type TurnstileRenderOptions = {
   sitekey: string
   theme: 'dark' | 'light' | 'auto'
   size: 'normal' | 'compact' | 'flexible'
+  language?: string
   action?: string
   callback: (token: string) => void
   'expired-callback': () => void
@@ -74,6 +75,7 @@ export default function TurnstileWidget({
       sitekey: TURNSTILE_SITE_KEY,
       theme:   'dark',
       size:    'flexible',
+      language: 'es',
       action,
       callback(token) {
         setStatus('verified')
