@@ -8,6 +8,7 @@ import { SITE_DOMAIN } from '@/lib/config'
 import { generateReportHtml } from '@/lib/reportHtml'
 import type { ScoreResult, AssessmentAnswers } from '@/lib/scoring'
 import type { LeadClassification } from '@/lib/classification'
+import { useFormToken, FORM_TOKEN_EXPIRED } from '@/lib/useFormToken'
 
 // ─── Step definitions ─────────────────────────────────────────────────────────
 
@@ -946,6 +947,7 @@ export default function AssessmentsPage() {
   const [classification, setClassification] = useState<LeadClassification | null>(null)
   const [reportRef,      setReportRef]      = useState('')
   const [turnstileToken, setTurnstileToken] = useState('')
+  const formToken = useFormToken('assessment')
   const [turnstileResetSignal, setTurnstileResetSignal] = useState(0)
 
   // Meta
@@ -1064,6 +1066,7 @@ export default function AssessmentsPage() {
       step1: s1, step2: s2, step3: s3, step4: s4, step5: s5,
       _hp: '', // honeypot always empty from legitimate submission
       _ts: turnstileToken,
+      _ft: await formToken.take(),
     }
 
     try {
@@ -1076,6 +1079,7 @@ export default function AssessmentsPage() {
       const data = await res.json()
 
       if (!res.ok) {
+        if (data.code === FORM_TOKEN_EXPIRED) formToken.reset()
         setStatus('error')
         setErrorMsg(data.error || 'Error al procesar la evaluación. Intenta de nuevo.')
         setTurnstileResetSignal(signal => signal + 1)
@@ -1091,6 +1095,7 @@ export default function AssessmentsPage() {
         return
       }
 
+      formToken.reset()
       setScores(data.scores)
       setClassification(data.classification)
       setReportRef(data.reportRef)

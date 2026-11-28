@@ -14,6 +14,8 @@ import {
 import { createMemoryRateLimiter } from '@/lib/rateLimit';
 import { sanitizePlainText } from '@/lib/sanitize';
 import { dispatchWebhook } from '@/lib/webhook';
+import { guardFormToken } from '@/lib/formGuard';
+import { releaseFormToken } from '@/lib/formToken';
 
 // ── Rate limiter (same pattern as /api/assessment) ────────────────────────────
 const RATE_WINDOW_MS = 60_000;
@@ -65,12 +67,12 @@ export async function POST(req: NextRequest) {
   }
 
   const elapsedMs = Number(body._elapsedMs);
-  if (Number.isFinite(elapsedMs) && elapsedMs > 0 && elapsedMs < 1200) {
+  if (!Number.isFinite(elapsedMs) || elapsedMs < 2500) {
     logAuditEvent({
       type: 'spam-detected',
       ip,
       email: sanitize(body.email, 200),
-      reason: `resource:fast-submit:${Math.round(elapsedMs)}ms`,
+      reason: `resource:fast-submit:${Number.isFinite(elapsedMs) ? Math.round(elapsedMs) : 'missing'}`,
       timestamp: new Date().toISOString(),
     });
     return NextResponse.json({ ok: true, leadStored: false, notified: false }, { status: 200 });
@@ -122,6 +124,9 @@ export async function POST(req: NextRequest) {
     logAuditEvent({ type: 'disposable-email', ip, email, timestamp: new Date().toISOString() });
     return NextResponse.json({ error: 'Por favor usa tu correo corporativo.' }, { status: 400 });
   }
+
+  const formToken = guardFormToken(body, 'resource', ip, { ok: true, leadStored: false, notified: false });
+  if (formToken.response) return formToken.response;
 
   const spamScore = scoreLeadSpam({ name, email, company, service: resourceSlug });
   if (spamScore.spam) {
@@ -180,6 +185,7 @@ export async function POST(req: NextRequest) {
   }
 
   if (!leadStored && !notified) {
+    releaseFormToken(formToken.nonce);
     return NextResponse.json(
       { ok: false, leadStored, notified, fallbackUsed: false, error: 'No se pudo registrar. Intenta nuevamente.' },
       { status: 502 }

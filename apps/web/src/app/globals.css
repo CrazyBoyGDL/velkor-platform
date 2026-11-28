@@ -6664,3 +6664,7 @@ html.light::-webkit-scrollbar-thumb { background: #d1d1d6; }
     opacity: 0.12;
   }
 }
+
+.contact-route--email {
+  border-left: 3px solid #638fa9;
+}

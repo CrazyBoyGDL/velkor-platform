@@ -4,8 +4,9 @@ import Link from 'next/link'
 import { trackCTA, trackEvent } from '@/components/Analytics'
 import { Events } from '@/lib/analyticsEvents'
 import { getWhatsAppHref } from '@/lib/consultiveCta'
-import { CONTACT } from '@/lib/config'
+import ProtectedEmail from '@/components/ProtectedEmail'
 import TurnstileWidget, { isTurnstileEnabled } from '@/components/TurnstileWidget'
+import { useFormToken, FORM_TOKEN_EXPIRED } from '@/lib/useFormToken'
 
 const SERVICES = [
   'Redes & Ciberseguridad',
@@ -17,7 +18,6 @@ const SERVICES = [
 ]
 
 const WA_HREF = getWhatsAppHref('Hola, quiero contarles un escenario técnico y revisar el primer paso con Velkor.')
-const MAIL_HREF = `mailto:${CONTACT.email}?subject=${encodeURIComponent('Escenario técnico para Velkor')}`
 
 type Status = 'idle' | 'loading' | 'done' | 'fallback' | 'error'
 type ContactFieldConfig = {
@@ -50,6 +50,7 @@ export default function ContactForm() {
   const [turnstileToken, setTurnstileToken] = useState('')
   const [turnstileResetSignal, setTurnstileResetSignal] = useState(0)
   const turnstileRequired = isTurnstileEnabled()
+  const formToken = useFormToken('contact')
   const contactFields: ContactFieldConfig[] = [
     {
       key: 'name',
@@ -132,6 +133,7 @@ export default function ContactForm() {
     setStatus('loading')
     setErrorMsg('')
     try {
+      const ft = await formToken.take()
       const res = await fetch('/api/contacto', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -145,15 +147,18 @@ export default function ContactForm() {
           _hp: hp,
           _ts: turnstileToken,
           _elapsedMs: Date.now() - renderedAtRef.current,
+          _ft: ft,
         }),
       })
-      const data = await res.json().catch(() => ({})) as { error?: string; fallbackUsed?: boolean; leadStored?: boolean; notified?: boolean }
+      const data = await res.json().catch(() => ({})) as { error?: string; code?: string; fallbackUsed?: boolean; leadStored?: boolean; notified?: boolean }
       if (!res.ok) {
+        if (data.code === FORM_TOKEN_EXPIRED) formToken.reset()
         setErrorMsg(data.error || 'No se pudo enviar. Inténtalo de nuevo o contáctanos por WhatsApp.')
         setStatus('error')
         setTurnstileResetSignal(signal => signal + 1)
         return
       }
+      formToken.reset()
       setStatus(data.fallbackUsed ? 'fallback' : 'done')
       trackEvent(Events.ContactFormSubmitted, {
         service: service || 'unspecified',
@@ -194,8 +199,6 @@ export default function ContactForm() {
 
       {/* Left — form */}
       <form
-        action="/api/contacto"
-        method="POST"
         onSubmit={submit}
         onFocus={markStarted}
         className="contact-form-surface space-y-6"
@@ -350,12 +353,12 @@ export default function ContactForm() {
             </div>
           </a>
         )}
-        <a
-          href={MAIL_HREF}
+        <ProtectedEmail
+          subject="Escenario técnico para Velkor"
           onClick={() => trackCTA('Email contacto', 'contact-alternatives', { channel: 'email' })}
-          className="contact-route group"
-          style={{ borderLeftColor: '#638fa9', borderLeftWidth: 3 }}
+          className="contact-route group contact-route--email"
         >
+          {address => (<>
           <div className="flex items-center gap-4">
             <div className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0" style={{ background: 'rgba(99,143,169,0.12)' }}>
               <svg viewBox="0 0 20 20" fill="currentColor" className="w-5 h-5" style={{ color: '#5f839b' }}>
@@ -365,13 +368,14 @@ export default function ContactForm() {
             </div>
             <div>
               <div className="text-noc-white font-semibold text-sm group-hover:text-white transition-colors">Correo directo</div>
-              <div className="text-zinc-500 text-xs">{CONTACT.email}</div>
+              <div className="text-zinc-500 text-xs">{address}</div>
             </div>
             <svg viewBox="0 0 16 16" fill="currentColor" className="w-4 h-4 text-zinc-600 ml-auto">
               <path d="M6.22 3.22a.75.75 0 011.06 0l4.25 4.25a.75.75 0 010 1.06l-4.25 4.25a.75.75 0 01-1.06-1.06L9.94 8 6.22 4.28a.75.75 0 010-1.06z"/>
             </svg>
           </div>
-        </a>
+        </>)}
+        </ProtectedEmail>
 
         {/* Diagnóstico CTA */}
         <div className="contact-route contact-route--diagnostic">

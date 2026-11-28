@@ -12,7 +12,9 @@ import {
   verifyTurnstile,
   logAuditEvent,
   validateTrustedFormRequest,
+  scoreLeadSpam,
 } from '@/lib/security'
+import { guardFormToken } from '@/lib/formGuard'
 import { createMemoryRateLimiter } from '@/lib/rateLimit'
 import { sanitizePlainText, sanitizePlainTextArray } from '@/lib/sanitize'
 
@@ -111,6 +113,9 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: 'Por favor usa tu correo corporativo.' }, { status: 400 })
   }
 
+  const formToken = guardFormToken(body, 'assessment', ip, { ok: true })
+  if (formToken.response) return formToken.response
+
   // ── Step extraction ──
   const r1 = (body.step1 ?? {}) as Record<string, unknown>
   const r2 = (body.step2 ?? {}) as Record<string, unknown>
@@ -162,6 +167,19 @@ export async function POST(req: NextRequest) {
       projectGoals:    sanArr(r5.projectGoals, 10, 30),
       notes:           san(r5.notes, 2000),
     },
+  }
+
+  const spamScore = scoreLeadSpam({ name, email, company, message: answers.step5.notes })
+  if (spamScore.spam) {
+    logAuditEvent({
+      type: 'spam-detected',
+      ip,
+      email,
+      company,
+      reason: `assessment:score=${spamScore.score}:${spamScore.reasons.join(',')}`,
+      timestamp: new Date().toISOString(),
+    })
+    return NextResponse.json({ ok: true }, { status: 200 })
   }
 
   // ── Scoring & classification ──

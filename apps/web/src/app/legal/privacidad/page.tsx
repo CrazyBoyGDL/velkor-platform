@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { COMPANY, CONTACT, SITE_URL } from '@/lib/config'
+import { COMPANY, SITE_URL } from '@/lib/config'
+import ProtectedEmail from '@/components/ProtectedEmail'
 
 export const metadata: Metadata = {
   title: `Aviso de Privacidad | ${COMPANY.name}`,
@@ -45,9 +46,7 @@ export default function PrivacyPage() {
           <p className="text-zinc-500 text-sm leading-relaxed">
             Este aviso de privacidad está en proceso de revisión legal. Si tienes preguntas sobre el tratamiento
             de tus datos personales, contáctanos directamente a{' '}
-            <a href={`mailto:${CONTACT.email}`} className="text-zinc-300 hover:text-white underline underline-offset-2 transition-colors">
-              {CONTACT.email}
-            </a>
+            <ProtectedEmail className="text-zinc-300 hover:text-white underline underline-offset-2 transition-colors" />
             .
           </p>
         </div>
@@ -105,9 +104,7 @@ export default function PrivacyPage() {
               Tienes derecho a Acceder, Rectificar, Cancelar u Oponerte al tratamiento de tus datos personales (derechos ARCO),
               conforme a la Ley Federal de Protección de Datos Personales en Posesión de los Particulares (LFPDPPP).
               Para ejercer estos derechos, envía una solicitud a{' '}
-              <a href={`mailto:${CONTACT.email}`} className="text-zinc-300 hover:text-white underline underline-offset-2 transition-colors">
-                {CONTACT.email}
-              </a>
+              <ProtectedEmail className="text-zinc-300 hover:text-white underline underline-offset-2 transition-colors" />
               .
             </p>
           </section>
@@ -133,9 +130,7 @@ export default function PrivacyPage() {
         <div className="mt-12 pt-8 border-t border-surface-border">
           <p className="text-zinc-600 text-xs font-mono">
             ¿Tienes preguntas?{' '}
-            <a href={`mailto:${CONTACT.email}`} className="text-zinc-400 hover:text-zinc-300 transition-colors">
-              {CONTACT.email}
-            </a>
+            <ProtectedEmail className="text-zinc-400 hover:text-zinc-300 transition-colors" />
           </p>
         </div>
 
