@@ -3,13 +3,12 @@
 import Link from 'next/link'
 import { motion } from 'framer-motion'
 import AdaptiveCTA from '@/components/AdaptiveCTA'
-import InfraTopology from '@/components/InfraTopology'
+import { DECISION_ICONS, HeroPhoto, ServicesShowcase, TrustBand } from '@/components/HomeVisuals'
 import RiskExposure from '@/components/RiskExposure'
 import TrustValidationLayer from '@/components/TrustValidationLayer'
 import HumanConsultiveLayer from '@/components/HumanConsultiveLayer'
 import { trackCTA } from '@/components/Analytics'
-import { EASE, reveal as fadeUp, enter as heroUp } from '@/lib/motion'
-import { useLowPowerMotion } from '@/lib/motion/operationalMotion'
+import { reveal as fadeUp, enter as heroUp } from '@/lib/motion'
 
 export type FeaturedCaseSummary = {
   sector: string
@@ -119,8 +118,6 @@ const ENTERPRISE_PROMISES = [
 ] as const
 
 function Hero() {
-  const lowPowerMotion = useLowPowerMotion(true)
-
   return (
     <section
       className="relative flex items-start lg:items-center overflow-hidden hero-depth-stage spatial-hero-field"
@@ -131,40 +128,8 @@ function Hero() {
         <div className="absolute bottom-0 left-0 right-0 h-56 hero-bottom-fade" />
       </div>
 
-      {!lowPowerMotion && (
-        <motion.div
-          className="hero-topology-plane absolute inset-0 hidden lg:flex items-center pointer-events-none"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 0.94 }}
-          transition={{ duration: 0.45, ease: EASE, delay: 0.1 }}
-        >
-          <motion.div
-            className="hero-topology-field"
-            animate={{ y: [0, -2, 0], x: [0, 1, 0] }}
-            transition={{ repeat: Infinity, duration: 36, ease: 'easeInOut' }}
-          >
-            <InfraTopology />
-          </motion.div>
-          <div className="hero-evidence-summary">
-            <div className="hero-evidence-heading">
-              <span>Controles de ejemplo</span>
-              <strong>infraestructura protegida</strong>
-            </div>
-            <div className="hero-evidence-grid">
-              {HERO_EVIDENCE.map(item => (
-                <div key={item.label} className="hero-evidence-item">
-                  <span>{item.label}</span>
-                  <strong>{item.value}</strong>
-                  <em>{item.meta}</em>
-                </div>
-              ))}
-            </div>
-          </div>
-        </motion.div>
-      )}
-
-      <div className="hero-content-plane relative z-10 max-w-7xl mx-auto px-4 sm:px-8 w-full">
-        <div className="lg:max-w-[41rem] py-14 sm:py-[4.75rem] lg:py-24">
+      <div className="hero-content-plane relative z-10 max-w-7xl mx-auto px-4 sm:px-8 w-full hero-grid">
+        <div className="lg:max-w-[38rem] pt-12 pb-6 sm:py-[4.75rem] lg:py-24">
           <motion.div {...heroUp(0)} className="flex items-center gap-3 mb-6">
             <div className="w-5 h-px flex-shrink-0 bg-white/[0.10]" />
             <span className="label">Infraestructura operacional</span>
@@ -199,22 +164,10 @@ function Hero() {
             ))}
           </motion.div>
 
-          <motion.div {...heroUp(0.08)} className="hero-evidence-summary hero-evidence-summary--mobile lg:hidden">
-            <div className="hero-evidence-heading">
-              <span>Controles de ejemplo</span>
-              <strong>infraestructura protegida</strong>
-            </div>
-            <div className="hero-evidence-grid">
-              {HERO_EVIDENCE.map(item => (
-                <div key={item.label} className="hero-evidence-item">
-                  <span>{item.label}</span>
-                  <strong>{item.value}</strong>
-                  <em>{item.meta}</em>
-                </div>
-              ))}
-            </div>
-          </motion.div>
         </div>
+        <motion.div {...heroUp(0.05)} className="pb-12 lg:py-16">
+          <HeroPhoto evidence={HERO_EVIDENCE} />
+        </motion.div>
       </div>
     </section>
   )
@@ -268,6 +221,7 @@ function DecisionLineSection() {
         <div className="home-decision-line" aria-label="Resumen de decisión Velkor">
           {DECISION_LINE.map(item => (
             <div key={item.label} className="home-decision-item">
+              {(() => { const Icon = DECISION_ICONS[item.label]; return Icon ? <Icon className="home-decision-icon" aria-hidden="true" size={20} /> : null })()}
               <span>{item.label}</span>
               <p>{item.value}</p>
             </div>
@@ -367,8 +321,12 @@ export default function HomeLanding({ featuredCase }: { featuredCase: FeaturedCa
     <div className="home-flow">
       <Hero />
       <DecisionLineSection />
-      <EnterpriseAssuranceSection />
-      <div className="section-flow-bridge" aria-hidden="true" />
+      <ServicesShowcase />
+      <TrustBand />
+      <div className="hidden md:block">
+        <EnterpriseAssuranceSection />
+        <div className="section-flow-bridge" aria-hidden="true" />
+      </div>
       <RiskExposure />
       <div className="section-flow-bridge section-flow-bridge--quiet" aria-hidden="true" />
       <WorkflowSection />

@@ -1,5 +1,7 @@
 'use client'
 import Link from 'next/link'
+import PagePhoto from '@/components/PagePhoto'
+import photo from '@/assets/photos/client-meeting.jpg'
 import { motion } from 'framer-motion'
 import { reveal as fadeUp } from '@/lib/motion'
 import { TRUST } from '@/lib/config'
@@ -78,6 +80,7 @@ export default function NosotrosPage() {
           <p className="text-zinc-400 text-lg leading-relaxed max-w-2xl">
             Desde 2016 trabajamos con redes, identidad, seguridad y soporte para empresas en México. Cada proyecto conserva un ingeniero responsable de principio a cierre, con decisiones y pendientes documentados.
           </p>
+          <PagePhoto src={photo} alt="Reunión de trabajo entre consultor y cliente" priority />
         </motion.div>
 
         {/* Stats strip */}
