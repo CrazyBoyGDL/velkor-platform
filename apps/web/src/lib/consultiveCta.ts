@@ -66,9 +66,8 @@ export function getWhatsAppHref(message: string = DEFAULT_WHATSAPP_MESSAGE): str
 }
 
 export function getConsultiveContactTarget(source = 'consultive-contact') {
-  const href = getWhatsAppHref(
-    `Hola, vengo de ${source}. Queremos revisar un escenario operativo con Velkor.`
-  )
+  // `source` es un identificador interno de analítica: nunca va en el texto que ve el cliente.
+  const href = getWhatsAppHref()
 
   return {
     href: href ?? `/contacto?source=${encodeURIComponent(source)}`,

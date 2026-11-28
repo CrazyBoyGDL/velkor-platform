@@ -100,7 +100,7 @@ export default async function TestimonialSection({
               </div>
               <div>
                 <div className="text-zinc-300 text-sm font-semibold">{role}</div>
-                <div className="text-zinc-600 text-[11px]">{company}</div>
+                <div className="text-zinc-600 text-xs">{company}</div>
               </div>
             </div>
           </div>

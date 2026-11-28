@@ -67,12 +67,12 @@ function MetadataStrip({ post, compact = false }: { post: BlogPost; compact?: bo
   return (
     <div className={`flex flex-wrap items-center gap-2 ${compact ? 'mb-3' : 'mb-4'}`}>
       {items.slice(0, compact ? 2 : 4).map(item => (
-        <span key={item} className="font-mono text-[9px] text-zinc-700 px-2 py-0.5 rounded" style={{ background: 'rgba(255,255,255,0.025)', border: '1px solid rgba(255,255,255,0.05)' }}>
+        <span key={item} className="font-mono text-xs text-zinc-700 px-2 py-0.5 rounded" style={{ background: 'rgba(255,255,255,0.025)', border: '1px solid rgba(255,255,255,0.05)' }}>
           {item}
         </span>
       ))}
       {post.downloadableArtifact && (
-        <span className="font-mono text-[9px] text-[#3a7858] px-2 py-0.5 rounded" style={{ background: 'rgba(58,120,88,0.08)', border: '1px solid rgba(58,120,88,0.18)' }}>
+        <span className="font-mono text-xs text-[#3a7858] px-2 py-0.5 rounded" style={{ background: 'rgba(58,120,88,0.08)', border: '1px solid rgba(58,120,88,0.18)' }}>
           Artefacto {post.downloadableArtifact.gated ? 'bajo NDA' : 'disponible'}
         </span>
       )}
@@ -110,12 +110,12 @@ export default function BlogList({ posts }: { posts: BlogPost[] }) {
           )}
           <div className="p-8">
             <div className="flex items-center gap-3 mb-5">
-              <span className="badge text-[10px]" style={{ color: featured.hex, backgroundColor: featured.hex + '20' }}>
+              <span className="badge text-xs" style={{ color: featured.hex, backgroundColor: featured.hex + '20' }}>
                 {featured.category}
               </span>
-              <span className="label text-[10px] text-zinc-700">ARTÍCULO DESTACADO</span>
+              <span className="label text-xs text-zinc-700">ARTÍCULO DESTACADO</span>
             </div>
-            <h2 className="text-noc-white font-black text-2xl sm:text-3xl mb-4 leading-tight group-hover:text-amber transition-colors">
+            <h2 className="text-noc-white font-semibold text-2xl sm:text-3xl mb-4 leading-tight group-hover:text-amber transition-colors">
               {featured.title}
             </h2>
             <p className="text-zinc-400 text-sm leading-relaxed mb-5 max-w-2xl">
@@ -124,7 +124,7 @@ export default function BlogList({ posts }: { posts: BlogPost[] }) {
             <MetadataStrip post={featured} />
             {featured.architectureRef && (
               <div className="mb-4">
-                <span className="text-zinc-600 text-[11px] font-mono">
+                <span className="text-zinc-600 text-xs font-mono">
                   <span style={{ color: featured.hex }}>→</span> Referencia de arquitectura vinculada
                 </span>
               </div>
@@ -141,7 +141,7 @@ export default function BlogList({ posts }: { posts: BlogPost[] }) {
                 <span>·</span>
                 <span>{featured.readTime} de lectura</span>
               </div>
-              <span className="text-[11px] font-mono opacity-0 group-hover:opacity-100 transition-opacity" style={{ color: featured.hex }}>
+              <span className="text-xs font-mono opacity-0 group-hover:opacity-100 transition-opacity" style={{ color: featured.hex }}>
                 LEER ARTÍCULO →
               </span>
             </div>
@@ -162,7 +162,7 @@ export default function BlogList({ posts }: { posts: BlogPost[] }) {
               style={{ borderLeftColor: hex }}
             >
               <div>
-                <span className="label text-[9px]">{category} · {readTime}</span>
+                <span className="label text-xs">{category} · {readTime}</span>
                 <h2>{title}</h2>
               </div>
               {post.coverImage && (
@@ -177,7 +177,7 @@ export default function BlogList({ posts }: { posts: BlogPost[] }) {
               )}
               <div className="intelligence-brief-meta">
                 {architectureRef && <span style={{ color: hex }}>arquitectura vinculada</span>}
-                {tags.slice(0, 2).map(tag => <span key={tag}>{tag}</span>)}
+                {tags.slice(0, 2).map(tag => <span key={tag}>{tag.replace(/-/g, ' ')}</span>)}
                 <span>{date}</span>
               </div>
             </motion.article>

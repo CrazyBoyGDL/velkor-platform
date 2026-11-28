@@ -52,7 +52,7 @@ function LayerConnector({ note }: { note?: string }) {
         <div className="w-px h-3" style={{ background: 'rgba(255,255,255,0.06)' }} />
       </div>
       {note && (
-        <span className="text-[9.5px] font-mono text-zinc-700 italic">{note}</span>
+        <span className="text-xs font-mono text-zinc-700 italic">{note}</span>
       )}
     </div>
   )
@@ -70,7 +70,7 @@ function Layer({
       {/* Tier number — vertical axis */}
       <div className="flex flex-col items-center flex-shrink-0 w-10">
         <div
-          className="w-10 h-10 rounded-lg flex items-center justify-center text-[10px] font-mono font-semibold flex-shrink-0"
+          className="w-10 h-10 rounded-lg flex items-center justify-center text-xs font-mono font-semibold flex-shrink-0"
           style={{ background: color + '14', color: color + 'cc', border: `1px solid ${color}28` }}
         >
           {tier}
@@ -93,7 +93,7 @@ function Layer({
           {services.map(({ name, color: c }) => (
             <div
               key={name}
-              className="flex items-center gap-2 text-[11px] font-mono"
+              className="flex items-center gap-2 text-xs font-mono"
               style={{ color: 'rgba(161,161,170,0.55)' }}
             >
               <span className="w-1 h-1 rounded-full flex-shrink-0" style={{ background: c }} />

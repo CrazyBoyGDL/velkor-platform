@@ -15,9 +15,9 @@ function DocHeader({ tag, title, meta }: { tag: string; title: string; meta: str
         <div className="text-[8.5px] font-semibold font-mono tracking-normal mb-1.5" style={{ color: 'rgba(176,120,40,0.7)' }}>
           {tag}
         </div>
-        <div className="text-zinc-300 text-[10.5px] font-mono">{title}</div>
+        <div className="text-zinc-300 text-xs font-mono">{title}</div>
       </div>
-      <div className="text-[8px] font-mono text-right leading-relaxed" style={{ color: 'rgba(255,255,255,0.2)' }}>
+      <div className="text-xs font-mono text-right leading-relaxed" style={{ color: 'rgba(255,255,255,0.2)' }}>
         {meta}
       </div>
     </div>
@@ -27,8 +27,8 @@ function DocHeader({ tag, title, meta }: { tag: string; title: string; meta: str
 function FieldNote({ label, text }: { label: string; text: string }) {
   return (
     <div className="mt-3 pt-3" style={{ borderTop: '1px solid rgba(255,255,255,0.045)' }}>
-      <div className="text-[8px] font-mono text-zinc-700 mb-1">{label}</div>
-      <p className="text-zinc-500 text-[9.5px] leading-relaxed">{text}</p>
+      <div className="text-xs font-mono text-zinc-700 mb-1">{label}</div>
+      <p className="text-zinc-500 text-xs leading-relaxed">{text}</p>
     </div>
   )
 }
@@ -44,7 +44,7 @@ function AssessmentCard() {
     { label: 'Endpoints fuera de parche', value: '23 de 85',             risk: true  },
   ]
   return (
-    <div className="artifact-sheet p-5 h-full font-mono text-[10.5px] leading-relaxed">
+    <div className="artifact-sheet p-5 h-full font-mono text-xs leading-relaxed">
       <DocHeader
         tag="EXTRACTO · LAN/WAN"
         title="Industrial · 85 hosts · 3 sedes"
@@ -91,7 +91,7 @@ function TimelineCard() {
     { week: 'SEM 4', label: 'Expansión por departamento',      progress: '100%', color: 'rgba(58,120,88,0.45)' },
   ]
   return (
-    <div className="artifact-sheet p-5 h-full font-mono text-[10.5px] leading-relaxed">
+    <div className="artifact-sheet p-5 h-full font-mono text-xs leading-relaxed">
       <DocHeader
         tag="PROYECTO · M365 + INTUNE"
         title="62 usuarios · Entorno regulado"
@@ -103,7 +103,7 @@ function TimelineCard() {
           <div key={week} className="space-y-1">
             <div className="flex items-center justify-between">
               <span className="text-[8.5px] text-zinc-700">{week}</span>
-              <span className="text-[9px] text-zinc-500 text-right">{label}</span>
+              <span className="text-xs text-zinc-500 text-right">{label}</span>
             </div>
             <div className="h-0.5 rounded-full" style={{ background: 'rgba(255,255,255,0.06)' }}>
               <div
@@ -138,7 +138,7 @@ function PolicyCard() {
     { id: 'P-005', text: 'Break-glass auditado con alerta al responsable' },
   ]
   return (
-    <div className="artifact-sheet p-5 h-full font-mono text-[10.5px] leading-relaxed">
+    <div className="artifact-sheet p-5 h-full font-mono text-xs leading-relaxed">
       <DocHeader
         tag="POLÍTICA · ACCESO CONDICIONAL"
         title="Entra ID · Acceso corporativo"
@@ -205,7 +205,7 @@ export default function OperationalArtifacts() {
 
         {/* Authenticity disclaimer */}
         <motion.p {...fadeUp(0)}
-          className="text-center text-[10px] font-mono mt-5"
+          className="text-center text-xs font-mono mt-5"
           style={{ color: 'rgba(255,255,255,0.14)' }}>
           Fragmentos representativos · Evidencia completa solo con autorización del cliente o bajo NDA
         </motion.p>

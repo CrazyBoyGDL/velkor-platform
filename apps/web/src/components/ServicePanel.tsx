@@ -65,7 +65,7 @@ export default function ServicePanel({ data }: { data: ServicePanelData }) {
         <div className="flex flex-wrap gap-1.5 mb-4">
           {tags.map(t => (
             <span key={t}
-              className="text-[9.5px] font-mono px-1.5 py-0.5 rounded"
+              className="text-xs font-mono px-1.5 py-0.5 rounded"
               style={{
                 background: 'rgba(255,255,255,0.03)',
                 color: 'rgba(100,116,139,0.65)',
@@ -78,7 +78,7 @@ export default function ServicePanel({ data }: { data: ServicePanelData }) {
 
         {/* Architecture scope — implementation reference */}
         {scope && (
-          <div className="text-[9.5px] font-mono mb-3 leading-relaxed"
+          <div className="text-xs font-mono mb-3 leading-relaxed"
             style={{ color: 'rgba(100,116,139,0.40)' }}>
             {scope}
           </div>
@@ -86,7 +86,7 @@ export default function ServicePanel({ data }: { data: ServicePanelData }) {
 
         {/* Outcome — sanitized project evidence */}
         {outcome && (
-          <div className="text-[10px] font-mono mb-4"
+          <div className="text-xs font-mono mb-4"
             style={{ color: 'rgba(100,116,139,0.50)', borderTop: '1px solid rgba(255,255,255,0.04)', paddingTop: '0.75rem' }}>
             {outcome}
           </div>

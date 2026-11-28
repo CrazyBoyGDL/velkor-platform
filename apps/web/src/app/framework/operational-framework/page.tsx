@@ -375,7 +375,7 @@ export default function OperationalFrameworkPage() {
 
         <div className="mb-16">
           <span className="label block mb-3">Framework Operacional</span>
-          <h1 className="text-4xl sm:text-5xl font-black text-noc-white leading-tight mb-5">
+          <h1 className="text-4xl sm:text-5xl font-semibold text-noc-white leading-tight mb-5">
             Metodología de ingeniería<br />{' '}
             <span className="text-gradient-amber">en 8 etapas</span>
           </h1>
@@ -389,7 +389,7 @@ export default function OperationalFrameworkPage() {
             {STAGES.map(s => (
               <span
                 key={s.n}
-                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-mono"
+                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-mono"
                 style={{
                   background: s.bg,
                   border: `1px solid ${s.border}`,
@@ -439,12 +439,12 @@ export default function OperationalFrameworkPage() {
                         {stage.n}
                       </div>
                       <div>
-                        <h2 className="text-noc-white font-black text-xl leading-tight">{stage.title}</h2>
+                        <h2 className="text-noc-white font-semibold text-xl leading-tight">{stage.title}</h2>
                         <p className="text-zinc-600 text-xs font-mono mt-0.5">{stage.subtitle}</p>
                       </div>
                     </div>
                     <span
-                      className="badge text-[10px] font-mono flex-shrink-0"
+                      className="badge text-xs font-mono flex-shrink-0"
                       style={{ color: stage.color, backgroundColor: stage.bg }}
                     >
                       {stage.duration}
@@ -455,7 +455,7 @@ export default function OperationalFrameworkPage() {
 
                   {/* Activities */}
                   <div className="mb-6">
-                    <div className="label text-[10px] mb-4">Actividades</div>
+                    <div className="label text-xs mb-4">Actividades</div>
                     <div className="grid sm:grid-cols-2 gap-3">
                       {stage.activities.map(act => (
                         <div
@@ -469,7 +469,7 @@ export default function OperationalFrameworkPage() {
                           >
                             {act.label}
                           </div>
-                          <p className="text-zinc-600 text-[11px] leading-relaxed">{act.detail}</p>
+                          <p className="text-zinc-600 text-xs leading-relaxed">{act.detail}</p>
                         </div>
                       ))}
                     </div>
@@ -477,7 +477,7 @@ export default function OperationalFrameworkPage() {
 
                   {/* Outputs */}
                   <div className="mb-5">
-                    <div className="label text-[10px] mb-3">Entregables de etapa</div>
+                    <div className="label text-xs mb-3">Entregables de etapa</div>
                     <ul className="grid sm:grid-cols-2 gap-x-6 gap-y-1.5">
                       {stage.outputs.map(o => (
                         <li key={o} className="flex items-start gap-2">
@@ -500,7 +500,7 @@ export default function OperationalFrameworkPage() {
                       borderLeft: `3px solid ${stage.color}`,
                     }}
                   >
-                    <div className="text-[9.5px] font-mono uppercase tracking-widest mb-1" style={{ color: stage.color }}>
+                    <div className="text-xs font-mono uppercase tracking-widest mb-1" style={{ color: stage.color }}>
                       Principio de ingeniería
                     </div>
                     <p className="text-zinc-400 text-xs leading-relaxed italic">
@@ -542,8 +542,8 @@ export default function OperationalFrameworkPage() {
             borderRadius: '14px',
           }}
         >
-          <div className="label text-[9.5px] mb-3">Relación con el Framework de 5 Etapas</div>
-          <h3 className="text-noc-white font-black text-lg mb-3">
+          <div className="label text-xs mb-3">Relación con el Framework de 5 Etapas</div>
+          <h3 className="text-noc-white font-semibold text-lg mb-3">
             El framework operacional expande la metodología de implementación
           </h3>
           <p className="text-zinc-500 text-sm leading-relaxed mb-5">
@@ -562,7 +562,7 @@ export default function OperationalFrameworkPage() {
         {/* CTA */}
         <div className="card p-10 text-center border-amber/20">
           <span className="label block mb-3">¿Quieres aplicar esta metodología a tu entorno?</span>
-          <h2 className="text-2xl font-black text-noc-white mb-3">
+          <h2 className="text-2xl font-semibold text-noc-white mb-3">
             Comenzamos con una evaluación operacional
           </h2>
           <p className="text-zinc-500 text-sm mb-6 max-w-sm mx-auto leading-relaxed">

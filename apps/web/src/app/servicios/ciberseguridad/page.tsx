@@ -187,14 +187,14 @@ export default function CiberseguridadPage() {
           style={{ borderLeft: '3px solid #4878b0' }}
         >
           <div className="flex items-center gap-3 mb-4">
-            <span className="badge text-[10px] font-mono" style={{ color: '#4878b0', backgroundColor: '#4878b018' }}>
+            <span className="badge text-xs font-mono" style={{ color: '#4878b0', backgroundColor: '#4878b018' }}>
               REDES & CIBERSEGURIDAD
             </span>
-            <span className="text-zinc-400 text-[10px] font-mono">ESPECIALISTAS FORTINET</span>
+            <span className="text-zinc-400 text-xs font-mono">ESPECIALISTAS FORTINET</span>
           </div>
-          <h1 className="text-4xl sm:text-5xl font-black text-noc-white leading-tight mb-4">
+          <h1 className="text-4xl sm:text-5xl font-semibold text-noc-white leading-tight mb-4">
             Tu red, blindada<br />{' '}
-            <span style={{ color: '#4878b0' }}>desde adentro.</span>
+            <span className="text-gradient-amber">desde adentro.</span>
           </h1>
           <p className="text-zinc-400 text-lg leading-relaxed max-w-2xl mb-8">
             Diseñamos e implementamos arquitecturas de red seguras con firewalls Fortinet FortiGate, segmentación VLAN y controles de acceso que eliminan movimientos laterales desde el primer día.
@@ -285,7 +285,7 @@ export default function CiberseguridadPage() {
         {/* CTA */}
         <div className="card p-10 text-center border-blue-500/20">
           <div className="text-xs font-mono text-zinc-600 mb-3">SIGUIENTE PASO</div>
-          <h2 className="text-2xl font-black text-noc-white mb-3">
+          <h2 className="text-2xl font-semibold text-noc-white mb-3">
             Diagnóstico de red en 24 horas
           </h2>
           <p className="text-zinc-500 text-sm mb-6 max-w-sm mx-auto leading-relaxed">

@@ -100,9 +100,9 @@ export default function RecursoGate({
             className="card p-7 mb-6 hover:border-zinc-600 transition-colors"
             style={{ borderLeftColor: hex, borderLeftWidth: 3 }}
           >
-            <h2 className="text-noc-white font-black text-lg mb-2">{title}</h2>
+            <h2 className="text-noc-white font-semibold text-lg mb-2">{title}</h2>
             <p className="text-zinc-500 text-sm leading-relaxed mb-5">{description}</p>
-            <div className="label text-[10px] mb-3">INCLUYE</div>
+            <div className="label text-xs mb-3">INCLUYE</div>
             <ul className="space-y-2">
               {includes.map(item => (
                 <li key={item} className="flex items-center gap-2.5">
@@ -143,7 +143,7 @@ export default function RecursoGate({
         {/* Right — form */}
         <div className="card p-7">
           <div className="mb-6">
-            <h3 className="text-noc-white font-black text-lg mb-1">Acceso técnico</h3>
+            <h3 className="text-noc-white font-semibold text-lg mb-1">Acceso técnico</h3>
             <p className="text-zinc-500 text-sm">Sin spam. Sin compromiso. Información técnica real.</p>
           </div>
 
@@ -164,7 +164,7 @@ export default function RecursoGate({
               { key: 'company', label: 'Empresa',            type: 'text',  value: company, setter: setCompany, placeholder: 'Corporativo XYZ',   req: true },
             ].map(({ key, label, type, value, setter, placeholder, req }) => (
               <div key={key}>
-                <label className="label text-[10px] block mb-1.5">{label}</label>
+                <label className="label text-xs block mb-1.5">{label}</label>
                 <input
                   type={type}
                   required={req}
@@ -199,7 +199,7 @@ export default function RecursoGate({
               {status === 'loading' ? 'Verificando...' : ctaLabel}
             </button>
 
-            <p className="text-zinc-700 text-[11px] text-center font-mono">
+            <p className="text-zinc-700 text-xs text-center font-mono">
               Sin spam. Puedes darte de baja en cualquier momento.
             </p>
           </form>
@@ -234,12 +234,12 @@ export default function RecursoGate({
       <div className="space-y-8">
         {content.map(({ title: sectionTitle, items }) => (
           <div key={sectionTitle} className="card p-7" style={{ borderLeftColor: hex, borderLeftWidth: 2 }}>
-            <h3 className="text-noc-white font-black text-base mb-4">{sectionTitle}</h3>
+            <h3 className="text-noc-white font-semibold text-base mb-4">{sectionTitle}</h3>
             <ul className="space-y-3">
               {items.map((item, i) => (
                 <li key={i} className="flex items-start gap-3">
                   <span
-                    className="w-5 h-5 rounded flex items-center justify-center text-[10px] font-mono font-bold flex-shrink-0 mt-0.5"
+                    className="w-5 h-5 rounded flex items-center justify-center text-xs font-mono font-bold flex-shrink-0 mt-0.5"
                     style={{ background: hex + '18', color: hex }}
                   >
                     {String(i + 1).padStart(2, '0')}

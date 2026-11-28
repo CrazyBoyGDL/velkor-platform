@@ -72,8 +72,8 @@ export default function ExecutiveDiagnostic() {
               <p className="text-zinc-500 text-[13px] leading-relaxed">{q.context}</p>
 
               <div className="md:pl-5" style={{ borderLeft: `1px solid ${q.color}33` }}>
-                <div className="text-[10px] font-mono text-zinc-600 mb-2">siguiente dato</div>
-                <p className="text-[11.5px] font-mono leading-relaxed" style={{ color: 'rgba(100,116,139,0.55)' }}>
+                <div className="text-xs font-mono text-zinc-600 mb-2">siguiente dato</div>
+                <p className="text-xs font-mono leading-relaxed" style={{ color: 'rgba(100,116,139,0.55)' }}>
                   {q.implication}
                 </p>
               </div>

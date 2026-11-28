@@ -143,17 +143,17 @@ export default function BlogArticleView({
         <header className="enterprise-article-hero mb-10" style={{ borderLeft: `3px solid ${hex}`, paddingLeft: '1.25rem' }}>
           <div className="flex items-center gap-3 mb-4">
             <span
-              className="badge text-[10px] font-mono"
+              className="badge text-xs font-mono"
               style={{ color: hex, backgroundColor: hex + '20' }}
             >
               {post.category}
             </span>
             {post.readTime && (
-              <span className="text-zinc-700 text-[10px] font-mono">{post.readTime} de lectura</span>
+              <span className="text-zinc-700 text-xs font-mono">{post.readTime} de lectura</span>
             )}
           </div>
 
-          <h1 className="text-3xl sm:text-4xl font-black text-noc-white leading-tight mb-4">
+          <h1 className="text-3xl sm:text-4xl font-semibold text-noc-white leading-tight mb-4">
             {post.title}
           </h1>
 
@@ -191,12 +191,12 @@ export default function BlogArticleView({
           {(metadataItems.length > 0 || operationalTags.length > 0) && (
             <div className="mt-5 flex flex-wrap gap-2">
               {metadataItems.map(item => (
-                <span key={item} className="text-[10px] font-mono text-zinc-600 px-2 py-0.5 rounded" style={{ background: 'rgba(255,255,255,0.025)', border: '1px solid rgba(255,255,255,0.05)' }}>
+                <span key={item} className="text-xs font-mono text-zinc-600 px-2 py-0.5 rounded" style={{ background: 'rgba(255,255,255,0.025)', border: '1px solid rgba(255,255,255,0.05)' }}>
                   {item}
                 </span>
               ))}
               {operationalTags.slice(0, 6).map(tag => (
-                <span key={tag} className="text-[10px] font-mono text-zinc-700 px-2 py-0.5 rounded" style={{ background: 'rgba(255,255,255,0.018)', border: '1px solid rgba(255,255,255,0.045)' }}>
+                <span key={tag} className="text-xs font-mono text-zinc-700 px-2 py-0.5 rounded" style={{ background: 'rgba(255,255,255,0.018)', border: '1px solid rgba(255,255,255,0.045)' }}>
                   {tag}
                 </span>
               ))}
@@ -253,11 +253,11 @@ export default function BlogArticleView({
 
         {(downloadableArtifacts.length > 0 || post.governanceNotes) && (
           <div className="my-10 p-5 rounded-xl" style={{ background: 'rgba(58,120,88,0.04)', border: '1px solid rgba(58,120,88,0.12)' }}>
-            <div className="text-[10px] font-mono text-zinc-600 mb-2">ACTIVO OPERACIONAL</div>
+            <div className="text-xs font-mono text-zinc-600 mb-2">ACTIVO OPERACIONAL</div>
             {downloadableArtifacts.map(artifact => (
               <div className="mb-3" key={artifact.title}>
                 <div className="text-zinc-300 text-sm font-semibold">{artifact.title}</div>
-                <p className="text-zinc-600 text-[11px] font-mono mt-1">
+                <p className="text-zinc-600 text-xs font-mono mt-1">
                   {artifact.gated ? 'Disponible bajo NDA o discovery técnico' : 'Artefacto disponible para descarga'}
                   {artifact.format ? ` · ${artifact.format.toUpperCase()}` : ''}
                 </p>
@@ -273,7 +273,7 @@ export default function BlogArticleView({
           className="my-12 card p-7"
           style={{ borderLeftColor: hex, borderLeftWidth: 3 }}
         >
-          <div className="text-[10px] font-mono text-zinc-600 mb-2">IMPLEMENTACIÓN DISPONIBLE</div>
+          <div className="text-xs font-mono text-zinc-600 mb-2">IMPLEMENTACIÓN DISPONIBLE</div>
           <h3 className="text-noc-white font-bold text-base mb-2">
             Nuestros ingenieros lo implementan en tu infraestructura
           </h3>
@@ -293,7 +293,7 @@ export default function BlogArticleView({
         </div>
 
         <div className="my-10 p-5 rounded-xl" style={{ background: 'rgba(72,120,176,0.04)', border: '1px solid rgba(72,120,176,0.12)' }}>
-          <div className="text-[10px] font-mono text-zinc-600 mb-2">REFERENCIAS TÉCNICAS</div>
+          <div className="text-xs font-mono text-zinc-600 mb-2">REFERENCIAS TÉCNICAS</div>
           <div className="flex flex-wrap gap-3">
             {(dynamicReferences.length > 0 ? dynamicReferences : [
               { label: 'Biblioteca de evidencia operacional', href: '/framework/evidence', relation: 'evidence' as const },
@@ -317,7 +317,7 @@ export default function BlogArticleView({
                   style={{ borderTopColor: p.hex, borderTopWidth: 2 }}
                 >
                   <span
-                    className="badge text-[9px] font-mono mb-3 inline-block"
+                    className="badge text-xs font-mono mb-3 inline-block"
                     style={{ color: p.hex, backgroundColor: p.hex + '20' }}
                   >
                     {p.category}
@@ -326,7 +326,7 @@ export default function BlogArticleView({
                     {p.title}
                   </h4>
                   {p.readTime && (
-                    <span className="text-zinc-600 text-[10px] font-mono">{p.readTime} de lectura</span>
+                    <span className="text-zinc-600 text-xs font-mono">{p.readTime} de lectura</span>
                   )}
                 </Link>
               ))}

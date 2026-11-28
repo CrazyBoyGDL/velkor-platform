@@ -31,7 +31,7 @@ export default function PrivacyPage() {
 
         <div className="mb-10">
           <span className="label block mb-3">Legal</span>
-          <h1 className="text-3xl sm:text-4xl font-black text-noc-white mb-3">
+          <h1 className="text-3xl sm:text-4xl font-semibold text-noc-white mb-3">
             Aviso de Privacidad
           </h1>
           <p className="text-zinc-600 text-xs font-mono">

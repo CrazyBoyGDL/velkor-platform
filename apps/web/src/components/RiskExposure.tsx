@@ -51,7 +51,7 @@ function RiskItem({ risk }: { risk: typeof RISKS[number] }) {
       {/* Domain label */}
       <div className="flex items-center gap-2 mb-3">
         <span className="w-1 h-1 rounded-full flex-shrink-0" style={{ background: color + 'bb' }} />
-        <span className="text-[9px] font-mono uppercase tracking-normal" style={{ color: 'rgba(100,116,139,0.50)' }}>
+        <span className="text-xs font-mono uppercase tracking-normal" style={{ color: 'rgba(100,116,139,0.50)' }}>
           {domain}
         </span>
       </div>
@@ -62,12 +62,12 @@ function RiskItem({ risk }: { risk: typeof RISKS[number] }) {
         <p className="text-zinc-500 text-[13px] leading-relaxed">{body}</p>
         <div className="grid gap-3">
           <div className="pl-4" style={{ borderLeft: `1px solid ${color}55` }}>
-            <div className="text-[10px] font-mono text-zinc-600 mb-1">control minimo</div>
+            <div className="text-xs font-mono text-zinc-600 mb-1">control minimo</div>
             <p className="text-zinc-400 text-[12.5px] leading-relaxed">{control}</p>
           </div>
           <div className="grid gap-1.5">
             {signals.slice(0, 1).map((s) => (
-              <span key={s} className="text-[10px] font-mono leading-snug text-zinc-700">
+              <span key={s} className="text-xs font-mono leading-snug text-zinc-700">
                 {s}
               </span>
             ))}

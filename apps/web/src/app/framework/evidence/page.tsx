@@ -374,7 +374,7 @@ function EvidenceCard({ item }: { item: EvidenceItem }) {
           </div>
         </div>
         <h3 className="text-zinc-200 text-[13px] font-semibold leading-snug mb-2">{item.title}</h3>
-        <p className="text-zinc-500 text-[11px] leading-relaxed">{item.summary}</p>
+        <p className="text-zinc-500 text-xs leading-relaxed">{item.summary}</p>
         <div className="evidence-card-state">
           <span>{item.category}</span>
           <i />
@@ -388,19 +388,19 @@ function EvidenceCard({ item }: { item: EvidenceItem }) {
             {item.environment && (
               <div className="grid grid-cols-[5.5rem_1fr] gap-3">
                 <span className="text-[8.5px] font-mono text-zinc-700">Contexto</span>
-                <span className="text-[10px] font-mono text-zinc-500 leading-snug">{item.environment}</span>
+                <span className="text-xs font-mono text-zinc-500 leading-snug">{item.environment}</span>
               </div>
             )}
             {item.fieldNote && (
               <div className="grid grid-cols-[5.5rem_1fr] gap-3">
                 <span className="text-[8.5px] font-mono text-zinc-700">Nota</span>
-                <span className="text-[10px] font-mono text-zinc-500 leading-snug">{item.fieldNote}</span>
+                <span className="text-xs font-mono text-zinc-500 leading-snug">{item.fieldNote}</span>
               </div>
             )}
             {item.decision && (
               <div className="grid grid-cols-[5.5rem_1fr] gap-3">
                 <span className="text-[8.5px] font-mono text-zinc-700">Decisión</span>
-                <span className="text-[10px] font-mono text-zinc-400 leading-snug">{item.decision}</span>
+                <span className="text-xs font-mono text-zinc-400 leading-snug">{item.decision}</span>
               </div>
             )}
           </div>
@@ -418,8 +418,8 @@ function EvidenceCard({ item }: { item: EvidenceItem }) {
         <div className="evidence-elements-mobile space-y-1.5" data-hidden-count="Más controles disponibles en versión completa">
           {item.elements.map((el, i) => (
             <div key={i} className="evidence-element flex items-start gap-2">
-              <span className="text-[9px] font-mono text-zinc-700 flex-shrink-0 mt-0.5">→</span>
-              <span className="text-[10px] font-mono text-zinc-500 leading-snug">{el}</span>
+              <span className="text-xs font-mono text-zinc-700 flex-shrink-0 mt-0.5">→</span>
+              <span className="text-xs font-mono text-zinc-500 leading-snug">{el}</span>
             </div>
           ))}
         </div>
@@ -430,7 +430,7 @@ function EvidenceCard({ item }: { item: EvidenceItem }) {
         className="px-5 py-2.5 flex items-center justify-between gap-3"
         style={{ borderTop: '1px solid rgba(255,255,255,0.04)' }}
       >
-        <span className="text-[9px] font-mono text-zinc-700 leading-snug flex-1 min-w-0">
+        <span className="text-xs font-mono text-zinc-700 leading-snug flex-1 min-w-0">
           {item.redaction ??
            (item.status === 'sanitized' ? 'Datos de proyecto anonimizados' :
            item.status === 'template'  ? 'Disponible bajo NDA' :
@@ -471,23 +471,23 @@ function OperationalWalkthrough() {
         style={{ borderBottom: '1px solid rgba(255,255,255,0.05)', paddingBottom: '14px' }}
       >
         <span className="text-zinc-300 font-semibold text-sm">Walkthrough operacional</span>
-        <span className="text-zinc-700 text-[10px] font-mono">Incidente sanitizado · red + video + continuidad</span>
+        <span className="text-zinc-700 text-xs font-mono">Incidente sanitizado · red + video + continuidad</span>
       </div>
 
       <div className="evidence-operation-panel p-5 sm:p-6">
         <div className="grid lg:grid-cols-[1.1fr_0.9fr] gap-6">
           <div>
-            <div className="text-[9px] font-mono text-zinc-700 uppercase tracking-[0.16em] mb-3">
+            <div className="text-xs font-mono text-zinc-700 uppercase tracking-[0.16em] mb-3">
               Rastro de decisión
             </div>
             <div className="space-y-3">
               {WALKTHROUGH_STEPS.map(step => (
                 <div key={step.phase} className="evidence-trace-row">
-                  <span className="text-[10px] font-mono text-[#7f9eb4]">{step.phase}</span>
+                  <span className="text-xs font-mono text-[#7f9eb4]">{step.phase}</span>
                   <div>
                     <h3 className="text-zinc-300 text-sm font-semibold">{step.title}</h3>
                     <p className="text-zinc-500 text-[12px] leading-relaxed mt-1">{step.note}</p>
-                    <p className="text-zinc-700 text-[10px] font-mono mt-2">{step.artifact}</p>
+                    <p className="text-zinc-700 text-xs font-mono mt-2">{step.artifact}</p>
                   </div>
                 </div>
               ))}
@@ -495,16 +495,16 @@ function OperationalWalkthrough() {
           </div>
 
           <aside className="evidence-assessment-demo">
-            <div className="text-[9px] font-mono text-zinc-700 uppercase tracking-[0.16em] mb-3">
+            <div className="text-xs font-mono text-zinc-700 uppercase tracking-[0.16em] mb-3">
               Assessment interpretado
             </div>
             <div className="space-y-3">
               {ASSESSMENT_DEMO.map(row => (
                 <div key={row.metric} className="grid grid-cols-[5.5rem_1fr] gap-3">
-                  <span className="text-[10px] font-mono text-zinc-700">{row.metric}</span>
+                  <span className="text-xs font-mono text-zinc-700">{row.metric}</span>
                   <div>
                     <div className="text-zinc-300 text-sm font-semibold">{row.value}</div>
-                    <p className="text-zinc-500 text-[11px] leading-relaxed mt-0.5">{row.note}</p>
+                    <p className="text-zinc-500 text-xs leading-relaxed mt-0.5">{row.note}</p>
                   </div>
                 </div>
               ))}
@@ -562,8 +562,8 @@ export default function EvidencePage() {
               { k: 'Acceso full',  v: 'NDA / proyecto activo' },
             ].map(({ k, v }) => (
               <div key={k} className="flex items-center gap-1.5">
-                <span className="text-[9px] font-mono text-zinc-700 uppercase tracking-widest">{k}</span>
-                <span className="text-[11px] font-mono text-zinc-400">{v}</span>
+                <span className="text-xs font-mono text-zinc-700 uppercase tracking-widest">{k}</span>
+                <span className="text-xs font-mono text-zinc-400">{v}</span>
               </div>
             ))}
           </div>
@@ -610,7 +610,7 @@ export default function EvidencePage() {
                 style={{ borderBottom: '1px solid rgba(255,255,255,0.05)', paddingBottom: '14px' }}
               >
                 <span className="text-zinc-300 font-semibold text-sm">{cat}</span>
-                <span className="text-zinc-700 text-[10px] font-mono">{items.length} documentos</span>
+                <span className="text-zinc-700 text-xs font-mono">{items.length} documentos</span>
               </div>
               <div className="evidence-grid grid sm:grid-cols-2 gap-4">
                 {items.map(item => (
@@ -628,7 +628,7 @@ export default function EvidencePage() {
             style={{ borderBottom: '1px solid rgba(255,255,255,0.05)', paddingBottom: '14px' }}
           >
             <span className="text-zinc-300 font-semibold text-sm">Diagramas de arquitectura</span>
-            <span className="text-zinc-700 text-[10px] font-mono">4 diagramas operacionales</span>
+            <span className="text-zinc-700 text-xs font-mono">4 diagramas operacionales</span>
           </div>
 
           <div className="space-y-8">
@@ -642,11 +642,11 @@ export default function EvidencePage() {
                   <span className="text-[8.5px] font-mono font-bold uppercase tracking-[0.14em] px-2 py-0.5 rounded" style={{ color: '#3d88a5', background: 'rgba(61,136,165,0.1)', border: '1px solid rgba(61,136,165,0.2)' }}>DIAGRAMA</span>
                   <span className="text-zinc-300 text-[12px] font-semibold">Segmentación VLAN · Sede corporativa con sucursales</span>
                 </div>
-                <span className="text-[9px] font-mono text-zinc-700">Referencia</span>
+                <span className="text-xs font-mono text-zinc-700">Referencia</span>
               </div>
               <div className="p-5" style={{ background: '#06080f' }}>
                 <DiagramTracker diagramId="vlan-architecture" context="evidence-library" />
-                <p className="diagram-scroll-hint text-[9px] font-mono text-zinc-700 mb-2 items-center gap-1">
+                <p className="diagram-scroll-hint text-xs font-mono text-zinc-700 mb-2 items-center gap-1">
                   <span>←</span><span>Desplaza para ver el diagrama</span><span>→</span>
                 </p>
                 <div className="arch-diagram-wrapper">
@@ -654,7 +654,7 @@ export default function EvidencePage() {
                 </div>
               </div>
               <div className="px-5 py-2.5" style={{ borderTop: '1px solid rgba(255,255,255,0.04)' }}>
-                <p className="text-[10px] font-mono text-zinc-700">FortiGate NGFW · 6 VLANs funcionales · ACL inter-VLAN explícita · deny implícito como regla final</p>
+                <p className="text-xs font-mono text-zinc-700">FortiGate NGFW · 6 VLANs funcionales · ACL inter-VLAN explícita · deny implícito como regla final</p>
               </div>
             </div>
 
@@ -668,7 +668,7 @@ export default function EvidencePage() {
                   <span className="text-[8.5px] font-mono font-bold uppercase tracking-[0.14em] px-2 py-0.5 rounded" style={{ color: '#3d88a5', background: 'rgba(61,136,165,0.1)', border: '1px solid rgba(61,136,165,0.2)' }}>DIAGRAMA</span>
                   <span className="text-zinc-300 text-[12px] font-semibold">Flujo de Gobierno de Identidad · Entra ID + Acceso Condicional</span>
                 </div>
-                <span className="text-[9px] font-mono text-zinc-700">Referencia</span>
+                <span className="text-xs font-mono text-zinc-700">Referencia</span>
               </div>
               <div className="p-5" style={{ background: '#06080f' }}>
                 <DiagramTracker diagramId="entra-id-governance-flow" context="evidence-library" />
@@ -677,7 +677,7 @@ export default function EvidencePage() {
                 </div>
               </div>
               <div className="px-5 py-2.5" style={{ borderTop: '1px solid rgba(255,255,255,0.04)' }}>
-                <p className="text-[10px] font-mono text-zinc-700">Entra ID P2 · Identity Protection · Acceso Condicional · PIM · Decisión: Grant / Deny por condición</p>
+                <p className="text-xs font-mono text-zinc-700">Entra ID P2 · Identity Protection · Acceso Condicional · PIM · Decisión: Grant / Deny por condición</p>
               </div>
             </div>
 
@@ -691,7 +691,7 @@ export default function EvidencePage() {
                   <span className="text-[8.5px] font-mono font-bold uppercase tracking-[0.14em] px-2 py-0.5 rounded" style={{ color: '#3d88a5', background: 'rgba(61,136,165,0.1)', border: '1px solid rgba(61,136,165,0.2)' }}>DIAGRAMA</span>
                   <span className="text-zinc-300 text-[12px] font-semibold">Ciclo de Vida de Dispositivo · Intune MDM / Autopilot</span>
                 </div>
-                <span className="text-[9px] font-mono text-zinc-700">Referencia</span>
+                <span className="text-xs font-mono text-zinc-700">Referencia</span>
               </div>
               <div className="p-5" style={{ background: '#06080f' }}>
                 <DiagramTracker diagramId="intune-lifecycle" context="evidence-library" />
@@ -700,7 +700,7 @@ export default function EvidencePage() {
                 </div>
               </div>
               <div className="px-5 py-2.5" style={{ borderTop: '1px solid rgba(255,255,255,0.04)' }}>
-                <p className="text-[10px] font-mono text-zinc-700">Windows Autopilot · Enrollment · Compliance check · Provisioning de apps · Retire / Wipe en offboarding</p>
+                <p className="text-xs font-mono text-zinc-700">Windows Autopilot · Enrollment · Compliance check · Provisioning de apps · Retire / Wipe en offboarding</p>
               </div>
             </div>
 
@@ -714,7 +714,7 @@ export default function EvidencePage() {
                   <span className="text-[8.5px] font-mono font-bold uppercase tracking-[0.14em] px-2 py-0.5 rounded" style={{ color: '#3d88a5', background: 'rgba(61,136,165,0.1)', border: '1px solid rgba(61,136,165,0.2)' }}>DIAGRAMA</span>
                   <span className="text-zinc-300 text-[12px] font-semibold">Infraestructura Híbrida · Cloud + On-Premises</span>
                 </div>
-                <span className="text-[9px] font-mono text-zinc-700">Referencia</span>
+                <span className="text-xs font-mono text-zinc-700">Referencia</span>
               </div>
               <div className="p-5" style={{ background: '#06080f' }}>
                 <DiagramTracker diagramId="hybrid-infra-map" context="evidence-library" />
@@ -723,7 +723,7 @@ export default function EvidencePage() {
                 </div>
               </div>
               <div className="px-5 py-2.5" style={{ borderTop: '1px solid rgba(255,255,255,0.04)' }}>
-                <p className="text-[10px] font-mono text-zinc-700">AD on-premises + Entra Connect Sync · Entra ID / Intune / Defender en Azure · FortiGate perimetral en sede</p>
+                <p className="text-xs font-mono text-zinc-700">AD on-premises + Entra Connect Sync · Entra ID / Intune / Defender en Azure · FortiGate perimetral en sede</p>
               </div>
             </div>
           </div>
@@ -734,8 +734,8 @@ export default function EvidencePage() {
           className="card p-8 text-center mb-8"
           style={{ borderColor: 'rgba(72,120,176,0.12)' }}
         >
-          <div className="text-[9.5px] font-mono text-zinc-700 uppercase tracking-widest mb-3">Acceso a documentación completa</div>
-          <h2 className="text-xl font-black text-noc-white mb-3">
+          <div className="text-xs font-mono text-zinc-700 uppercase tracking-widest mb-3">Acceso a documentación completa</div>
+          <h2 className="text-xl font-semibold text-noc-white mb-3">
             Políticas, runbooks y arquitecturas sin sanitizar
           </h2>
           <p className="text-zinc-500 text-sm leading-relaxed max-w-lg mx-auto mb-6">
@@ -747,7 +747,7 @@ export default function EvidencePage() {
         </div>
 
         {/* Evidence links */}
-        <div className="flex flex-wrap items-center gap-4 justify-center text-[10px] font-mono text-zinc-700">
+        <div className="flex flex-wrap items-center gap-4 justify-center text-xs font-mono text-zinc-700">
           <Link href="/framework" className="hover:text-zinc-500 transition-colors">← Metodología</Link>
           <span>·</span>
           <Link href="/casos" className="hover:text-zinc-500 transition-colors">Casos de ingeniería</Link>

@@ -34,7 +34,7 @@ function QLabel({ children, hint }: { children: React.ReactNode; hint?: string }
   return (
     <div className="mb-3">
       <div className="text-zinc-300 text-sm font-medium leading-snug">{children}</div>
-      {hint && <div className="text-zinc-600 text-[11px] mt-1 leading-snug">{hint}</div>}
+      {hint && <div className="text-zinc-600 text-xs mt-1 leading-snug">{hint}</div>}
     </div>
   )
 }
@@ -53,7 +53,7 @@ function Radio({
       }`}
     >
       <div className="text-sm font-medium leading-snug">{label}</div>
-      {sub && <div className="text-[11px] text-zinc-600 mt-0.5 leading-snug">{sub}</div>}
+      {sub && <div className="text-xs text-zinc-600 mt-0.5 leading-snug">{sub}</div>}
     </button>
   )
 }
@@ -88,7 +88,7 @@ function Check({
 function Divider({ label }: { label: string }) {
   return (
     <div className="flex items-center gap-3 mt-6 mb-5">
-      <span className="text-[9.5px] font-mono font-bold uppercase tracking-[0.18em] text-zinc-700">{label}</span>
+      <span className="text-xs font-mono font-bold uppercase tracking-[0.18em] text-zinc-700">{label}</span>
       <div className="flex-1 h-px" style={{ background: 'rgba(255,255,255,0.05)' }} />
     </div>
   )
@@ -109,7 +109,7 @@ function StepProgress({ current }: { current: number }) {
       <div className="flex items-center gap-1 mb-3">
         {STEPS.map((step, i) => (
           <div key={step.n} className="flex items-center gap-1 flex-1">
-            <div className={`w-6 h-6 rounded-full border flex items-center justify-center text-[10px] font-mono font-bold transition-all ${
+            <div className={`w-6 h-6 rounded-full border flex items-center justify-center text-xs font-mono font-bold transition-all ${
               step.n < current  ? 'border-[#4878b0] bg-[#4878b0] text-white' :
               step.n === current ? 'border-[#4878b0]/70 bg-[#4878b0]/12 text-[#7aa8cc]' :
                                    'border-zinc-800 text-zinc-700'
@@ -128,7 +128,7 @@ function StepProgress({ current }: { current: number }) {
       </div>
       <div className="flex items-baseline gap-2">
         <span className="text-zinc-400 text-sm font-semibold">{STEPS[current - 1].label}</span>
-        <span className="text-zinc-700 text-[11px] font-mono">Paso {current} de {STEPS.length}</span>
+        <span className="text-zinc-700 text-xs font-mono">Paso {current} de {STEPS.length}</span>
       </div>
     </div>
   )
@@ -140,8 +140,8 @@ function ScoreBar({ label, score, color }: { label: string; score: number; color
   return (
     <div className="mb-4">
       <div className="flex items-center justify-between mb-1.5">
-        <span className="text-[10px] font-mono uppercase tracking-[0.14em] text-zinc-600">{label}</span>
-        <span className="text-[11px] font-mono font-bold" style={{ color }}>{score}<span className="text-zinc-700">/100</span></span>
+        <span className="text-xs font-mono uppercase tracking-[0.14em] text-zinc-600">{label}</span>
+        <span className="text-xs font-mono font-bold" style={{ color }}>{score}<span className="text-zinc-700">/100</span></span>
       </div>
       <div className="h-1 bg-surface-raised rounded-full overflow-hidden">
         <div
@@ -232,7 +232,7 @@ function ResultsScreen({
               Generar informe PDF
             </button>
           </div>
-          <h1 className="text-3xl sm:text-4xl font-black text-noc-white leading-tight tracking-heading">
+          <h1 className="text-3xl sm:text-4xl font-semibold text-noc-white leading-tight tracking-heading">
             Resumen Operacional
           </h1>
           <p className="text-zinc-500 text-sm mt-2">{company} · Evaluación de infraestructura IT</p>
@@ -242,9 +242,9 @@ function ResultsScreen({
         <div className="card p-6 mb-5">
           <div className="grid sm:grid-cols-2 gap-6">
             <div>
-              <div className="label text-[9.5px] mb-3">Madurez general</div>
+              <div className="label text-xs mb-3">Madurez general</div>
               <div className="flex items-baseline gap-2 mb-2">
-                <span className="text-[3.5rem] font-black font-mono leading-none tabular-nums" style={{ color: expColor }}>
+                <span className="text-[3.5rem] font-semibold font-mono leading-none tabular-nums" style={{ color: expColor }}>
                   {scores.overall}
                 </span>
                 <span className="text-zinc-700 text-xl font-mono">/100</span>
@@ -252,7 +252,7 @@ function ResultsScreen({
               <div className="text-zinc-300 text-sm font-semibold mb-1">{scores.maturityLabel}</div>
               <div className="text-zinc-600 text-xs leading-relaxed">{scores.maturityDesc}</div>
               <div
-                className="inline-flex items-center gap-2 mt-3 px-3 py-1.5 rounded-lg text-[11px] font-mono font-semibold"
+                className="inline-flex items-center gap-2 mt-3 px-3 py-1.5 rounded-lg text-xs font-mono font-semibold"
                 style={{ background: expColor + '14', border: `1px solid ${expColor}28`, color: expColor }}
               >
                 <span className="w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: expColor }} />
@@ -260,7 +260,7 @@ function ResultsScreen({
               </div>
             </div>
             <div className="pt-1">
-              <div className="label text-[9.5px] mb-4">Evaluación por dominio</div>
+              <div className="label text-xs mb-4">Evaluación por dominio</div>
               <ScoreBar label="Infraestructura"     score={scores.infrastructure} color="#4878b0" />
               <ScoreBar label="Identidad & Gobierno" score={scores.identity}      color="#3a7858" />
               <ScoreBar label="Operaciones"          score={scores.operations}    color="#3d88a5" />
@@ -271,7 +271,7 @@ function ResultsScreen({
         {/* Risk flags */}
         {scores.flags.length > 0 && (
           <div className="card p-6 mb-5">
-            <div className="label text-[9.5px] mb-4">
+            <div className="label text-xs mb-4">
               Hallazgos de riesgo — {scores.criticalCount} críticos · {scores.highCount} altos
             </div>
             <div className="space-y-3">
@@ -286,7 +286,7 @@ function ResultsScreen({
                 >
                   <div className="flex items-center gap-2 mb-2">
                     <span
-                      className="text-[9px] font-mono font-bold px-2 py-0.5 rounded"
+                      className="text-xs font-mono font-bold px-2 py-0.5 rounded"
                       style={{
                         color:      SEVERITY_COLORS[flag.severity],
                         background: SEVERITY_COLORS[flag.severity] + '18',
@@ -295,12 +295,12 @@ function ResultsScreen({
                     >
                       {SEVERITY_LABELS[flag.severity]}
                     </span>
-                    <span className="text-[9.5px] font-mono uppercase tracking-[0.12em] text-zinc-700">
+                    <span className="text-xs font-mono uppercase tracking-[0.12em] text-zinc-700">
                       {flag.category}
                     </span>
                   </div>
                   <p className="text-zinc-300 text-[13px] font-medium leading-snug mb-1.5">{flag.finding}</p>
-                  <p className="text-zinc-600 text-[11px] font-mono leading-relaxed">→ {flag.recommendation}</p>
+                  <p className="text-zinc-600 text-xs font-mono leading-relaxed">→ {flag.recommendation}</p>
                 </div>
               ))}
             </div>
@@ -311,11 +311,11 @@ function ResultsScreen({
         <div className="grid sm:grid-cols-2 gap-5 mb-5">
           {scores.immediatePriorities.length > 0 && (
             <div className="card p-5">
-              <div className="label text-[9.5px] mb-4">Prioridades inmediatas</div>
+              <div className="label text-xs mb-4">Prioridades inmediatas</div>
               <div className="space-y-2.5">
                 {scores.immediatePriorities.slice(0, 5).map((p, i) => (
                   <div key={i} className="flex items-start gap-3">
-                    <span className="text-[10px] font-mono font-bold text-[#4878b0] flex-shrink-0 mt-0.5 tabular-nums">
+                    <span className="text-xs font-mono font-bold text-[#4878b0] flex-shrink-0 mt-0.5 tabular-nums">
                       {String(i + 1).padStart(2, '0')}
                     </span>
                     <p className="text-zinc-500 text-[12px] leading-snug">{p}</p>
@@ -327,12 +327,12 @@ function ResultsScreen({
 
           {scores.quickWins.length > 0 && (
             <div className="card p-5">
-              <div className="label text-[9.5px] mb-4">Victorias rápidas — 30–90 días</div>
+              <div className="label text-xs mb-4">Victorias rápidas — 30–90 días</div>
               <div className="space-y-2.5">
                 {scores.quickWins.map((w, i) => (
                   <div key={i} className="flex items-start gap-2.5">
                     <span className="text-[#3a7858] text-xs flex-shrink-0 mt-0.5">✓</span>
-                    <p className="text-zinc-500 text-[11px] font-mono leading-snug">{w}</p>
+                    <p className="text-zinc-500 text-xs font-mono leading-snug">{w}</p>
                   </div>
                 ))}
               </div>
@@ -343,7 +343,7 @@ function ResultsScreen({
         {/* Observations */}
         {scores.observations.length > 0 && (
           <div className="card p-5 mb-5">
-            <div className="label text-[9.5px] mb-4">Observaciones operacionales</div>
+            <div className="label text-xs mb-4">Observaciones operacionales</div>
             <div className="space-y-3">
               {scores.observations.map((obs, i) => (
                 <p key={i} className="text-zinc-500 text-[12px] leading-relaxed pl-3" style={{ borderLeft: '1px solid rgba(255,255,255,0.07)' }}>
@@ -356,7 +356,7 @@ function ResultsScreen({
 
         {/* Recommended phase + CTA */}
         <div className="card p-6 mb-5" style={{ borderColor: 'rgba(72,120,176,0.16)' }}>
-          <div className="label text-[9.5px] mb-3">Fase recomendada</div>
+          <div className="label text-xs mb-3">Fase recomendada</div>
           <p className="text-zinc-200 text-base font-semibold mb-2 leading-snug">{scores.recommendedPhase}</p>
           <p className="text-zinc-600 text-xs font-mono mb-5">
             Alcance estimado: {classification.estimatedScope} · {classification.engagementLabel}
@@ -376,8 +376,8 @@ function ResultsScreen({
 
         {/* Internal classification (shown for transparency/trust) */}
         <div className="card p-5 mb-8">
-          <div className="label text-[9.5px] mb-3">Clasificación del engagement</div>
-          <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 text-[11px] font-mono">
+          <div className="label text-xs mb-3">Clasificación del engagement</div>
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs font-mono">
             <div>
               <div className="text-zinc-700 mb-1">Segmento</div>
               <div className="text-zinc-400">{classification.segment}</div>
@@ -429,7 +429,7 @@ function Step1({
           { k: 'phone',   id: 'assessment-phone',   label: 'Teléfono',           type: 'tel',   ph: '+52 55 0000 0000', req: false, autoComplete: 'tel',          inputMode: 'tel',   enterKeyHint: 'next' },
         ] as const).map(({ k, id, label, type, ph, req, autoComplete, inputMode, enterKeyHint }) => (
           <div key={k}>
-            <label htmlFor={id} className="label text-[10px] block mb-1.5">{label}</label>
+            <label htmlFor={id} className="label text-xs block mb-1.5">{label}</label>
             <input
               id={id}
               name={k}
@@ -905,7 +905,7 @@ function Step5({
       </div>
 
       <div>
-        <label htmlFor="assessment-notes" className="label text-[10px] block mb-1.5">Contexto adicional <span className="text-zinc-700">(opcional)</span></label>
+        <label htmlFor="assessment-notes" className="label text-xs block mb-1.5">Contexto adicional <span className="text-zinc-700">(opcional)</span></label>
         <textarea
           id="assessment-notes"
           name="notes"
@@ -1219,7 +1219,7 @@ export default function AssessmentsPage() {
         {/* Header */}
         <div className="mb-8">
           <span className="label">Evaluación operacional de infraestructura IT</span>
-          <h1 className="text-3xl sm:text-4xl font-black text-noc-white mt-3 mb-3 leading-tight tracking-heading">
+          <h1 className="text-3xl sm:text-4xl font-semibold text-noc-white mt-3 mb-3 leading-tight tracking-heading">
             Diagnóstico técnico<br />{' '}
             <span className="text-zinc-500">acotado y documentado</span>
           </h1>
@@ -1317,7 +1317,7 @@ export default function AssessmentsPage() {
         </div>
 
         {/* Completion note */}
-        <p className="text-center text-zinc-700 text-[11px] font-mono mt-5">
+        <p className="text-center text-zinc-700 text-xs font-mono mt-5">
           Resultado inmediato · Sin compromiso · Un ingeniero revisará tu evaluación en &lt; 24 h hábiles
         </p>
       </div>

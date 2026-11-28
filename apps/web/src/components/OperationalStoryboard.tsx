@@ -69,7 +69,7 @@ export default function OperationalStoryboard() {
                   <div className="label mb-2">Antes / después</div>
                   <h3 className="text-zinc-100 font-semibold text-lg">Mapa de madurez operativa</h3>
                 </div>
-                <div className="hidden sm:flex items-center gap-2 font-mono text-[10px] text-zinc-600">
+                <div className="hidden sm:flex items-center gap-2 font-mono text-xs text-zinc-600">
                   <span>riesgo</span>
                   <span className="h-px w-12 bg-white/[0.10]" />
                   <span>control</span>
@@ -80,12 +80,12 @@ export default function OperationalStoryboard() {
                 {ARCHITECTURE_LAYERS.map((layer) => (
                   <div key={layer.before} className="grid sm:grid-cols-[0.85fr_auto_1fr] gap-3 sm:gap-4 items-center">
                     <div className="storyboard-node p-4">
-                      <div className="text-zinc-500 text-[11px] font-mono mb-2">estado inicial</div>
+                      <div className="text-zinc-500 text-xs font-mono mb-2">estado inicial</div>
                       <div className="text-zinc-300 font-semibold text-sm">{layer.before}</div>
                     </div>
                     <div className="hidden sm:block h-px w-10 bg-gradient-to-r from-white/[0.08] to-white/[0.18]" />
                     <div className="storyboard-node p-4">
-                      <div className="text-zinc-500 text-[11px] font-mono mb-2">control operativo</div>
+                      <div className="text-zinc-500 text-xs font-mono mb-2">control operativo</div>
                       <div className="text-zinc-100 font-semibold text-sm mb-1">{layer.after}</div>
                       <p className="text-zinc-500 text-xs leading-relaxed">{layer.signal}</p>
                     </div>
@@ -103,7 +103,7 @@ export default function OperationalStoryboard() {
                     className="relative py-4 sm:px-4"
                     style={index > 0 ? { borderLeft: '1px solid rgba(255,255,255,0.07)' } : undefined}
                   >
-                    <div className="font-mono text-[11px] text-zinc-600 mb-3">{number}</div>
+                    <div className="font-mono text-xs text-zinc-600 mb-3">{number}</div>
                     <div className="text-zinc-200 font-semibold text-sm mb-2">{label}</div>
                     <p className="text-zinc-500 text-xs leading-relaxed">{detail}</p>
                   </div>
@@ -117,7 +117,7 @@ export default function OperationalStoryboard() {
                   <div className="label mb-2">Ambiente real sanitizado</div>
                   <h3 className="text-zinc-100 font-semibold text-lg">Notas que normalmente no aparecen en una propuesta</h3>
                 </div>
-                <span className="hidden sm:inline text-[10px] font-mono text-zinc-700">sin datos sensibles</span>
+                <span className="hidden sm:inline text-xs font-mono text-zinc-700">sin datos sensibles</span>
               </div>
               <div className="grid gap-0">
                 {FIELD_FRAGMENTS.map(([area, observation, decision]) => (
@@ -126,7 +126,7 @@ export default function OperationalStoryboard() {
                     className="grid sm:grid-cols-[0.45fr_1fr_1fr] gap-2 sm:gap-5 py-4"
                     style={{ borderTop: '1px solid rgba(255,255,255,0.045)' }}
                   >
-                    <div className="text-zinc-600 text-[11px] font-mono">{area}</div>
+                    <div className="text-zinc-600 text-xs font-mono">{area}</div>
                     <div className="text-zinc-400 text-sm leading-relaxed">{observation}</div>
                     <div className="text-zinc-600 text-xs leading-relaxed">{decision}</div>
                   </div>

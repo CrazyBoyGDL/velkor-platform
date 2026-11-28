@@ -23,13 +23,13 @@ function FieldRow({ field }: { field: ContentField }) {
   return (
     <div className="mb-3">
       <div className="flex items-center gap-2 mb-1">
-        <span className="font-mono text-[10px] text-zinc-500 uppercase tracking-wider">{field.label}</span>
+        <span className="font-mono text-xs text-zinc-500 uppercase tracking-wider">{field.label}</span>
         {field.required && (
-          <span className="font-mono text-[9px] text-zinc-700 border border-zinc-800 px-1 rounded">requerido</span>
+          <span className="font-mono text-xs text-zinc-700 border border-zinc-800 px-1 rounded">requerido</span>
         )}
       </div>
       <div
-        className="w-full px-3 py-2 rounded text-[11px] text-zinc-700 font-mono"
+        className="w-full px-3 py-2 rounded text-xs text-zinc-700 font-mono"
         style={{ background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.06)' }}
       >
         {field.hint}
@@ -41,7 +41,7 @@ function FieldRow({ field }: { field: ContentField }) {
 function ExampleRow({ label, value, color }: { label: string; value: string; color: string }) {
   return (
     <div className="mb-3">
-      <div className="font-mono text-[10px] mb-1" style={{ color }}>
+      <div className="font-mono text-xs mb-1" style={{ color }}>
         {label.toUpperCase()}
       </div>
       <div
@@ -69,11 +69,11 @@ function TemplateCard({ template }: { template: ContentTemplate }) {
       >
         <div className="flex items-start justify-between gap-4 mb-2">
           <div>
-            <div className="font-mono text-[10px] text-zinc-600 mb-1 uppercase tracking-wider">{template.type}</div>
-            <h2 className="text-noc-white font-black text-xl">{template.name}</h2>
+            <div className="font-mono text-xs text-zinc-600 mb-1 uppercase tracking-wider">{template.type}</div>
+            <h2 className="text-noc-white font-semibold text-xl">{template.name}</h2>
           </div>
           <span
-            className="font-mono text-[10px] px-2.5 py-1 rounded flex-shrink-0 mt-1"
+            className="font-mono text-xs px-2.5 py-1 rounded flex-shrink-0 mt-1"
             style={{ color, background: color + '18', border: `1px solid ${color}30` }}
           >
             {template.estimatedLength}
@@ -84,7 +84,7 @@ function TemplateCard({ template }: { template: ContentTemplate }) {
 
       {/* Hook pattern */}
       <div className="px-7 py-4" style={{ borderBottom: '1px solid rgba(255,255,255,0.05)' }}>
-        <div className="font-mono text-[10px] text-zinc-600 mb-2 uppercase tracking-wider">Patrón de apertura (LinkedIn hook)</div>
+        <div className="font-mono text-xs text-zinc-600 mb-2 uppercase tracking-wider">Patrón de apertura (LinkedIn hook)</div>
         <div
           className="px-4 py-3 rounded text-sm text-zinc-300 italic leading-relaxed"
           style={{ background: 'rgba(255,255,255,0.025)', borderLeft: `2px solid ${color}` }}
@@ -98,12 +98,12 @@ function TemplateCard({ template }: { template: ContentTemplate }) {
 
         {/* Structure */}
         <div className="px-7 py-6">
-          <div className="font-mono text-[10px] text-zinc-600 mb-4 uppercase tracking-wider">Estructura de campos</div>
+          <div className="font-mono text-xs text-zinc-600 mb-4 uppercase tracking-wider">Estructura de campos</div>
           {template.fields.map(field => (
             <FieldRow key={field.key} field={field} />
           ))}
           <div
-            className="mt-4 px-3 py-2 rounded text-[10px] font-mono text-zinc-700"
+            className="mt-4 px-3 py-2 rounded text-xs font-mono text-zinc-700"
             style={{ background: 'rgba(255,255,255,0.02)', border: '1px dashed rgba(255,255,255,0.08)' }}
           >
             Copiar estructura: {template.fields.map(f => f.label).join(' / ')}
@@ -112,7 +112,7 @@ function TemplateCard({ template }: { template: ContentTemplate }) {
 
         {/* Example */}
         <div className="px-7 py-6">
-          <div className="font-mono text-[10px] mb-4 uppercase tracking-wider" style={{ color }}>
+          <div className="font-mono text-xs mb-4 uppercase tracking-wider" style={{ color }}>
             Ejemplo poblado
           </div>
           {template.fields.map(field => (
@@ -142,15 +142,15 @@ export default function ContentEnginePage() {
           <div className="flex items-center gap-3 mb-4">
             <Link
               href="/framework"
-              className="text-zinc-600 text-[10px] font-mono hover:text-zinc-400 transition-colors"
+              className="text-zinc-600 text-xs font-mono hover:text-zinc-400 transition-colors"
             >
               ← Framework
             </Link>
-            <span className="text-zinc-800 text-[10px] font-mono">/</span>
-            <span className="text-zinc-600 text-[10px] font-mono">content-engine</span>
+            <span className="text-zinc-800 text-xs font-mono">/</span>
+            <span className="text-zinc-600 text-xs font-mono">content-engine</span>
           </div>
           <span className="label block mb-3">Distribución de autoridad operacional</span>
-          <h1 className="text-4xl sm:text-5xl font-black text-noc-white mt-3 mb-4">
+          <h1 className="text-4xl sm:text-5xl font-semibold text-noc-white mt-3 mb-4">
             Motor de contenido técnico
           </h1>
           <p className="text-zinc-500 max-w-2xl leading-relaxed text-sm">
@@ -160,7 +160,7 @@ export default function ContentEnginePage() {
             className="mt-6 px-4 py-3 rounded-lg inline-block"
             style={{ background: 'rgba(255,255,255,0.025)', border: '1px solid rgba(255,255,255,0.07)' }}
           >
-            <div className="font-mono text-[10px] text-zinc-600">
+            <div className="font-mono text-xs text-zinc-600">
               {contentTemplates.length} formatos · Activos de autoridad · Evidencia · Casos · Frameworks · Basado en proyectos reales
             </div>
           </div>
@@ -172,12 +172,12 @@ export default function ContentEnginePage() {
             className="p-5 rounded-xl"
             style={{ background: 'rgba(255,255,255,0.018)', border: '1px solid rgba(255,255,255,0.06)' }}
           >
-            <div className="font-mono text-[10px] text-zinc-600 mb-4 uppercase tracking-wider">Categorías técnicas</div>
+            <div className="font-mono text-xs text-zinc-600 mb-4 uppercase tracking-wider">Categorías técnicas</div>
             <div className="grid sm:grid-cols-2 gap-3">
               {Object.entries(technicalCategories).map(([key, cat]) => (
                 <div key={key} className="rounded-lg p-3" style={{ background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.05)' }}>
                   <div className="text-zinc-300 text-[12px] font-semibold mb-1">{cat.label}</div>
-                  <p className="text-zinc-600 text-[11px] leading-relaxed">{cat.description}</p>
+                  <p className="text-zinc-600 text-xs leading-relaxed">{cat.description}</p>
                 </div>
               ))}
             </div>
@@ -187,12 +187,12 @@ export default function ContentEnginePage() {
             className="p-5 rounded-xl"
             style={{ background: 'rgba(72,120,176,0.035)', border: '1px solid rgba(72,120,176,0.12)' }}
           >
-            <div className="font-mono text-[10px] text-zinc-600 mb-4 uppercase tracking-wider">Reglas del asset</div>
+            <div className="font-mono text-xs text-zinc-600 mb-4 uppercase tracking-wider">Reglas del asset</div>
             <div className="space-y-3">
               {authorityAssetRules.map((rule, i) => (
                 <div key={rule} className="flex items-start gap-3">
-                  <span className="text-[10px] font-mono text-[#4878b0] tabular-nums">{String(i + 1).padStart(2, '0')}</span>
-                  <p className="text-zinc-500 text-[11px] leading-relaxed">{rule}</p>
+                  <span className="text-xs font-mono text-[#4878b0] tabular-nums">{String(i + 1).padStart(2, '0')}</span>
+                  <p className="text-zinc-500 text-xs leading-relaxed">{rule}</p>
                 </div>
               ))}
             </div>
@@ -203,14 +203,14 @@ export default function ContentEnginePage() {
           className="mb-12 p-5 rounded-xl"
           style={{ background: 'rgba(255,255,255,0.018)', border: '1px solid rgba(255,255,255,0.06)' }}
         >
-          <div className="font-mono text-[10px] text-zinc-600 mb-4 uppercase tracking-wider">Taxonomía operacional</div>
+          <div className="font-mono text-xs text-zinc-600 mb-4 uppercase tracking-wider">Taxonomía operacional</div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
             {operationalTagGroups.map(group => (
               <div key={group.group} className="rounded-lg p-3" style={{ background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.05)' }}>
-                <div className="text-zinc-400 text-[11px] font-semibold mb-2">{group.group}</div>
+                <div className="text-zinc-400 text-xs font-semibold mb-2">{group.group}</div>
                 <div className="flex flex-wrap gap-1.5">
                   {group.tags.map(tag => (
-                    <span key={tag} className="text-[9px] font-mono text-zinc-700 px-1.5 py-0.5 rounded" style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.05)' }}>
+                    <span key={tag} className="text-xs font-mono text-zinc-700 px-1.5 py-0.5 rounded" style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.05)' }}>
                       {tag}
                     </span>
                   ))}
@@ -225,16 +225,16 @@ export default function ContentEnginePage() {
           className="mb-12 p-5 rounded-xl"
           style={{ background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.06)' }}
         >
-          <div className="font-mono text-[10px] text-zinc-600 mb-4 uppercase tracking-wider">Índice de formatos</div>
+          <div className="font-mono text-xs text-zinc-600 mb-4 uppercase tracking-wider">Índice de formatos</div>
           <div className="space-y-2">
             {contentTemplates.map((t, i) => {
               const color = TYPE_COLORS[t.type] ?? '#b07828'
               return (
                 <div key={t.id} className="flex items-center gap-3">
-                  <span className="font-mono text-[10px] text-zinc-700 w-5 flex-shrink-0">0{i + 1}</span>
+                  <span className="font-mono text-xs text-zinc-700 w-5 flex-shrink-0">0{i + 1}</span>
                   <span className="w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: color }} />
-                  <span className="font-mono text-[11px] text-zinc-400">{t.name}</span>
-                  <span className="font-mono text-[10px] text-zinc-700 ml-auto">{t.estimatedLength}</span>
+                  <span className="font-mono text-xs text-zinc-400">{t.name}</span>
+                  <span className="font-mono text-xs text-zinc-700 ml-auto">{t.estimatedLength}</span>
                 </div>
               )
             })}
@@ -245,31 +245,31 @@ export default function ContentEnginePage() {
           className="mb-12 p-5 rounded-xl"
           style={{ background: 'rgba(58,120,88,0.035)', border: '1px solid rgba(58,120,88,0.12)' }}
         >
-          <div className="font-mono text-[10px] text-zinc-600 mb-4 uppercase tracking-wider">Sistema LinkedIn de autoridad</div>
+          <div className="font-mono text-xs text-zinc-600 mb-4 uppercase tracking-wider">Sistema LinkedIn de autoridad</div>
           <div className="grid md:grid-cols-2 gap-4">
             {linkedinAuthorityFormats.map(format => (
               <div key={format.id} className="rounded-lg p-4" style={{ background: 'rgba(255,255,255,0.018)', border: '1px solid rgba(255,255,255,0.055)' }}>
-                <div className="font-mono text-[9px] text-[#3a7858] uppercase tracking-wider mb-1">{format.type}</div>
+                <div className="font-mono text-xs text-[#3a7858] uppercase tracking-wider mb-1">{format.type}</div>
                 <h2 className="text-zinc-200 font-semibold text-sm mb-2">{format.name}</h2>
-                <p className="text-zinc-600 text-[11px] leading-relaxed mb-3">{format.useWhen}</p>
+                <p className="text-zinc-600 text-xs leading-relaxed mb-3">{format.useWhen}</p>
                 <div className="space-y-1.5 mb-3">
                   {format.structure.slice(0, 5).map((item, i) => (
                     <div key={item} className="flex items-start gap-2">
-                      <span className="text-[9px] font-mono text-zinc-700 tabular-nums">{String(i + 1).padStart(2, '0')}</span>
-                      <span className="text-[10.5px] font-mono text-zinc-500">{item}</span>
+                      <span className="text-xs font-mono text-zinc-700 tabular-nums">{String(i + 1).padStart(2, '0')}</span>
+                      <span className="text-xs font-mono text-zinc-500">{item}</span>
                     </div>
                   ))}
                 </div>
                 {format.carouselSlides?.length ? (
                   <div className="flex flex-wrap gap-1.5 mb-3">
                     {format.carouselSlides.map(slide => (
-                      <span key={slide} className="text-[9px] font-mono text-zinc-700 px-1.5 py-0.5 rounded" style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.05)' }}>
+                      <span key={slide} className="text-xs font-mono text-zinc-700 px-1.5 py-0.5 rounded" style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.05)' }}>
                         {slide}
                       </span>
                     ))}
                   </div>
                 ) : null}
-                <p className="text-zinc-600 text-[11px] italic leading-relaxed">{format.prompt}</p>
+                <p className="text-zinc-600 text-xs italic leading-relaxed">{format.prompt}</p>
               </div>
             ))}
           </div>
@@ -285,7 +285,7 @@ export default function ContentEnginePage() {
           className="mt-4 p-6 rounded-xl"
           style={{ background: 'rgba(176,120,40,0.04)', border: '1px solid rgba(176,120,40,0.12)' }}
         >
-          <div className="font-mono text-[10px] text-zinc-600 mb-3 uppercase tracking-wider">Notas de uso</div>
+          <div className="font-mono text-xs text-zinc-600 mb-3 uppercase tracking-wider">Notas de uso</div>
           <ul className="space-y-2">
             {[
               'Cada formato produce una publicación de LinkedIn autónoma — no requiere enlace externo para tener valor.',
@@ -304,7 +304,7 @@ export default function ContentEnginePage() {
 
         {/* Footer links */}
         <div className="mt-10 pt-8 border-t border-surface-border">
-          <div className="font-mono text-[10px] text-zinc-700 mb-4 uppercase tracking-wider">Referencias relacionadas</div>
+          <div className="font-mono text-xs text-zinc-700 mb-4 uppercase tracking-wider">Referencias relacionadas</div>
           <div className="flex flex-wrap gap-4">
             <Link href="/framework/evidence" className="text-zinc-500 hover:text-zinc-300 text-xs font-mono transition-colors flex items-center gap-1">
               <span style={{ color: '#4878b0' }}>→</span> Biblioteca de evidencia operacional

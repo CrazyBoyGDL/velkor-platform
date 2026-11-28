@@ -179,8 +179,8 @@ export default function TurnstileWidget({
       />
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <div className="label text-[9.5px] mb-1">{verificationLabel}</div>
-          <p className="text-[11px] text-zinc-600 leading-snug">
+          <div className="label text-xs mb-1">{verificationLabel}</div>
+          <p className="text-xs text-zinc-600 leading-snug">
             {verificationHelp}
           </p>
         </div>
@@ -194,29 +194,29 @@ export default function TurnstileWidget({
         </div>
       </div>
       {status === 'verified' && (
-        <p className="text-[11px] text-[#7aa88d] mt-2">{verifiedMessage}</p>
+        <p className="text-xs text-[#7aa88d] mt-2">{verifiedMessage}</p>
       )}
       {status === 'expired' && (
-        <p className="text-[11px] text-amber mt-2">La verificación expiró. Confírmala nuevamente para enviar.</p>
+        <p className="text-xs text-amber mt-2">La verificación expiró. Confírmala nuevamente para enviar.</p>
       )}
       {status === 'error' && (
         <div className="mt-2 flex flex-col sm:flex-row sm:items-center gap-2">
-          <p className="text-[11px] text-red-400">La verificación no pudo completarse. Actualízala e intenta de nuevo.</p>
-          <button type="button" onClick={retry} className="text-[10px] font-mono text-zinc-500 hover:text-zinc-300 underline underline-offset-4">
+          <p className="text-xs text-red-400">La verificación no pudo completarse. Actualízala e intenta de nuevo.</p>
+          <button type="button" onClick={retry} className="text-xs font-mono text-zinc-500 hover:text-zinc-300 underline underline-offset-4">
             Reintentar
           </button>
         </div>
       )}
       {status === 'network-error' && (
         <div className="mt-2 flex flex-col sm:flex-row sm:items-center gap-2">
-          <p className="text-[11px] text-amber">No se pudo cargar Turnstile. Revisa bloqueadores de scripts o recarga la página.</p>
-          <button type="button" onClick={retry} className="text-[10px] font-mono text-zinc-500 hover:text-zinc-300 underline underline-offset-4">
+          <p className="text-xs text-amber">No se pudo cargar Turnstile. Revisa bloqueadores de scripts o recarga la página.</p>
+          <button type="button" onClick={retry} className="text-xs font-mono text-zinc-500 hover:text-zinc-300 underline underline-offset-4">
             Reintentar
           </button>
         </div>
       )}
       {status === 'loading' && (
-        <p className="text-[11px] text-zinc-700 mt-2">Cargando verificación...</p>
+        <p className="text-xs text-zinc-700 mt-2">Cargando verificación...</p>
       )}
     </div>
   )

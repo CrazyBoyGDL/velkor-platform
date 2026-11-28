@@ -187,14 +187,14 @@ export default function VideovigilanciaPage() {
           style={{ borderLeft: '3px solid #3d88a5' }}
         >
           <div className="flex items-center gap-3 mb-4">
-            <span className="badge text-[10px] font-mono" style={{ color: '#3d88a5', backgroundColor: '#3d88a518' }}>
+            <span className="badge text-xs font-mono" style={{ color: '#3d88a5', backgroundColor: '#3d88a518' }}>
               VIDEOVIGILANCIA IP
             </span>
-            <span className="text-zinc-400 text-[10px] font-mono">ESPECIALISTAS AXIS</span>
+            <span className="text-zinc-400 text-xs font-mono">ESPECIALISTAS AXIS</span>
           </div>
-          <h1 className="text-4xl sm:text-5xl font-black text-noc-white leading-tight mb-4">
+          <h1 className="text-4xl sm:text-5xl font-semibold text-noc-white leading-tight mb-4">
             Ve todo.<br />{' '}
-            <span style={{ color: '#3d88a5' }}>Responde antes.</span>
+            <span className="text-gradient-amber">Responde antes.</span>
           </h1>
           <p className="text-zinc-400 text-lg leading-relaxed max-w-2xl mb-8">
             Instalamos sistemas IP con cámaras Axis e Hikvision 4K, NVR centralizado con retención hasta 90 días y analítica con IA para detectar incidentes en tiempo real, no horas después.
@@ -282,7 +282,7 @@ export default function VideovigilanciaPage() {
         {/* CTA */}
         <div className="card p-10 text-center" style={{ borderColor: '#3d88a530' }}>
           <div className="text-xs font-mono text-zinc-600 mb-3">SIGUIENTE PASO</div>
-          <h2 className="text-2xl font-black text-noc-white mb-3">
+          <h2 className="text-2xl font-semibold text-noc-white mb-3">
             Diseño de sistema sin costo
           </h2>
           <p className="text-zinc-500 text-sm mb-6 max-w-sm mx-auto leading-relaxed">

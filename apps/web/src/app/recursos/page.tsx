@@ -50,7 +50,7 @@ export default function RecursosPage() {
         {/* Header */}
         <div className="mb-14">
           <span className="label">Recursos técnicos</span>
-          <h1 className="text-4xl sm:text-5xl font-black text-noc-white mt-3 mb-4 leading-tight">
+          <h1 className="text-4xl sm:text-5xl font-semibold text-noc-white mt-3 mb-4 leading-tight">
             Guías técnicas<br />{' '}
             <span className="text-gradient-amber">sin registro previo</span>
           </h1>
@@ -70,19 +70,19 @@ export default function RecursosPage() {
             >
               <div className="p-7">
                 <div className="flex items-center gap-3 mb-4">
-                  <span className="badge text-[10px] font-mono" style={{ color: hex, backgroundColor: hex + '18' }}>
+                  <span className="badge text-xs font-mono" style={{ color: hex, backgroundColor: hex + '18' }}>
                     {eyebrow}
                   </span>
-                  <span className="text-zinc-700 text-[10px] font-mono">{time}</span>
+                  <span className="text-zinc-700 text-xs font-mono">{time}</span>
                 </div>
-                <h2 className="text-noc-white font-black text-lg sm:text-xl mb-3 group-hover:text-white transition-colors leading-snug">
+                <h2 className="text-noc-white font-semibold text-lg sm:text-xl mb-3 group-hover:text-white transition-colors leading-snug">
                   {title}
                 </h2>
                 <p className="text-zinc-500 text-sm leading-relaxed mb-5">{desc}</p>
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div className="flex flex-wrap gap-2">
                     {tags.map(t => (
-                      <span key={t} className="text-[10px] font-mono text-zinc-600 bg-surface-raised px-2 py-0.5 rounded">
+                      <span key={t} className="text-xs font-mono text-zinc-600 bg-surface-raised px-2 py-0.5 rounded">
                         {t}
                       </span>
                     ))}
@@ -98,7 +98,7 @@ export default function RecursosPage() {
 
         {/* Footer CTA */}
         <div className="mt-16 card p-10 text-center border-amber/20">
-          <h3 className="text-xl font-black text-noc-white mb-3">¿Necesitas asesoría directa?</h3>
+          <h3 className="text-xl font-semibold text-noc-white mb-3">¿Necesitas asesoría directa?</h3>
           <p className="text-zinc-500 text-sm mb-6 max-w-sm mx-auto leading-relaxed">
             Nuestros ingenieros pueden revisar tu caso específico y orientarte más allá de cualquier guía genérica.
           </p>

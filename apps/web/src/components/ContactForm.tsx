@@ -179,7 +179,7 @@ export default function ContactForm() {
             <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
           </svg>
         </div>
-        <h2 className="text-xl font-black text-noc-white mb-2">
+        <h2 className="text-xl font-semibold text-noc-white mb-2">
           {status === 'fallback' ? 'Mensaje recibido por canal alterno' : 'Mensaje recibido'}
         </h2>
         <p className="text-zinc-500 text-sm mb-6 max-w-xs mx-auto">
@@ -204,7 +204,7 @@ export default function ContactForm() {
         className="contact-form-surface space-y-6"
         aria-labelledby="contact-form-title"
       >
-        <h2 id="contact-form-title" className="text-noc-white font-black text-xl mb-2">Envíanos un mensaje</h2>
+        <h2 id="contact-form-title" className="text-noc-white font-semibold text-xl mb-2">Envíanos un mensaje</h2>
         <input
           type="text"
           name="_hp"
@@ -220,7 +220,7 @@ export default function ContactForm() {
         <div className="grid sm:grid-cols-2 gap-4">
           {contactFields.map(field => (
             <div key={field.key}>
-              <label htmlFor={field.id} className="label text-[10px] block mb-1.5">{field.label}</label>
+              <label htmlFor={field.id} className="label text-xs block mb-1.5">{field.label}</label>
               <input
                 id={field.id}
                 name={field.name}
@@ -242,7 +242,7 @@ export default function ContactForm() {
 
         {/* Service selector */}
         <fieldset>
-          <legend className="label text-[10px] block mb-2">Área de interés</legend>
+          <legend className="label text-xs block mb-2">Área de interés</legend>
           <div className="grid sm:grid-cols-2 gap-2">
             {SERVICES.map((s, index) => {
               const id = `contact-service-${index}`
@@ -278,7 +278,7 @@ export default function ContactForm() {
 
         {/* Message */}
         <div>
-          <label htmlFor="contact-message" className="label text-[10px] block mb-1.5">Mensaje</label>
+          <label htmlFor="contact-message" className="label text-xs block mb-1.5">Mensaje</label>
           <textarea
             id="contact-message"
             name="message"

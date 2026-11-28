@@ -10,7 +10,7 @@ import { rafThrottle } from '@/lib/motion/operationalMotion'
 const NAV = [
   { href: '/',           label: 'Inicio',    icon: true },
   { href: '/servicios',  label: 'Servicios' },
-  { href: '/framework',  label: 'Método' },
+  { href: '/framework',  label: 'Metodología' },
   { href: '/recursos',   label: 'Guías' },
   { href: '/blog',       label: 'Blog' },
   { href: '/casos',      label: 'Casos' },
@@ -89,10 +89,6 @@ export default function Navbar() {
 
           {/* Right */}
           <div className="site-nav-actions">
-            <div className="operational-state-indicator hidden xl:inline-flex" aria-label="Estado operacional activo">
-              <span className="operational-state-dot" />
-              <span>Activo</span>
-            </div>
             <ThemeToggle />
             <Link href="/assessments" className="btn-amber site-header-cta">
               Revisar escenario

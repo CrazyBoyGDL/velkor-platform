@@ -21,7 +21,7 @@ export default function ContactoPage() {
         {/* Header */}
         <div className="mb-12">
           <span className="label">Hablemos</span>
-          <h1 className="text-4xl sm:text-5xl font-black text-noc-white mt-3 mb-4 leading-tight">
+          <h1 className="text-4xl sm:text-5xl font-semibold text-noc-white mt-3 mb-4 leading-tight">
             Contacto directo<br />{' '}
             <span className="text-gradient-amber">sin burocracia</span>
           </h1>

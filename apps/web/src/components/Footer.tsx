@@ -64,11 +64,11 @@ export default function Footer() {
 
             {/* Service regions */}
             <div className="mb-4">
-              <div className="text-zinc-700 text-[10px] font-mono tracking-normal mb-2">COBERTURA</div>
+              <div className="text-zinc-700 text-xs font-mono tracking-normal mb-2">COBERTURA</div>
               {TRUST.serviceRegions.slice(0, 2).map(r => (
                 <div key={r} className="flex items-center gap-1.5 mb-1">
                   <span className="w-1 h-1 rounded-full bg-zinc-700 flex-shrink-0" />
-                  <span className="text-zinc-700 text-[11px] font-mono">{r}</span>
+                  <span className="text-zinc-700 text-xs font-mono">{r}</span>
                 </div>
               ))}
             </div>
@@ -76,15 +76,15 @@ export default function Footer() {
             {/* Operational status */}
             <div className="flex items-center gap-2 mb-5">
               <span className="w-1.5 h-1.5 rounded-full bg-noc-green animate-pulse-slow" />
-              <span className="text-zinc-600 text-[10px] font-mono tracking-normal">SOPORTE TÉCNICO ACTIVO</span>
+              <span className="text-zinc-600 text-xs font-mono tracking-normal">SOPORTE TÉCNICO ACTIVO</span>
             </div>
 
             <div className="mb-5">
-              <div className="text-zinc-700 text-[10px] font-mono tracking-normal mb-2">OPERACIÓN</div>
+              <div className="text-zinc-700 text-xs font-mono tracking-normal mb-2">OPERACIÓN</div>
               {TRUST.engagementModels.map(model => (
                 <div key={model} className="flex items-start gap-1.5 mb-1">
                   <span className="w-1 h-1 rounded-full bg-zinc-700 flex-shrink-0 mt-1.5" />
-                  <span className="text-zinc-700 text-[11px] font-mono leading-relaxed">{model}</span>
+                  <span className="text-zinc-700 text-xs font-mono leading-relaxed">{model}</span>
                 </div>
               ))}
             </div>
@@ -94,7 +94,7 @@ export default function Footer() {
               {TRUST.technologies.map(({ label, color }) => (
                 <span
                   key={label}
-                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-mono text-zinc-600"
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-mono text-zinc-600"
                   style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.05)' }}
                 >
                   <span className="w-1.5 h-1.5 rounded-full" style={{ background: color }} />
@@ -103,11 +103,11 @@ export default function Footer() {
               ))}
             </div>
 
-            <div className="mt-5 text-[10px] font-mono text-zinc-700 leading-relaxed max-w-sm">
+            <div className="mt-5 text-xs font-mono text-zinc-700 leading-relaxed max-w-sm">
               Consultoría e implementación de tecnología para empresas.
             </div>
 
-            <div className="mt-3 text-[10px] font-mono text-zinc-700 leading-relaxed max-w-sm">
+            <div className="mt-3 text-xs font-mono text-zinc-700 leading-relaxed max-w-sm">
               {TRUST.secureCommunications.join(' · ')}
             </div>
           </div>
@@ -115,13 +115,13 @@ export default function Footer() {
           {/* Nav link groups — 3 cols */}
           {Object.entries(LINKS).map(([group, items]) => (
             <div key={group}>
-              <h4 className="label text-[11px] mb-5">{group}</h4>
+              <h4 className="label text-xs mb-5">{group}</h4>
               <ul className="space-y-3">
                 {items.map(([label, href]) => (
                   <li key={label}>
                     <Link
                       href={href}
-                      className="text-zinc-600 hover:text-zinc-300 text-sm transition-colors flex items-center gap-1.5 group/link"
+                      className="text-zinc-400 hover:text-zinc-200 text-sm transition-colors flex items-center gap-1.5 group/link min-h-11 sm:min-h-0 py-1"
                     >
                       <span className="w-1 h-1 rounded-full bg-zinc-800 group-hover/link:bg-zinc-500 transition-colors" />
                       {label}
@@ -139,7 +139,7 @@ export default function Footer() {
           style={{ borderTop: '1px solid rgba(255,255,255,0.04)' }}
         >
           <div className="flex flex-wrap items-center gap-4">
-            <ProtectedEmail className="text-zinc-600 hover:text-zinc-400 text-xs font-mono transition-colors flex items-center gap-1.5">
+            <ProtectedEmail className="text-zinc-400 hover:text-zinc-200 text-sm transition-colors flex items-center gap-1.5 min-h-11 sm:min-h-0">
               {address => (<><span className="w-1 h-1 rounded-full bg-zinc-700" />{address}</>)}
             </ProtectedEmail>
             {CONTACT.linkedin && (
@@ -147,7 +147,7 @@ export default function Footer() {
                 href={CONTACT.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-zinc-600 hover:text-zinc-400 text-xs font-mono transition-colors flex items-center gap-1.5"
+                className="text-zinc-400 hover:text-zinc-200 text-sm transition-colors flex items-center gap-1.5 min-h-11 sm:min-h-0"
               >
                 <span className="w-1 h-1 rounded-full bg-zinc-700" />
                 LinkedIn
@@ -155,7 +155,7 @@ export default function Footer() {
             )}
             <Link
               href={TRUST.responsibleDisclosure.href}
-              className="text-zinc-600 hover:text-zinc-400 text-xs font-mono transition-colors flex items-center gap-1.5"
+              className="text-zinc-400 hover:text-zinc-200 text-sm transition-colors flex items-center gap-1.5 min-h-11 sm:min-h-0"
             >
               <span className="w-1 h-1 rounded-full bg-zinc-700" />
               Reporte responsable
@@ -163,20 +163,20 @@ export default function Footer() {
           </div>
 
           {/* Legal links */}
-          <div className="flex items-center gap-4 text-zinc-700 text-[11px] font-mono">
-            <Link href={LEGAL.privacyPolicyUrl} className="hover:text-zinc-500 transition-colors">
+          <div className="flex flex-wrap items-center gap-x-4 text-zinc-400 text-xs">
+            <Link href={LEGAL.privacyPolicyUrl} className="hover:text-zinc-200 transition-colors inline-flex items-center min-h-11 sm:min-h-0">
               Privacidad
             </Link>
             <span className="text-zinc-800">·</span>
-            <Link href={LEGAL.termsOfServiceUrl} className="hover:text-zinc-500 transition-colors">
+            <Link href={LEGAL.termsOfServiceUrl} className="hover:text-zinc-200 transition-colors inline-flex items-center min-h-11 sm:min-h-0">
               Términos
             </Link>
             <span className="text-zinc-800">·</span>
-            <Link href={LEGAL.cookiePolicyUrl} className="hover:text-zinc-500 transition-colors">
+            <Link href={LEGAL.cookiePolicyUrl} className="hover:text-zinc-200 transition-colors inline-flex items-center min-h-11 sm:min-h-0">
               Cookies
             </Link>
             <span className="text-zinc-800">·</span>
-            <Link href="/contacto" className="hover:text-zinc-500 transition-colors">
+            <Link href="/contacto" className="hover:text-zinc-200 transition-colors inline-flex items-center min-h-11 sm:min-h-0">
               Contacto
             </Link>
           </div>
@@ -187,7 +187,7 @@ export default function Footer() {
           <p className="text-zinc-700 text-xs font-mono">
             © {new Date().getFullYear()} {COMPANY.name} · Todos los derechos reservados · {COMPANY.region}
           </p>
-          <div className="flex items-center gap-3 text-zinc-800 text-[10px] font-mono">
+          <div className="flex items-center gap-3 text-zinc-800 text-xs font-mono">
             <span>{SITE_DOMAIN}</span>
             <span>·</span>
             <span>{COMPANY.version}</span>

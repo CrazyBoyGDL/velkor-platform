@@ -19,7 +19,6 @@ export default function ThemeToggle() {
             <path d="M10 2v1.5M10 16.5V18M2 10h1.5M16.5 10H18M4.22 4.22l1.06 1.06M14.72 14.72l1.06 1.06M4.22 15.78l1.06-1.06M14.72 5.28l1.06-1.06"
               stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
           </svg>
-          <span className="theme-toggle-label hidden sm:block">LIGHT</span>
         </>
       ) : (
         <>
@@ -27,7 +26,6 @@ export default function ThemeToggle() {
             <path d="M17.5 11.5A7.5 7.5 0 1 1 8.5 2.5a5.5 5.5 0 0 0 9 9z"
               stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
           </svg>
-          <span className="theme-toggle-label hidden sm:block">DARK</span>
         </>
       )}
     </button>

@@ -7,10 +7,10 @@ export default function NotFound() {
         {/* Terminal header */}
         <div className="inline-flex items-center gap-2 mb-8 px-4 py-2 rounded-full border border-noc-red/20 bg-noc-red-bg">
           <span className="w-1.5 h-1.5 rounded-full bg-noc-red animate-pulse-fast" />
-          <span className="text-noc-red text-[11px] font-mono tracking-widest">404 // RUTA NO ENCONTRADA</span>
+          <span className="text-noc-red text-xs font-mono tracking-widest">404 // RUTA NO ENCONTRADA</span>
         </div>
 
-        <div className="text-[6rem] font-black font-mono leading-none text-surface-border mb-4">
+        <div className="text-[6rem] font-semibold font-mono leading-none text-surface-border mb-4">
           404
         </div>
 

@@ -111,7 +111,7 @@ export type CaseStudy = {
 function SectionLabel({ children }: { children: React.ReactNode }) {
   return (
     <div
-      className="text-[9px] font-mono font-bold uppercase tracking-[0.18em] mb-3"
+      className="text-xs font-mono font-bold uppercase tracking-[0.18em] mb-3"
       style={{ color: 'rgba(255,255,255,0.22)' }}
     >
       {children}
@@ -133,11 +133,11 @@ function ContextStrip({ c }: { c: CaseStudy }) {
         { k: 'Plataforma',     v: c.envPlatform },
       ].map(({ k, v }) => v ? (
         <div key={k} className="flex items-center gap-1.5">
-          <span className="text-[9px] font-mono text-zinc-700 uppercase tracking-widest">{k}</span>
-          <span className="text-[10px] font-mono text-zinc-400">{v}</span>
+          <span className="text-xs font-mono text-zinc-700 uppercase tracking-widest">{k}</span>
+          <span className="text-xs font-mono text-zinc-400">{v}</span>
         </div>
       ) : null)}
-      <div className="ml-auto text-[9.5px] font-mono text-zinc-700">{c.durationWeeks} semanas</div>
+      <div className="ml-auto text-xs font-mono text-zinc-700">{c.durationWeeks} semanas</div>
     </div>
   )
 }
@@ -178,8 +178,8 @@ function ProblemGrid({ c }: { c: CaseStudy }) {
           <div className="space-y-2">
             {items.map((item, i) => (
               <div key={i} className="flex items-start gap-2.5">
-                <span className="text-[10px] flex-shrink-0 mt-0.5 font-mono" style={{ color: 'rgba(200,70,70,0.55)' }}>✗</span>
-                <span className="text-[11px] font-mono text-zinc-500 leading-snug">{item}</span>
+                <span className="text-xs flex-shrink-0 mt-0.5 font-mono" style={{ color: '#E5484D' }} aria-hidden="true">✗</span>
+                <span className="text-xs font-mono text-zinc-500 leading-snug">{item}</span>
               </div>
             ))}
           </div>
@@ -193,8 +193,8 @@ function ProblemGrid({ c }: { c: CaseStudy }) {
           <div className="space-y-2">
             {c.constraints.map((item, i) => (
               <div key={i} className="flex items-start gap-2.5">
-                <span className="text-[10px] flex-shrink-0 mt-0.5 font-mono" style={{ color: 'rgba(176,120,40,0.65)' }}>⚠</span>
-                <span className="text-[11px] font-mono text-zinc-500 leading-snug">{item}</span>
+                <span className="text-xs flex-shrink-0 mt-0.5 font-mono" style={{ color: '#E0A23A' }} aria-hidden="true">⚠</span>
+                <span className="text-xs font-mono text-zinc-500 leading-snug">{item}</span>
               </div>
             ))}
           </div>
@@ -206,7 +206,7 @@ function ProblemGrid({ c }: { c: CaseStudy }) {
 
 // ─── Architecture decisions ───────────────────────────────────────────────────
 
-function ArchDecisions({ decisions, hex }: { decisions: ArchDecision[]; hex: string }) {
+function ArchDecisions({ decisions }: { decisions: ArchDecision[]; hex?: string }) {
   if (!decisions?.length) return null
   return (
     <div className="px-6 py-5" style={{ borderBottom: '1px solid rgba(255,255,255,0.046)' }}>
@@ -215,15 +215,15 @@ function ArchDecisions({ decisions, hex }: { decisions: ArchDecision[]; hex: str
         {decisions.map((d, i) => (
           <div key={i} className="arch-decision-row flex items-start gap-3">
             <span
-              className="text-[9px] font-mono font-bold flex-shrink-0 tabular-nums mt-0.5"
-              style={{ color: hex + 'aa', minWidth: '1.4rem' }}
+              className="text-xs font-mono font-bold flex-shrink-0 tabular-nums mt-0.5"
+              style={{ color: '#A3ACB9', minWidth: '1.4rem' }}
             >
               {String(i + 1).padStart(2, '0')}
             </span>
             <div>
               <span className="text-[12px] text-zinc-300 font-medium">{d.decision}</span>
               <span className="text-zinc-700 mx-2 font-mono">──</span>
-              <span className="text-[11px] text-zinc-600 font-mono">{d.rationale}</span>
+              <span className="text-xs text-zinc-600 font-mono">{d.rationale}</span>
             </div>
           </div>
         ))}
@@ -245,19 +245,19 @@ function Timeline({ phases, hex }: { phases: CasePhase[]; hex: string }) {
             {/* Phase block */}
             <div className="flex-1 pr-3">
               <div
-                className="text-[9px] font-mono font-bold mb-1 tabular-nums"
+                className="text-xs font-mono font-bold mb-1 tabular-nums"
                 style={{ color: hex + '88' }}
               >
                 {weeks}
               </div>
-              <div className="text-[11px] text-zinc-400 leading-snug">{label}</div>
+              <div className="text-xs text-zinc-400 leading-snug">{label}</div>
               {milestone && (
-                <div className="text-[10px] font-mono text-zinc-700 mt-0.5 leading-snug">{milestone}</div>
+                <div className="text-xs font-mono text-zinc-700 mt-0.5 leading-snug">{milestone}</div>
               )}
             </div>
             {/* Connector */}
             {i < phases.length - 1 && (
-              <div className="flex-shrink-0 mt-3 mr-3 text-zinc-800 font-mono text-[10px]">→</div>
+              <div className="flex-shrink-0 mt-3 mr-3 text-zinc-800 font-mono text-xs">→</div>
             )}
           </div>
         ))}
@@ -289,8 +289,8 @@ function OperationalList({
       <div className="space-y-2">
         {items.slice(0, 4).map((item, i) => (
           <div key={`${title}-${i}`} className="flex items-start gap-2.5">
-            <span className="text-[9px] font-mono flex-shrink-0 mt-0.5" style={{ color: accent }}>{String(i + 1).padStart(2, '0')}</span>
-            <span className="text-[10.5px] font-mono text-zinc-500 leading-snug">{itemText(item)}</span>
+            <span className="text-xs font-mono flex-shrink-0 mt-0.5" style={{ color: accent }}>{String(i + 1).padStart(2, '0')}</span>
+            <span className="text-xs font-mono text-zinc-500 leading-snug">{itemText(item)}</span>
           </div>
         ))}
       </div>
@@ -306,8 +306,8 @@ function GovernanceMatrix({ rows }: { rows?: GovernanceMatrixRow[] }) {
       <div className="space-y-2">
         {rows.slice(0, 4).map(row => (
           <div key={`${row.system}-${row.owner}`} className="rounded p-2" style={{ background: 'rgba(255,255,255,0.018)', border: '1px solid rgba(255,255,255,0.045)' }}>
-            <div className="text-[11px] text-zinc-400 font-medium">{row.system}</div>
-            <div className="text-[9.5px] font-mono text-zinc-700 mt-0.5">{row.owner} · {row.operations} · {row.reviewCycle}</div>
+            <div className="text-xs text-zinc-400 font-medium">{row.system}</div>
+            <div className="text-xs font-mono text-zinc-700 mt-0.5">{row.owner} · {row.operations} · {row.reviewCycle}</div>
           </div>
         ))}
       </div>
@@ -322,7 +322,7 @@ function DependencyMap({ items }: { items?: DependencyItem[] }) {
       <SectionLabel>Dependencias de despliegue</SectionLabel>
       <div className="space-y-2">
         {items.slice(0, 4).map(item => (
-          <div key={`${item.from}-${item.to}`} className="text-[10.5px] font-mono text-zinc-500 leading-snug">
+          <div key={`${item.from}-${item.to}`} className="text-xs font-mono text-zinc-500 leading-snug">
             <span className="text-zinc-700">{item.from}</span>
             <span className="text-[#4878b0] mx-1">{item.type}</span>
             <span className="text-zinc-600">{item.to}</span>
@@ -362,7 +362,7 @@ function OperationalReview({ c }: { c: CaseStudy }) {
         {architectureNote && (
           <div>
             <SectionLabel>Overlay de arquitectura</SectionLabel>
-            <p className="text-[10.5px] font-mono text-zinc-500 leading-relaxed">{architectureNote}</p>
+            <p className="text-xs font-mono text-zinc-500 leading-relaxed">{architectureNote}</p>
           </div>
         )}
         <GovernanceMatrix rows={c.governanceMatrix} />
@@ -376,7 +376,7 @@ function OperationalReview({ c }: { c: CaseStudy }) {
         {(c.governanceNotes || c.postmortemNote) && (
           <div>
             <SectionLabel>Nota de handoff</SectionLabel>
-            <p className="text-[10.5px] font-mono text-zinc-500 leading-relaxed">{c.governanceNotes ?? c.postmortemNote}</p>
+            <p className="text-xs font-mono text-zinc-500 leading-relaxed">{c.governanceNotes ?? c.postmortemNote}</p>
           </div>
         )}
       </div>
@@ -407,8 +407,8 @@ function DeliverablesOutcomes({ c }: { c: CaseStudy }) {
           <div className="space-y-2">
             {c.deliverables.map((d, i) => (
               <div key={i} className="flex items-start gap-2">
-                <span className="text-[10px] font-mono text-zinc-700 flex-shrink-0 mt-0.5">→</span>
-                <span className="text-[11px] font-mono text-zinc-500 leading-snug">{d}</span>
+                <span className="text-xs font-mono text-zinc-700 flex-shrink-0 mt-0.5">→</span>
+                <span className="text-xs font-mono text-zinc-500 leading-snug">{d}</span>
               </div>
             ))}
           </div>
@@ -422,11 +422,11 @@ function DeliverablesOutcomes({ c }: { c: CaseStudy }) {
             {outcomes.map(({ metric, detail }, i) => (
               <div key={i}>
                 <div className="flex items-center gap-2">
-                  <span className="text-[10px] font-mono" style={{ color: '#3a7858' }}>✓</span>
+                  <span className="text-xs font-mono" style={{ color: '#4FB286' }} aria-hidden="true">✓</span>
                   <span className="text-[12px] font-semibold text-zinc-300">{metric}</span>
                 </div>
                 {detail && (
-                  <div className="text-[10px] font-mono text-zinc-600 ml-4 mt-0.5">{detail}</div>
+                  <div className="text-xs font-mono text-zinc-600 ml-4 mt-0.5">{detail}</div>
                 )}
               </div>
             ))}
@@ -469,7 +469,7 @@ function CaseCard({ c, i }: { c: CaseStudy; i: number }) {
       >
         <div className="flex items-center flex-wrap gap-3">
           <span
-            className="text-[9.5px] font-mono px-2 py-0.5 rounded font-bold uppercase tracking-[0.1em]"
+            className="text-xs font-mono px-2 py-0.5 rounded font-bold uppercase tracking-[0.1em]"
             style={{ color: c.hex, background: c.hex + '18', border: `1px solid ${c.hex}28` }}
           >
             {c.industry ?? c.sector}
@@ -478,9 +478,9 @@ function CaseCard({ c, i }: { c: CaseStudy; i: number }) {
         </div>
         <div className="flex items-center gap-4 flex-wrap justify-end">
           {metadata.slice(0, 3).map(item => (
-            <span key={item} className="text-[9px] font-mono text-zinc-700">{item}</span>
+            <span key={item} className="text-xs font-mono text-zinc-700">{item}</span>
           ))}
-          <span className="text-[10px] font-mono text-zinc-700">{c.year}</span>
+          <span className="text-xs font-mono text-zinc-700">{c.year}</span>
         </div>
       </div>
 
@@ -512,7 +512,7 @@ function CaseCard({ c, i }: { c: CaseStudy; i: number }) {
         {tags.map(t => (
           <span
             key={t}
-            className="text-[9.5px] font-mono text-zinc-700 px-2 py-0.5 rounded"
+            className="text-xs font-mono text-zinc-700 px-2 py-0.5 rounded"
             style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.05)' }}
           >
             {t}
@@ -546,7 +546,7 @@ export default function CasosContent({ cases }: { cases: CaseStudy[] }) {
       {/* NDA note */}
       <motion.p
         {...fadeUp(0)}
-        className="text-center text-[10px] font-mono mt-8"
+        className="text-center text-xs font-mono mt-8"
         style={{ color: 'rgba(255,255,255,0.12)' }}
       >
         Datos de proyecto anonimizados · Arquitectura, configuraciones y métricas verificadas · Referencias completas disponibles bajo NDA
@@ -560,8 +560,8 @@ export default function CasosContent({ cases }: { cases: CaseStudy[] }) {
       >
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6">
           <div>
-            <div className="label text-[9.5px] mb-2">¿Tu entorno tiene condiciones similares?</div>
-            <h2 className="text-xl font-black text-noc-white mb-2">
+            <div className="label text-xs mb-2">¿Tu entorno tiene condiciones similares?</div>
+            <h2 className="text-xl font-semibold text-noc-white mb-2">
               Evaluación técnica acotada
             </h2>
             <p className="text-zinc-500 text-sm leading-relaxed max-w-md">

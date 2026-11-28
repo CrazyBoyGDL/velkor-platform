@@ -40,7 +40,9 @@ module.exports = {
       },
       fontFamily: {
         sans: ['Inter', 'system-ui', 'sans-serif'],
-        mono: ['JetBrains Mono', 'Fira Code', 'Consolas', 'monospace'],
+        // font-mono queda como Inter: monospace solo con font-code (valores técnicos).
+        mono: ['Inter', 'system-ui', 'sans-serif'],
+        code: ['JetBrains Mono', 'Fira Code', 'Consolas', 'monospace'],
       },
       backgroundImage: {
         'grid-subtle': `linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),

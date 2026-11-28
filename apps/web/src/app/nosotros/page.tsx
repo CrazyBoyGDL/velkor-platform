@@ -73,7 +73,7 @@ export default function NosotrosPage() {
         {/* Header */}
         <motion.div {...fadeUp(0)} className="mb-12">
           <span className="label">Quiénes somos</span>
-          <h1 className="text-4xl sm:text-5xl font-black text-noc-white mt-3 mb-6 leading-tight">
+          <h1 className="text-4xl sm:text-5xl font-semibold text-noc-white mt-3 mb-6 leading-tight">
             El equipo que implementa,<br />{' '}
             <span className="text-gradient-amber">no solo asesora</span>
           </h1>
@@ -87,7 +87,7 @@ export default function NosotrosPage() {
         <motion.div {...fadeUp(0)} className="flex flex-wrap gap-10 mb-16 pt-2">
           {STATS.map(({ val, label, color }) => (
             <div key={label} className="flex flex-col gap-1">
-              <div className="text-[2.2rem] font-black font-mono leading-none" style={{ color }}>{val}</div>
+              <div className="text-[2.2rem] font-semibold font-mono leading-none" style={{ color }}>{val}</div>
               <div className="text-zinc-600 text-xs mt-1">{label}</div>
             </div>
           ))}
@@ -131,7 +131,7 @@ export default function NosotrosPage() {
         <motion.div {...fadeUp(0)} className="operator-proof-section mb-16">
           <div>
             <span className="label block mb-4">Cómo cuidamos producción</span>
-            <h2 className="text-2xl sm:text-3xl font-black text-noc-white leading-tight mb-4">
+            <h2 className="text-2xl sm:text-3xl font-semibold text-noc-white leading-tight mb-4">
               Señales verificables antes de tocar sistemas críticos.
             </h2>
             <p className="text-zinc-500 text-sm leading-relaxed max-w-xl">
@@ -151,7 +151,7 @@ export default function NosotrosPage() {
 
         {/* CTA */}
         <motion.div {...fadeUp(0)} className="text-center border-t border-surface-border pt-14">
-          <h3 className="text-2xl font-black text-noc-white mb-3">¿Listo para trabajar juntos?</h3>
+          <h3 className="text-2xl font-semibold text-noc-white mb-3">¿Listo para trabajar juntos?</h3>
           <p className="text-zinc-500 mb-6 max-w-sm mx-auto">
             Empecemos con una evaluación técnica acotada: contexto, riesgos reales y siguiente paso sin venta forzada.
           </p>

@@ -19,7 +19,7 @@ function EvidenceLink({ block, color }: { block: TechnicalArticleBlock; color: s
   const href = blockHref(block)
   if (!href) return null
 
-  const className = 'inline-flex items-center gap-1 text-[10px] font-mono mt-3 transition-colors'
+  const className = 'inline-flex items-center gap-1 text-xs font-mono mt-3 transition-colors'
   const label = block.evidenceId ? `Evidencia: ${block.evidenceId}` : 'Referencia tecnica'
 
   if (href.startsWith('/')) {
@@ -43,11 +43,11 @@ export default function TechnicalArticleBlocks({ blocks }: { blocks: TechnicalAr
             style={{ borderLeftColor: style.color }}
           >
             <div className="flex flex-wrap items-center gap-2 mb-3">
-              <span className="text-[9px] font-mono uppercase tracking-[0.16em]" style={{ color: style.color }}>
+              <span className="text-xs font-mono uppercase tracking-[0.16em]" style={{ color: style.color }}>
                 {style.label}
               </span>
-              {block.owner && <span className="text-[9px] font-mono text-zinc-700">Owner: {block.owner}</span>}
-              {block.severity && <span className="text-[9px] font-mono text-zinc-700">Severidad: {block.severity}</span>}
+              {block.owner && <span className="text-xs font-mono text-zinc-700">Owner: {block.owner}</span>}
+              {block.severity && <span className="text-xs font-mono text-zinc-700">Severidad: {block.severity}</span>}
             </div>
 
             <h2 className="text-zinc-200 font-bold text-base leading-snug mb-2">{block.title}</h2>
@@ -57,7 +57,7 @@ export default function TechnicalArticleBlocks({ blocks }: { blocks: TechnicalAr
               <ul className="mt-3 space-y-2">
                 {block.items.map(item => (
                   <li key={item} className="flex items-start gap-2 text-[12px] leading-relaxed text-zinc-500">
-                    <span className="font-mono text-[10px] mt-0.5" style={{ color: style.color }}>•</span>
+                    <span className="font-mono text-xs mt-0.5" style={{ color: style.color }}>•</span>
                     <span>{item}</span>
                   </li>
                 ))}

@@ -153,12 +153,12 @@ export default function FortinetHardeningPage() {
         {/* Header */}
         <div className="mb-12">
           <div className="flex items-center gap-3 mb-4">
-            <span className="badge text-[10px] font-mono" style={{ color: '#4878b0', backgroundColor: '#4878b018' }}>
+            <span className="badge text-xs font-mono" style={{ color: '#4878b0', backgroundColor: '#4878b018' }}>
               REDES & CIBERSEGURIDAD
             </span>
-            <span className="text-zinc-400 text-[10px] font-mono">12 min · Especialistas Fortinet</span>
+            <span className="text-zinc-400 text-xs font-mono">12 min · Especialistas Fortinet</span>
           </div>
-          <h1 className="text-3xl sm:text-4xl font-black text-noc-white leading-tight mb-4">
+          <h1 className="text-3xl sm:text-4xl font-semibold text-noc-white leading-tight mb-4">
             {CONTENT.title}
           </h1>
           <p className="text-zinc-400 text-base leading-relaxed max-w-2xl">
