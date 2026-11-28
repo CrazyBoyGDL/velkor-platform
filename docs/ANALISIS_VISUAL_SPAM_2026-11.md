@@ -30,7 +30,24 @@ Checkpoint de análisis (sin cambios de código). Base: código de la rama `clau
 
 Para distinguir 1 vs 2–5: los correos del formulario llegan con asunto `Nuevo contacto Velkor · <empresa>`; si el spam no trae ese asunto, llega directo al buzón.
 
-## Plan propuesto (pendiente de aprobación)
+## Estado (28 nov 2026)
+
+Confirmado en producción: `/contacto` no carga Turnstile y `/api/health` reporta 3 variables recomendadas faltantes → el captcha estaba apagado. El spam llega con asunto `Nuevo contacto Velkor · …` (pasa por el formulario).
+
+- [x] Anti-spam (`b2281d7`, `d2f7d46`): token firmado de un solo uso (`/api/form-token`, edad mínima 3–8 s), solo JSON, tiempo obligatorio, detector de plantillas de bots ("quería saber su precio"), mensajes de venta en inglés y nombres tipo `RobertBup`; correo ya no aparece en el HTML; corrección: el correo del remitente contaba como enlace. Probado: bots descartados en silencio, usuario real pasa (local, sin Strapi/Resend).
+- [x] Diseño (`45589b9`): fotos Unsplash (ver `docs/PHOTO_CREDITS.md`), portada con foto, servicios con foto e íconos Lucide, banda de confianza, banners en servicios y Nosotros, contraste AA para texto gris.
+- [x] Parpadeo: entradas sin clip-path ni ocultar tras hidratar, portada visible sin JS, fondo sin escrituras por scroll/mouse, animaciones infinitas 106 → 5. CPU en el mismo recorrido de scroll: 8 326 ms → 517 ms.
+
+## Pendiente (requiere paneles del usuario)
+
+- [ ] Cloudflare → Turnstile: crear widget para `velkor.com.mx` y `www.velkor.com.mx`.
+- [ ] Railway (servicio web): `NEXT_PUBLIC_TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY`, `TURNSTILE_FAIL_OPEN=false`, `FORM_SIGNING_SECRET` (valor largo aleatorio); redeploy (la clave pública se incrusta al compilar).
+- [ ] Railway: `STRAPI_WRITE_TOKEN` (token Strapi con permiso create en Lead) en web y luego `LEADS_REQUIRE_AUTH=true` en Strapi.
+- [ ] Integrar la rama a `main` (despliegue automático) y validar en vivo.
+- [ ] Revisar textos "MICROSOFT CERTIFIED", "AXIS ACSR CERTIFIED", "ESPECIALISTAS FORTINET" en páginas de servicio: confirmar que son ciertos.
+- [ ] Sustituir fotos de banco por fotos propias cuando existan.
+
+## Plan original
 
 - [ ] Spam A: quitar `mailto` plano (correo ofuscado/construido en cliente o solo formulario + WhatsApp).
 - [ ] Spam B: cerrar `create` público de leads en Strapi; la web ya escribe con token.

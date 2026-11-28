@@ -32,7 +32,6 @@ export default function CinematicScroll() {
     }
 
     let frame = 0
-    let settleTimer: number | undefined
 
     const lenis = new Lenis({
       duration: 0.66,
@@ -45,20 +44,10 @@ export default function CinematicScroll() {
       prevent: node => Boolean(node.closest('input, textarea, select, [role="dialog"], [data-native-scroll]')),
     })
 
-    const setSettled = () => {
-      root.dataset.scrollState = 'settled'
-      root.style.setProperty('--scroll-velocity', '0')
-    }
-
-    const onScroll = (instance: LenisInstance) => {
-      const velocity = Math.min(Math.abs(instance.velocity || 0) / 3.2, 1)
+    // Scroll no longer writes per-frame CSS variables or state attributes on
+    // <html>: that restyled the whole page while scrolling and caused flicker.
+    const onScroll = (_instance: LenisInstance) => {
       root.dataset.scrollEngine = 'lenis'
-      root.dataset.scrollState = velocity > 0.035 ? 'moving' : 'settled'
-      root.style.setProperty('--scroll-velocity', velocity.toFixed(3))
-      root.style.setProperty('--scroll-direction', String(instance.direction || 0))
-
-      if (settleTimer) window.clearTimeout(settleTimer)
-      settleTimer = window.setTimeout(setSettled, 140)
     }
 
     const raf = (time: number) => {
@@ -80,7 +69,6 @@ export default function CinematicScroll() {
     document.addEventListener('visibilitychange', onVisibility)
 
     return () => {
-      if (settleTimer) window.clearTimeout(settleTimer)
       window.cancelAnimationFrame(frame)
       document.removeEventListener('visibilitychange', onVisibility)
       lenis.off('scroll', onScroll)

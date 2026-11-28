@@ -6990,3 +6990,35 @@ html.light .home-service-card__icon { color: #9a5b12; }
   height: 100%;
   object-fit: cover;
 }
+
+/* ── Calm motion (2026-11) ───────────────────────────────────────────────────
+   Decorative ambient loops (background atmosphere, spatial field, logo nodes,
+   section traces) ran ~100 infinite animations at once and read as flicker.
+   They now rest in their static state; status dots keep their pulse. */
+:is(
+  .operational-atmosphere, [class*="operational-atmosphere__"],
+  .spatial-field-system, [class*="spatial-field-system__"],
+  [class*="velkor-brand"],
+  .home-section, .section-flow-bridge, .enterprise-assurance-section,
+  [class*="enterprise-assurance-"], .home-process, .home-case-panel, .adaptive-cta,
+  .continuity-section
+),
+:is(
+  .operational-atmosphere, .spatial-field-system, [class*="velkor-brand"]
+) *,
+:is(
+  .operational-atmosphere, [class*="operational-atmosphere__"],
+  .spatial-field-system, [class*="spatial-field-system__"],
+  .home-section, .section-flow-bridge, .enterprise-assurance-section,
+  [class*="enterprise-assurance-"], .home-process, .home-case-panel, .adaptive-cta,
+  .continuity-section
+)::before,
+:is(
+  .operational-atmosphere, [class*="operational-atmosphere__"],
+  .spatial-field-system, [class*="spatial-field-system__"],
+  .home-section, .section-flow-bridge, .enterprise-assurance-section,
+  [class*="enterprise-assurance-"], .home-process, .home-case-panel, .adaptive-cta,
+  .continuity-section
+)::after {
+  animation: none !important;
+}
