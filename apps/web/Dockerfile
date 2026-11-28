@@ -9,6 +9,19 @@ FROM base AS builder
 WORKDIR /app
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
+# Railway pasa las variables del servicio como build args solo si se declaran aqui.
+# NEXT_PUBLIC_* se incrustan en el bundle del cliente durante `next build`.
+ARG NEXT_PUBLIC_SITE_URL
+ARG NEXT_PUBLIC_APP_URL
+ARG NEXT_PUBLIC_SITE_DOMAIN
+ARG NEXT_PUBLIC_MEDIA_URL
+ARG NEXT_PUBLIC_TURNSTILE_SITE_KEY
+ARG NEXT_PUBLIC_PLAUSIBLE_DOMAIN
+ARG NEXT_PUBLIC_POSTHOG_KEY
+ARG NEXT_PUBLIC_POSTHOG_HOST
+ARG NEXT_PUBLIC_WHATSAPP_NUMBER
+ARG NEXT_PUBLIC_LINKEDIN_URL
+ARG NEXT_PUBLIC_RFC
 ENV NEXT_TELEMETRY_DISABLED=1
 RUN npm run build
 
