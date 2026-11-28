@@ -265,7 +265,7 @@ main::after {
   --surface-line: rgba(148,163,184,0.10);
   --ink-strong: #f5f7fb;
   --ink-body: #a8b0bd;
-  --ink-muted: #697386;
+  --ink-muted: #8a93a3;
   --depth-edge: rgba(196,211,229,0.075);
   --depth-edge-strong: rgba(196,211,229,0.13);
   --depth-shadow: rgba(0,0,0,0.36);
@@ -6663,4 +6663,362 @@ html.light::-webkit-scrollbar-thumb { background: #d1d1d6; }
   .continuity-section::after {
     opacity: 0.12;
   }
+}
+
+.contact-route--email {
+  border-left: 3px solid #638fa9;
+}
+
+/* ════════════════════════════════════════════════════════════════════════════
+   Visual refresh (2026-11): real photography, icons, trust band, contrast.
+   ════════════════════════════════════════════════════════════════════════════ */
+
+/* Contrast: dark-mode grey text reaches WCAG AA (≥4.5:1 on #0a1019).
+   :where() keeps specificity equal to the utility so hover variants still win. */
+:where(html:not(.light)) .text-zinc-500 { color: #a3abb8; }
+:where(html:not(.light)) .text-zinc-600 { color: #8e96a3; }
+:where(html:not(.light)) .text-zinc-700 { color: #7d8594; }
+:where(html:not(.light)) .placeholder-zinc-700::placeholder { color: #6b7380; }
+
+/* Hero: text + photo */
+.hero-grid {
+  display: grid;
+  gap: 0;
+}
+@media (min-width: 1024px) {
+  .hero-grid {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    gap: 3.5rem;
+    align-items: center;
+  }
+}
+.hero-photo {
+  position: relative;
+}
+.hero-photo__frame {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border-radius: 1.25rem;
+  overflow: hidden;
+  border: 1px solid rgba(196, 211, 229, 0.12);
+  box-shadow: 0 30px 80px -30px rgba(0, 0, 0, 0.7);
+}
+@media (min-width: 1024px) {
+  .hero-photo__frame { aspect-ratio: 5 / 6; }
+}
+.hero-photo__frame::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(10, 16, 25, 0) 45%, rgba(10, 16, 25, 0.55) 100%);
+}
+.hero-photo__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.hero-photo__card {
+  position: relative;
+  margin: -3rem 1rem 0;
+  z-index: 1;
+  padding: 1rem 1.125rem;
+  border-radius: 0.875rem;
+  background: rgba(12, 18, 28, 0.92);
+  border: 1px solid rgba(196, 211, 229, 0.14);
+  backdrop-filter: blur(8px);
+}
+@media (min-width: 1024px) {
+  .hero-photo__card {
+    position: absolute;
+    left: 1.25rem;
+    right: auto;
+    bottom: 1.25rem;
+    margin: 0;
+    width: min(22rem, 90%);
+  }
+}
+.hero-photo__card-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #f5f7fb;
+  margin-bottom: 0.75rem;
+}
+.hero-photo__card-title svg { color: #d39a4a; }
+.hero-photo__card ul {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.625rem 1rem;
+}
+.hero-photo__card li span {
+  display: block;
+  font-size: 0.75rem;
+  color: #8e96a3;
+}
+.hero-photo__card li strong {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #e6eaf0;
+}
+
+/* Decision line icons */
+.home-decision-icon {
+  color: #d39a4a;
+  margin-bottom: 0.625rem;
+}
+
+/* Services with photos */
+.home-services {
+  padding-top: 4.5rem;
+  padding-bottom: 2rem;
+}
+.home-services__head {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 2rem;
+}
+.home-services__grid {
+  display: grid;
+  gap: 1.25rem;
+}
+@media (min-width: 640px) {
+  .home-services__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1024px) {
+  .home-services__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.home-service-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: 1rem;
+  overflow: hidden;
+  background: rgba(12, 18, 28, 0.78);
+  border: 1px solid rgba(196, 211, 229, 0.1);
+  transition: border-color 200ms ease, transform 200ms ease;
+}
+.home-service-card:hover,
+.home-service-card:focus-visible {
+  border-color: rgba(211, 154, 74, 0.45);
+  transform: translateY(-2px);
+}
+.home-service-card:focus-visible {
+  outline: 3px solid rgba(211, 154, 74, 0.6);
+  outline-offset: 2px;
+}
+.home-service-card__media {
+  position: relative;
+  aspect-ratio: 16 / 8;
+  overflow: hidden;
+}
+.home-service-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 400ms ease;
+}
+.home-service-card:hover .home-service-card__img { transform: scale(1.03); }
+.home-service-card__body {
+  padding: 1.25rem 1.375rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  flex: 1;
+}
+.home-service-card__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  margin-top: -2.5rem;
+  margin-bottom: 0.25rem;
+  border-radius: 0.75rem;
+  background: #1a2230;
+  border: 1px solid rgba(211, 154, 74, 0.35);
+  color: #d39a4a;
+  position: relative;
+}
+.home-service-card h3 {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: #f5f7fb;
+}
+.home-service-card p {
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: #a8b0bd;
+}
+.home-service-card__more {
+  margin-top: auto;
+  padding-top: 0.5rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #d39a4a;
+}
+
+/* Trust band */
+.home-trust {
+  padding-top: 2.5rem;
+  padding-bottom: 3.5rem;
+}
+.home-trust__commitments {
+  display: grid;
+  gap: 1rem;
+}
+@media (min-width: 768px) {
+  .home-trust__commitments { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.home-trust__item {
+  display: flex;
+  gap: 0.875rem;
+  padding: 1.125rem 1.25rem;
+  border-radius: 0.875rem;
+  background: rgba(12, 18, 28, 0.6);
+  border: 1px solid rgba(196, 211, 229, 0.08);
+}
+.home-trust__icon {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 999px;
+  background: rgba(63, 119, 92, 0.18);
+  color: #7fc4a0;
+}
+.home-trust__item h3 {
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: #f5f7fb;
+  margin-bottom: 0.25rem;
+}
+.home-trust__item p {
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: #a8b0bd;
+}
+.home-trust__tech {
+  margin-top: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+@media (min-width: 768px) {
+  .home-trust__tech { flex-direction: row; align-items: center; gap: 1.25rem; }
+}
+.home-trust__tech > span {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #8e96a3;
+  white-space: nowrap;
+}
+.home-trust__tech ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.home-trust__tech li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.8125rem;
+  color: #d7dce4;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(196, 211, 229, 0.1);
+}
+.home-trust__tech li svg { color: #9fc3d4; }
+
+/* Team photo inside the consultive section */
+.home-team-photo {
+  border-radius: 1rem;
+  overflow: hidden;
+  border: 1px solid rgba(196, 211, 229, 0.1);
+  aspect-ratio: 16 / 10;
+}
+.home-team-photo__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Light theme counterparts */
+html.light .hero-photo__card,
+html.light .home-service-card,
+html.light .home-trust__item {
+  background: #ffffff;
+  border-color: rgba(15, 23, 42, 0.1);
+}
+html.light .hero-photo__card-title,
+html.light .hero-photo__card li strong,
+html.light .home-service-card h3,
+html.light .home-trust__item h3 { color: #0f172a; }
+html.light .hero-photo__card li span,
+html.light .home-service-card p,
+html.light .home-trust__item p,
+html.light .home-trust__tech > span { color: #475569; }
+html.light .home-service-card__icon { background: #fff7ed; }
+html.light .home-trust__tech li { color: #1e293b; background: #f1f5f9; border-color: rgba(15, 23, 42, 0.08); }
+html.light .home-service-card__more,
+html.light .home-decision-icon,
+html.light .hero-photo__card-title svg,
+html.light .home-service-card__icon { color: #9a5b12; }
+@media (min-width: 640px) {
+  .home-service-card__media { aspect-ratio: 16 / 10; }
+}
+
+.page-photo {
+  margin-top: 2.5rem;
+  border-radius: 1rem;
+  overflow: hidden;
+  border: 1px solid rgba(196, 211, 229, 0.1);
+  aspect-ratio: 16 / 9;
+}
+@media (min-width: 768px) {
+  .page-photo { aspect-ratio: 21 / 8; }
+}
+.page-photo__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ── Calm motion (2026-11) ───────────────────────────────────────────────────
+   Decorative ambient loops (background atmosphere, spatial field, logo nodes,
+   section traces) ran ~100 infinite animations at once and read as flicker.
+   They now rest in their static state; status dots keep their pulse. */
+:is(
+  .operational-atmosphere, [class*="operational-atmosphere__"],
+  .spatial-field-system, [class*="spatial-field-system__"],
+  [class*="velkor-brand"],
+  .home-section, .section-flow-bridge, .enterprise-assurance-section,
+  [class*="enterprise-assurance-"], .home-process, .home-case-panel, .adaptive-cta,
+  .continuity-section
+),
+:is(
+  .operational-atmosphere, .spatial-field-system, [class*="velkor-brand"]
+) *,
+:is(
+  .operational-atmosphere, [class*="operational-atmosphere__"],
+  .spatial-field-system, [class*="spatial-field-system__"],
+  .home-section, .section-flow-bridge, .enterprise-assurance-section,
+  [class*="enterprise-assurance-"], .home-process, .home-case-panel, .adaptive-cta,
+  .continuity-section
+)::before,
+:is(
+  .operational-atmosphere, [class*="operational-atmosphere__"],
+  .spatial-field-system, [class*="spatial-field-system__"],
+  .home-section, .section-flow-bridge, .enterprise-assurance-section,
+  [class*="enterprise-assurance-"], .home-process, .home-case-panel, .adaptive-cta,
+  .continuity-section
+)::after {
+  animation: none !important;
 }

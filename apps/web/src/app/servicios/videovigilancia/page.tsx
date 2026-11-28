@@ -1,5 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import PagePhoto from '@/components/PagePhoto'
+import photo from '@/assets/photos/cctv-cameras.jpg'
 import TrackedLink from '@/components/TrackedLink'
 import ScrollDepthTracker from '@/components/ScrollDepthTracker'
 import { OG_IMAGES } from '@/lib/config'
@@ -207,6 +209,7 @@ export default function VideovigilanciaPage() {
               Ver caso retail
             </TrackedLink>
           </div>
+          <PagePhoto src={photo} alt="Muro con cámaras de seguridad" priority />
         </div>
 
         {/* Problems */}

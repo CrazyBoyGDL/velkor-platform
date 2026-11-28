@@ -3,6 +3,7 @@
 import Link from 'next/link'
 import { trackCTA } from '@/components/Analytics'
 import { getConsultiveContactTarget } from '@/lib/consultiveCta'
+import { TeamPhoto } from '@/components/HomeVisuals'
 
 const FIELD_NOTES = [
   {
@@ -79,6 +80,9 @@ export default function HumanConsultiveLayer() {
               No todo empieza con una herramienta. A veces empieza con una ventana de cambio,
               una cuenta legacy, un switch sin dueño o una excepción que nadie quiere tocar.
             </p>
+            <div className="mt-7 max-w-xl">
+              <TeamPhoto />
+            </div>
           </div>
 
           <div className="human-field-panel">

@@ -15,6 +15,8 @@ import { createMemoryRateLimiter } from '@/lib/rateLimit';
 import { sanitizePlainText } from '@/lib/sanitize';
 import { dispatchWebhook } from '@/lib/webhook';
 import { createHash } from 'node:crypto';
+import { guardFormToken } from '@/lib/formGuard';
+import { releaseFormToken } from '@/lib/formToken';
 
 const RATE_WINDOW_MS = 60_000;
 const RATE_MAX = 3;
@@ -49,13 +51,15 @@ export async function POST(req: NextRequest) {
     );
   }
 
+  // The site only submits JSON via fetch; raw form posts come from scripts.
+  if (!req.headers.get('content-type')?.includes('application/json')) {
+    logAuditEvent({ type: 'rejection', ip, reason: 'contacto:non-json', timestamp: new Date().toISOString() });
+    return NextResponse.json({ ok: false, leadStored: false, notified: false, error: 'Solicitud no permitida.' }, { status: 415 });
+  }
+
   let body: Record<string, unknown>;
   try {
-    if (req.headers.get('content-type')?.includes('application/json')) {
-      body = await req.json();
-    } else {
-      body = Object.fromEntries(await req.formData());
-    }
+    body = await req.json();
   } catch {
     return NextResponse.json({ ok: false, leadStored: false, notified: false, error: 'Invalid request' }, { status: 400 });
   }
@@ -66,12 +70,12 @@ export async function POST(req: NextRequest) {
   }
 
   const elapsedMs = Number(body._elapsedMs);
-  if (Number.isFinite(elapsedMs) && elapsedMs > 0 && elapsedMs < 1200) {
+  if (!Number.isFinite(elapsedMs) || elapsedMs < 3000) {
     logAuditEvent({
       type: 'spam-detected',
       ip,
       email: sanitizePlainText(body.email, 200),
-      reason: `contacto:fast-submit:${Math.round(elapsedMs)}ms`,
+      reason: `contacto:fast-submit:${Number.isFinite(elapsedMs) ? Math.round(elapsedMs) : 'missing'}`,
       timestamp: new Date().toISOString(),
     });
     return NextResponse.json({ ok: true, leadStored: false, notified: false }, { status: 200 });
@@ -129,6 +133,9 @@ export async function POST(req: NextRequest) {
     );
   }
 
+  const formToken = guardFormToken(body, 'contact', ip, { ok: true, leadStored: false, notified: false });
+  if (formToken.response) return formToken.response;
+
   const spamScore = scoreLeadSpam({ name, email, company, message, service });
   if (spamScore.spam) {
     logAuditEvent({
@@ -146,6 +153,7 @@ export async function POST(req: NextRequest) {
   const messageFingerprint = createHash('sha256').update(message.toLocaleLowerCase('es').replace(/\s+/g, ' ').trim()).digest('hex');
   const duplicate = checkMessageRateLimit(messageFingerprint);
   if (duplicate.limited) {
+    releaseFormToken(formToken.nonce);
     logAuditEvent({ type: 'rate-limited', ip, reason: 'contacto-duplicate-message', timestamp: new Date().toISOString() });
     return NextResponse.json(
       { ok: false, leadStored: false, notified: false, error: 'Este mensaje ya se envió recientemente. Espera antes de intentarlo de nuevo.' },
@@ -219,6 +227,7 @@ export async function POST(req: NextRequest) {
 
   if (!leadStored && !notified) {
     checkMessageRateLimit.forget(messageFingerprint);
+    releaseFormToken(formToken.nonce);
     return NextResponse.json(
       { ok: false, leadStored, notified, fallbackUsed: false, error: 'No se pudo enviar. Intenta nuevamente.' },
       { status: 502 }

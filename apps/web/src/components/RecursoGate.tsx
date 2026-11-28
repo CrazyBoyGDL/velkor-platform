@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { trackDownload, trackEvent } from '@/components/Analytics'
 import { Events } from '@/lib/analyticsEvents'
+import { useFormToken, FORM_TOKEN_EXPIRED } from '@/lib/useFormToken'
 import TurnstileWidget, { isTurnstileEnabled } from '@/components/TurnstileWidget'
 
 type Section = {
@@ -34,6 +35,7 @@ export default function RecursoGate({
   const [turnstileToken, setTurnstileToken] = useState('')
   const [turnstileResetSignal, setTurnstileResetSignal] = useState(0)
   const turnstileRequired = isTurnstileEnabled()
+  const formToken = useFormToken('resource')
 
   useEffect(() => {
     if (turnstileToken && status === 'error' && errorMsg === 'Confirma la verificación anti-abuso antes de continuar.') {
@@ -54,6 +56,7 @@ export default function RecursoGate({
     setStatus('loading')
     setErrorMsg('')
     try {
+      const ft = await formToken.take()
       const res = await fetch('/api/recurso-lead', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -65,15 +68,18 @@ export default function RecursoGate({
           _hp: hp,
           _ts: turnstileToken,
           _elapsedMs: Date.now() - renderedAtRef.current,
+          _ft: ft,
         }),
       })
       if (!res.ok) {
-        const data = await res.json().catch(() => ({})) as { error?: string }
+        const data = await res.json().catch(() => ({})) as { error?: string; code?: string }
+        if (data.code === FORM_TOKEN_EXPIRED) formToken.reset()
         setErrorMsg(data.error || 'No se pudo procesar. Inténtalo de nuevo o escríbenos directamente.')
         setTurnstileResetSignal(signal => signal + 1)
         setStatus('error')
         return
       }
+      formToken.reset()
       setStatus('success')
       trackEvent(Events.ResourceLeadSubmitted, { recurso: slug })
       trackDownload(title, 'resource', `recurso-${slug}`, true)

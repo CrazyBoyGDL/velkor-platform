@@ -116,6 +116,27 @@ const SPAM_TERMS = [
   'telegram', 'whatsapp marketing', 'bulk email', 'email list',
 ]
 
+const PRICE_ONLY_RE = /\b(saber (su|el|tu|sus) precios?|know (your|the) prices?|your prices?|price list|lista de precios|send (me )?(the )?(price|quote|catalog)|cotizaci[oó]n de su)\b/i
+const DOMAIN_CONTEXT_RE = /\b(red(es)?|c[aá]maras?|cctv|nvr|firewall|fortinet|fortigate|vpn|wi-?fi|switch|servidor(es)?|microsoft|m365|office|intune|entra|correo|oficina|sucursal(es)?|sede|bodega|planta|equipos?|usuarios?|empleados?|seguridad|ciberseguridad|cableado|internet|licencias?|soporte|backup|respaldo|network|camera|server)\b/i
+const ENGLISH_WORDS = new Set(['the', 'and', 'you', 'your', 'we', 'our', 'i', 'is', 'are', 'to', 'for', 'with', 'please', 'would', 'like', 'hello', 'hi', 'dear', 'know', 'wanted', 'want', 'can', 'this', 'that', 'of', 'my', 'have', 'business', 'website'])
+const SPANISH_WORDS = new Set(['el', 'la', 'de', 'que', 'y', 'en', 'los', 'las', 'para', 'con', 'por', 'una', 'un', 'es', 'nuestra', 'nuestro', 'necesitamos', 'tenemos', 'queremos', 'hola', 'buenas', 'empresa', 'del', 'se', 'su', 'mi'])
+const GENERIC_PITCH_TERMS = [
+  'website design', 'web design', 'redesign your website', 'app development', 'mobile app',
+  'lead generation', 'generate leads', 'first page of google', 'google first page', 'more traffic',
+  'increase your sales', 'business proposal', 'partnership opportunity', 'investment opportunity',
+  'explainer video', 'ai chatbot', 'virtual assistant', 'outsourcing', 'dropshipping',
+  'social media marketing', 'digital marketing', 'marketing digital', 'posicionamiento web',
+  'diseño de páginas', 'diseño web', 'primera página de google', 'aumentar sus ventas',
+]
+
+function countWords(text: string, words: Set<string>): number {
+  let hits = 0
+  for (const word of text.toLowerCase().split(/[^a-záéíóúñü]+/)) {
+    if (word && words.has(word)) hits += 1
+  }
+  return hits
+}
+
 const URL_RE = /\b(?:https?:\/\/|www\.|[a-z0-9-]+\.(?:com|net|org|io|xyz|ru|cn|top|shop|site|online|info|biz)\b)/gi
 const HTML_TAG_RE = /<\s*\/?\s*[a-z][^>]*>/i
 
@@ -138,7 +159,9 @@ export function scoreLeadSpam(input: {
   const reasons: string[] = []
   let score = 0
 
-  const urls = combined.match(URL_RE) ?? []
+  // The sender's own address is not a link; strip emails before counting URLs.
+  const linkText = [input.name, input.company, input.message, input.service].join('\n').toLowerCase().replace(/\S+@\S+/g, ' ')
+  const urls = linkText.match(URL_RE) ?? []
   if (urls.length >= 1) {
     score += urls.length >= 2 ? 5 : 3
     reasons.push(`urls:${urls.length}`)
@@ -163,6 +186,43 @@ export function scoreLeadSpam(input: {
   if (message.length > 0 && message.length < 12 && urls.length > 0) {
     score += 2
     reasons.push('short-link-message')
+  }
+
+  // Template bots ("Hola, quería saber su precio" / "Hi, I wanted to know your
+  // price"): a short price-only message with no infrastructure context.
+  const hasDomainContext = DOMAIN_CONTEXT_RE.test(message)
+  if (message.length > 0 && message.length < 90 && PRICE_ONLY_RE.test(message) && !hasDomainContext) {
+    score += 5
+    reasons.push('price-only-template')
+  }
+
+  const englishHits = countWords(message, ENGLISH_WORDS)
+  const spanishHits = countWords(message, SPANISH_WORDS)
+  if (englishHits >= 4 && englishHits > spanishHits * 2) {
+    score += 3
+    reasons.push('english-message')
+  }
+
+  const genericTerms = GENERIC_PITCH_TERMS.filter(term => message.includes(term))
+  if (genericTerms.length > 0) {
+    score += 3
+    reasons.push(`pitch:${genericTerms.slice(0, 2).join('|')}`)
+  }
+
+  const name = (input.name ?? '').trim()
+  if (/[a-záéíóúñ][A-ZÁÉÍÓÚÑ]/.test(name) && !/\b(Mc|Mac|De|Di|La|Le)[A-Z]/.test(name)) {
+    score += 3
+    reasons.push('name-mixed-case')
+  }
+  if (/\d/.test(name) || /[bcdfghjklmnpqrstvwxz]{5,}/i.test(name)) {
+    score += 2
+    reasons.push('name-gibberish')
+  }
+
+  const company = (input.company ?? '').trim().toLowerCase()
+  if (name && company && company === name.toLowerCase()) {
+    score += 1
+    reasons.push('company-equals-name')
   }
 
   return {
@@ -263,7 +323,7 @@ export async function verifyTurnstile(
 // Structured log for security events. In production, send to Logtail/Datadog.
 
 export interface AuditEntry {
-  type:      'submission' | 'rejection' | 'rate-limited' | 'honeypot' | 'disposable-email' | 'spam-detected' | 'turnstile-failed' | 'turnstile-bypass'
+  type:      'submission' | 'rejection' | 'rate-limited' | 'honeypot' | 'disposable-email' | 'spam-detected' | 'turnstile-failed' | 'turnstile-bypass' | 'form-token-failed'
   ip:        string
   email?:    string
   company?:  string

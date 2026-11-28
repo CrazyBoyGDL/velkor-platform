@@ -2,13 +2,15 @@
 // Set STRAPI_URL as a private env var in Railway (not NEXT_PUBLIC_).
 const STRAPI_URL = process.env.STRAPI_URL || 'http://localhost:1337';
 
-function buildHeaders(extra?: Record<string, string>): HeadersInit {
+function buildHeaders(extra?: Record<string, string>, mode: 'read' | 'write' = 'read'): HeadersInit {
   const headers: Record<string, string> = {
     'Content-Type': 'application/json',
     ...extra,
   }
 
-  const token = process.env.STRAPI_READ_TOKEN || process.env.STRAPI_API_TOKEN
+  const token = mode === 'write'
+    ? process.env.STRAPI_WRITE_TOKEN || process.env.STRAPI_API_TOKEN || process.env.STRAPI_READ_TOKEN
+    : process.env.STRAPI_READ_TOKEN || process.env.STRAPI_API_TOKEN
   if (token) headers.Authorization = `Bearer ${token}`
 
   return headers
@@ -59,7 +61,7 @@ async function strapiPost<T>(path: string, data: unknown): Promise<T | null> {
   try {
     const res = await fetch(`${STRAPI_URL}/api${path}`, {
       method: 'POST',
-      headers: buildHeaders(),
+      headers: buildHeaders(undefined, 'write'),
       body: JSON.stringify({ data }),
     });
     if (!res.ok) {

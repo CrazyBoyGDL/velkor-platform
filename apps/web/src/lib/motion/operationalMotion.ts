@@ -16,14 +16,6 @@ export const LOW_POWER_MOTION_QUERY = '(prefers-reduced-motion: reduce), (max-wi
 
 export type RevealDirection = 'up' | 'down' | 'left' | 'right' | 'center'
 
-const CLIP_START: Record<RevealDirection, string> = {
-  up:     'inset(12% 0 0 0)',
-  down:   'inset(0 0 12% 0)',
-  left:   'inset(0 0 0 10%)',
-  right:  'inset(0 10% 0 0)',
-  center: 'inset(8% 6% 8% 6%)',
-}
-
 export function operationalStagger(index: number, base = 0.045, max = 0.28): number {
   return Math.min(index * base, max)
 }
@@ -34,32 +26,32 @@ export function systemReveal(
   amount = 0.12
 ): MotionProps {
   return {
+    // Opacity + transform only (compositor-friendly). Clip-path reveals
+    // repainted large areas and flickered on scroll.
     initial: {
       opacity: 0,
-      clipPath: CLIP_START[direction],
+      y: direction === 'up' ? 10 : 0,
     },
     whileInView: {
       opacity: 1,
-      clipPath: 'inset(0 0 0 0)',
+      y: 0,
     },
     viewport: { once: true, amount },
     transition: {
-      duration: 0.54,
+      duration: 0.45,
       ease: OPERATIONAL_EASE,
       delay,
     },
   }
 }
 
-export function heroSystemReveal(delay = 0, direction: RevealDirection = 'left'): MotionProps {
+export function heroSystemReveal(delay = 0, _direction: RevealDirection = 'left'): MotionProps {
   return {
-    initial: {
-      opacity: 0,
-      clipPath: CLIP_START[direction],
-    },
+    // Above-the-fold content renders visible from the server HTML: no hidden
+    // state before hydration, so nothing blinks while JavaScript loads.
+    initial: false,
     animate: {
       opacity: 1,
-      clipPath: 'inset(0 0 0 0)',
     },
     transition: {
       duration: 0.62,

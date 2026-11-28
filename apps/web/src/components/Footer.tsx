@@ -2,6 +2,7 @@
 import Link from 'next/link'
 import Logo from './Logo'
 import { COMPANY, CONTACT, TRUST, SITE_DOMAIN, LEGAL } from '@/lib/config'
+import ProtectedEmail from '@/components/ProtectedEmail'
 
 const LINKS = {
   Servicios: [
@@ -138,13 +139,9 @@ export default function Footer() {
           style={{ borderTop: '1px solid rgba(255,255,255,0.04)' }}
         >
           <div className="flex flex-wrap items-center gap-4">
-            <a
-              href={`mailto:${CONTACT.email}`}
-              className="text-zinc-600 hover:text-zinc-400 text-xs font-mono transition-colors flex items-center gap-1.5"
-            >
-              <span className="w-1 h-1 rounded-full bg-zinc-700" />
-              {CONTACT.email}
-            </a>
+            <ProtectedEmail className="text-zinc-600 hover:text-zinc-400 text-xs font-mono transition-colors flex items-center gap-1.5">
+              {address => (<><span className="w-1 h-1 rounded-full bg-zinc-700" />{address}</>)}
+            </ProtectedEmail>
             {CONTACT.linkedin && (
               <a
                 href={CONTACT.linkedin}

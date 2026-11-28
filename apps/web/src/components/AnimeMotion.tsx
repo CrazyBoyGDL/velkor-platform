@@ -49,11 +49,13 @@ export function AnimeGridReveal({
       return
     }
 
+    // Content already on screen stays visible: hiding it after hydration was
+    // the visible → hidden → visible blink. Only offscreen blocks animate in.
+    if (element.getBoundingClientRect().top < window.innerHeight) return
+
     targets.forEach((target) => {
       target.style.opacity = '0'
       target.style.transform = 'translateY(6px)'
-      target.style.filter = 'blur(4px)'
-      target.style.clipPath = 'inset(0 0 12% 0)'
     })
 
     const scope = createScope({ root: element }).add(() => {
@@ -64,9 +66,7 @@ export function AnimeGridReveal({
         animation = animate(targets, {
           opacity: [0, 1],
           y: [6, 0],
-          filter: ['blur(4px)', 'blur(0px)'],
-          clipPath: ['inset(0 0 12% 0)', 'inset(0 0 0% 0)'],
-          duration: 680,
+          duration: 520,
           ease: 'out(4)',
           delay: stagger(delay, {
             grid,

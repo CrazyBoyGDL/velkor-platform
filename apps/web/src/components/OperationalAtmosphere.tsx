@@ -3,7 +3,7 @@
 import { useEffect, useMemo } from 'react'
 import type { CSSProperties } from 'react'
 import { usePathname } from 'next/navigation'
-import { rafThrottle, useLowPowerMotion } from '@/lib/motion/operationalMotion'
+import { useLowPowerMotion } from '@/lib/motion/operationalMotion'
 import { applyCinematicVars, CINEMATIC_TIMING, cinematicSeconds, getFocusProfile } from '@/lib/motion/operationalCinematics'
 
 const ROUTES = [
@@ -118,43 +118,13 @@ export default function OperationalAtmosphere() {
     setInitialLight()
     setScrollState()
 
-    if (lowPowerMotion) {
-      root.dataset.atmoMotion = 'lite'
-      root.style.setProperty('--scroll-velocity', '0')
-      root.style.setProperty('--scroll-direction', '0')
-      return undefined
-    }
-
-    root.dataset.atmoMotion = 'ambient'
-
-    const onPointerMove = rafThrottle((event: PointerEvent) => {
-      root.style.setProperty('--cursor-x', `${Math.round(event.clientX)}px`)
-      root.style.setProperty('--cursor-y', `${Math.round(event.clientY)}px`)
-    })
-    const onScroll = rafThrottle(setScrollState)
-    const onResize = rafThrottle(() => {
-      setInitialLight()
-      setScrollState()
-    })
-
-    const onVisibility = () => {
-      if (document.visibilityState === 'visible') {
-        setInitialLight()
-        setScrollState()
-      }
-    }
-
-    window.addEventListener('pointermove', onPointerMove, { passive: true })
-    window.addEventListener('scroll', onScroll, { passive: true })
-    window.addEventListener('resize', onResize, { passive: true })
-    document.addEventListener('visibilitychange', onVisibility)
-
-    return () => {
-      window.removeEventListener('pointermove', onPointerMove)
-      window.removeEventListener('scroll', onScroll)
-      window.removeEventListener('resize', onResize)
-      document.removeEventListener('visibilitychange', onVisibility)
-    }
+    // The atmosphere is set once per page. Updating <html> custom properties on
+    // every scroll frame and pointer move restyled the whole document and made
+    // the page flicker; the background now stays still.
+    root.dataset.atmoMotion = 'lite'
+    root.style.setProperty('--scroll-velocity', '0')
+    root.style.setProperty('--scroll-direction', '0')
+    return undefined
   }, [profile, lowPowerMotion])
 
   return (
