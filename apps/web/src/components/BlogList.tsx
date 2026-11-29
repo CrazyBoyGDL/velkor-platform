@@ -1,7 +1,7 @@
 'use client'
 import Image from 'next/image'
 import Link from 'next/link'
-import { motion } from 'framer-motion'
+import { m } from 'framer-motion'
 import { reveal as fadeUp } from '@/lib/motion'
 import type { DownloadableArtifact, EngagementType, MaturityLevel, TechnicalCategory, TechnicalLevel } from '@/lib/contentEngine'
 import type { MediaAsset } from '@/lib/strapiMedia'
@@ -91,7 +91,7 @@ export default function BlogList({ posts }: { posts: BlogPost[] }) {
   return (
     <>
       <Link href={`/blog/${featured.slug}`} className="block group mb-6">
-        <motion.article
+        <m.article
           {...fadeUp(0.08)}
           className="intelligence-brief-featured p-0 overflow-hidden transition-all duration-300 cursor-pointer"
           style={{ borderLeftColor: featured.hex, borderLeftWidth: 3 }}
@@ -146,7 +146,7 @@ export default function BlogList({ posts }: { posts: BlogPost[] }) {
               </span>
             </div>
           </div>
-        </motion.article>
+        </m.article>
       </Link>
 
       <div className="grid gap-3 mb-10">
@@ -156,7 +156,7 @@ export default function BlogList({ posts }: { posts: BlogPost[] }) {
 
           return (
           <Link key={slug} href={`/blog/${slug}`} className="group">
-            <motion.article
+            <m.article
               {...fadeUp(i * 0.010)}
               className="intelligence-brief-row hover:border-zinc-700 transition-all duration-300 cursor-pointer"
               style={{ borderLeftColor: hex }}
@@ -180,7 +180,7 @@ export default function BlogList({ posts }: { posts: BlogPost[] }) {
                 {tags.slice(0, 2).map(tag => <span key={tag}>{tag.replace(/-/g, ' ')}</span>)}
                 <span>{date}</span>
               </div>
-            </motion.article>
+            </m.article>
           </Link>
           )
         })}

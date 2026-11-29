@@ -7,6 +7,7 @@ import MobileConsultiveCTA from '@/components/MobileConsultiveCTA'
 import OperationalAtmosphere from '@/components/OperationalAtmosphere'
 import SpatialFieldSystem from '@/components/SpatialFieldSystem'
 import ThemeProvider from '@/components/ThemeProvider'
+import MotionProvider from '@/components/MotionProvider'
 import { Analytics } from '@/components/Analytics'
 import { VisualIntelligenceTracker } from '@/components/VisualIntelligence'
 import { COMPANY, OG_IMAGES, SITE_URL } from '@/lib/config'
@@ -135,6 +136,10 @@ const jsonLd = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="es" className="scroll-smooth dark" suppressHydrationWarning>
+      <head>
+        <link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+        <link rel="preload" href="/fonts/inter-latin-600-normal.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+      </head>
       <body className="bg-surface-dark text-noc-white min-h-screen flex flex-col transition-colors duration-300">
         <Script
           id="velkor-theme-init"
@@ -149,6 +154,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
         <Analytics />
         <ThemeProvider>
+        <MotionProvider>
           <OperationalAtmosphere />
           <SpatialFieldSystem />
           <VisualIntelligenceTracker />
@@ -158,6 +164,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           </main>
           <MobileConsultiveCTA />
           <Footer />
+        </MotionProvider>
         </ThemeProvider>
       </body>
     </html>

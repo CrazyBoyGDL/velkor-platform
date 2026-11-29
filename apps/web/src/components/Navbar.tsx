@@ -2,7 +2,7 @@
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { motion, AnimatePresence } from 'framer-motion'
+import { m, AnimatePresence } from 'framer-motion'
 import Logo from './Logo'
 import ThemeToggle from './ThemeToggle'
 import { rafThrottle } from '@/lib/motion/operationalMotion'
@@ -78,7 +78,7 @@ export default function Navbar() {
                 )}
                 {label}
                 {isActive(href) && (
-                  <motion.span
+                  <m.span
                     layoutId="nav-indicator"
                     className="site-nav-indicator"
                   />
@@ -116,7 +116,7 @@ export default function Navbar() {
       {/* Mobile menu */}
       <AnimatePresence>
         {open && (
-          <motion.div
+          <m.div
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
@@ -146,7 +146,7 @@ export default function Navbar() {
                 </Link>
               </div>
             </div>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
     </header>

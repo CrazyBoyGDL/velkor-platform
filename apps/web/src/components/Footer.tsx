@@ -115,7 +115,7 @@ export default function Footer() {
           {/* Nav link groups — 3 cols */}
           {Object.entries(LINKS).map(([group, items]) => (
             <div key={group}>
-              <h4 className="label text-xs mb-5">{group}</h4>
+              <h2 className="label text-xs mb-5">{group}</h2>
               <ul className="space-y-3">
                 {items.map(([label, href]) => (
                   <li key={label}>

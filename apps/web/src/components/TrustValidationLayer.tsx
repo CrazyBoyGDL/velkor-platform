@@ -2,7 +2,7 @@
 
 import { useEffect } from 'react'
 import Link from 'next/link'
-import { motion } from 'framer-motion'
+import { m } from 'framer-motion'
 import AdaptiveCTA from '@/components/AdaptiveCTA'
 import { trackMobileTrustEngagement, trackTrustSignal } from '@/components/Analytics'
 import { TRUST } from '@/lib/config'
@@ -23,7 +23,7 @@ export default function TrustValidationLayer() {
   return (
     <section className="home-section px-4 sm:px-8 continuity-section" data-flow-region="trust">
       <div className="max-w-7xl mx-auto">
-        <motion.div {...fadeUp(0)} className="home-final-cta">
+        <m.div {...fadeUp(0)} className="home-final-cta">
           <div>
             <span className="label block mb-4">Siguiente paso</span>
             <h2 className="section-heading mb-5 max-w-2xl">
@@ -59,7 +59,7 @@ export default function TrustValidationLayer() {
               {TRUST.engagementModels.join(' · ')}
             </div>
           </div>
-        </motion.div>
+        </m.div>
       </div>
     </section>
   )

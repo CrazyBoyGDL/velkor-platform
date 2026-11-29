@@ -1,7 +1,7 @@
 'use client'
 
 import type { CSSProperties } from 'react'
-import { motion } from 'framer-motion'
+import { m } from 'framer-motion'
 import { systemReveal, useOperationalActivity, useProximitySurface } from '@/lib/motion/operationalMotion'
 
 export type EvidenceTone = 'network' | 'identity' | 'video' | 'risk' | 'neutral'
@@ -89,7 +89,7 @@ export function ArchitectureSnapshot({
   const byId = new Map(nodes.map(node => [node.id, node]))
 
   return (
-    <motion.div
+    <m.div
       ref={ref}
       {...proximity.handlers}
       {...systemReveal(0, 'center')}
@@ -120,7 +120,7 @@ export function ArchitectureSnapshot({
 
           return (
             <g key={`${link.from}-${link.to}`}>
-              <motion.line
+              <m.line
                 x1={from.x}
                 y1={from.y}
                 x2={to.x}
@@ -151,14 +151,14 @@ export function ArchitectureSnapshot({
         {nodes.map((node, index) => {
           const color = TONE[node.tone ?? 'neutral']
           return (
-            <motion.g
+            <m.g
               key={node.id}
               initial={{ opacity: 0, scale: 0.94 }}
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true, amount: 0.4 }}
               transition={{ duration: 0.36, delay: index * 0.045 }}
             >
-              <motion.circle
+              <m.circle
                 cx={node.x}
                 cy={node.y}
                 r="17"
@@ -179,12 +179,12 @@ export function ArchitectureSnapshot({
               >
                 {node.label}
               </text>
-            </motion.g>
+            </m.g>
           )
         })}
       </svg>
       {caption && <p className="visual-evidence-caption">{caption}</p>}
-    </motion.div>
+    </m.div>
   )
 }
 
@@ -200,7 +200,7 @@ export function DeploymentDiff({
   const proximity = useProximitySurface<HTMLDivElement>()
 
   return (
-    <motion.div {...proximity.handlers} {...systemReveal(0, 'right')} className="deployment-diff depth-1 proximity-surface">
+    <m.div {...proximity.handlers} {...systemReveal(0, 'right')} className="deployment-diff depth-1 proximity-surface">
       <div className="visual-evidence-heading">
         <span>Deployment diff</span>
         <span style={{ color: accent }}>antes / despues</span>
@@ -220,7 +220,7 @@ export function DeploymentDiff({
           ))}
         </div>
       </div>
-    </motion.div>
+    </m.div>
   )
 }
 
@@ -236,7 +236,7 @@ export function PolicyOverlay({
   const proximity = useProximitySurface<HTMLDivElement>()
 
   return (
-    <motion.div {...proximity.handlers} {...systemReveal(0, 'up')} className="policy-overlay depth-1 proximity-surface">
+    <m.div {...proximity.handlers} {...systemReveal(0, 'up')} className="policy-overlay depth-1 proximity-surface">
       <div className="visual-evidence-heading">
         <span>Policy overlay</span>
         <span style={{ color: accent }}>{title}</span>
@@ -250,7 +250,7 @@ export function PolicyOverlay({
           </div>
         ))}
       </div>
-    </motion.div>
+    </m.div>
   )
 }
 
@@ -266,7 +266,7 @@ export function AuditFragment({
   const proximity = useProximitySurface<HTMLDivElement>()
 
   return (
-    <motion.div {...proximity.handlers} {...systemReveal(0, 'left')} className="audit-fragment depth-1 proximity-surface">
+    <m.div {...proximity.handlers} {...systemReveal(0, 'left')} className="audit-fragment depth-1 proximity-surface">
       <div className="visual-evidence-heading">
         <span>Audit fragment</span>
         <span style={{ color: accent }}>{title}</span>
@@ -277,7 +277,7 @@ export function AuditFragment({
           <p>{row.value}</p>
         </div>
       ))}
-    </motion.div>
+    </m.div>
   )
 }
 
@@ -297,7 +297,7 @@ export function InfrastructureStatePanel({
   const proximity = useProximitySurface<HTMLElement>()
 
   return (
-    <motion.aside {...proximity.handlers} {...systemReveal(0, 'center')} className="infra-state-panel depth-1 proximity-surface">
+    <m.aside {...proximity.handlers} {...systemReveal(0, 'center')} className="infra-state-panel depth-1 proximity-surface">
       <div className="visual-evidence-heading">
         <span>Capa afectada</span>
         <span style={{ color: accent }}>{layer}</span>
@@ -311,6 +311,6 @@ export function InfrastructureStatePanel({
         <p>{outcome}</p>
       </div>
       <PacketRouteStrip items={tags} accent={accent} />
-    </motion.aside>
+    </m.aside>
   )
 }

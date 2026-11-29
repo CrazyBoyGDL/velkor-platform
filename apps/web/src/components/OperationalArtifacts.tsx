@@ -1,5 +1,5 @@
 'use client'
-import { motion } from 'framer-motion'
+import { m } from 'framer-motion'
 import { reveal as fadeUp } from '@/lib/motion'
 import { AnimeGridReveal } from '@/components/AnimeMotion'
 
@@ -176,19 +176,19 @@ export default function OperationalArtifacts() {
 
         {/* Section label */}
         <div className="flex items-center gap-4 mb-8">
-          <motion.span {...fadeUp(0)} className="label">Evidencia operacional</motion.span>
+          <m.span {...fadeUp(0)} className="label">Evidencia operacional</m.span>
           <div className="flex-1 h-px" style={{ background: 'linear-gradient(90deg, rgba(255,255,255,0.05), transparent)' }} />
         </div>
 
-        <motion.h2 {...fadeUp(0.04)}
+        <m.h2 {...fadeUp(0.04)}
           className="section-heading mb-3">
           Evidencia que se puede revisar,<br />{' '}
           <span className="text-zinc-600">con marcas de operación real</span>
-        </motion.h2>
-        <motion.p {...fadeUp(0.08)}
+        </m.h2>
+        <m.p {...fadeUp(0.08)}
           className="text-zinc-600 text-sm mb-10 max-w-lg leading-relaxed">
           Fragmentos anonimizados del tipo de entregables que usamos cuando hay que explicar hallazgos, decisiones incómodas y pendientes que no deben perderse.
-        </motion.p>
+        </m.p>
 
         {/* Three-column artifact grid */}
         <AnimeGridReveal className="grid grid-cols-1 md:grid-cols-3 gap-4" delay={82} from="center">
@@ -204,11 +204,11 @@ export default function OperationalArtifacts() {
         </AnimeGridReveal>
 
         {/* Authenticity disclaimer */}
-        <motion.p {...fadeUp(0)}
+        <m.p {...fadeUp(0)}
           className="text-center text-xs font-mono mt-5"
           style={{ color: 'rgba(255,255,255,0.14)' }}>
           Fragmentos representativos · Evidencia completa solo con autorización del cliente o bajo NDA
-        </motion.p>
+        </m.p>
 
       </div>
     </section>

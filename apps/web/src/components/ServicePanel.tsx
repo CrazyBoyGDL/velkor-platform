@@ -1,5 +1,5 @@
 'use client'
-import { motion, useMotionTemplate } from 'framer-motion'
+import { m, useMotionTemplate } from 'framer-motion'
 import Link from 'next/link'
 import { useOperationalHover } from '@/lib/motion/operationalMotion'
 
@@ -21,7 +21,7 @@ export default function ServicePanel({ data }: { data: ServicePanelData }) {
   const sheen = useMotionTemplate`radial-gradient(circle at ${glowX} ${glowY}, rgba(255,255,255,0.022) 0%, transparent 55%)`
 
   return (
-    <motion.div
+    <m.div
       ref={hover.ref}
       {...hover.handlers}
       style={hoverStyle}
@@ -39,7 +39,7 @@ export default function ServicePanel({ data }: { data: ServicePanelData }) {
       />
 
       {/* Mouse-tracking specular */}
-      <motion.div
+      <m.div
         className="absolute inset-0 rounded-lg pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-200"
         style={{
           background: sheen,
@@ -107,6 +107,6 @@ export default function ServicePanel({ data }: { data: ServicePanelData }) {
           </Link>
         </div>
       </div>
-    </motion.div>
+    </m.div>
   )
 }

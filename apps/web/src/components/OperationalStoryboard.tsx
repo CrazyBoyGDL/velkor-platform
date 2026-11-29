@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import { motion } from 'framer-motion'
+import { m } from 'framer-motion'
 import { AnimeGridReveal } from '@/components/AnimeMotion'
 import { reveal as fadeUp } from '@/lib/motion'
 
@@ -43,27 +43,27 @@ export default function OperationalStoryboard() {
       <div className="max-w-7xl mx-auto relative">
         <div className="storyboard-grid">
           <div className="lg:sticky lg:top-28 self-start">
-            <motion.span {...fadeUp(0)} className="label block mb-5">
+            <m.span {...fadeUp(0)} className="label block mb-5">
               Fragmentos de campo
-            </motion.span>
-            <motion.h2 {...fadeUp(0.01)} className="section-heading mb-6 max-w-xl">
+            </m.span>
+            <m.h2 {...fadeUp(0.01)} className="section-heading mb-6 max-w-xl">
               La arquitectura mejora cuando primero se entiende como trabaja el entorno.
-            </motion.h2>
-            <motion.p {...fadeUp(0.02)} className="editorial-lede max-w-md mb-8">
+            </m.h2>
+            <m.p {...fadeUp(0.02)} className="editorial-lede max-w-md mb-8">
               En campo rara vez aparece un entorno perfecto. Hay excepciones, proveedores, cableado sin etiqueta y decisiones viejas que siguen afectando la operación.
-            </motion.p>
-            <motion.div {...fadeUp(0.03)} className="flex flex-wrap gap-3">
+            </m.p>
+            <m.div {...fadeUp(0.03)} className="flex flex-wrap gap-3">
               <Link href="/framework/evidence" className="btn-ghost text-sm">
                 Ver evidencia →
               </Link>
               <Link href="/casos" className="btn-ghost text-sm">
                 Casos técnicos
               </Link>
-            </motion.div>
+            </m.div>
           </div>
 
           <div className="grid gap-6">
-            <motion.div {...fadeUp(0)} className="storyboard-panel p-5 sm:p-6">
+            <m.div {...fadeUp(0)} className="storyboard-panel p-5 sm:p-6">
               <div className="flex items-center justify-between gap-4 mb-6">
                 <div>
                   <div className="label mb-2">Antes / después</div>
@@ -92,9 +92,9 @@ export default function OperationalStoryboard() {
                   </div>
                 ))}
               </AnimeGridReveal>
-            </motion.div>
+            </m.div>
 
-            <motion.div {...fadeUp(0.02)} className="storyboard-panel p-5 sm:p-6">
+            <m.div {...fadeUp(0.02)} className="storyboard-panel p-5 sm:p-6">
               <div className="label mb-5">Secuencia de despliegue</div>
               <AnimeGridReveal className="grid sm:grid-cols-4 gap-0" delay={54} from="first">
                 {ROLLOUT_SEQUENCE.map(([number, label, detail], index) => (
@@ -109,9 +109,9 @@ export default function OperationalStoryboard() {
                   </div>
                 ))}
               </AnimeGridReveal>
-            </motion.div>
+            </m.div>
 
-            <motion.div {...fadeUp(0.03)} className="storyboard-panel p-5 sm:p-6">
+            <m.div {...fadeUp(0.03)} className="storyboard-panel p-5 sm:p-6">
               <div className="flex items-start justify-between gap-4 mb-5">
                 <div>
                   <div className="label mb-2">Ambiente real sanitizado</div>
@@ -132,7 +132,7 @@ export default function OperationalStoryboard() {
                   </div>
                 ))}
               </div>
-            </motion.div>
+            </m.div>
           </div>
         </div>
       </div>

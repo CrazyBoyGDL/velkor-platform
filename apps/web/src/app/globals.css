@@ -2,7 +2,14 @@
 @tailwind components;
 @tailwind utilities;
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap');
+/* Fuentes autoalojadas (public/fonts, licencia OFL). 400 y 600 se precargan en layout.tsx. */
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 400; font-display: swap; src: url('/fonts/inter-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 500; font-display: swap; src: url('/fonts/inter-latin-500-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 600; font-display: swap; src: url('/fonts/inter-latin-600-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 700; font-display: swap; src: url('/fonts/inter-latin-700-normal.woff2') format('woff2'); }
+@font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 400; font-display: swap; src: url('/fonts/jetbrains-mono-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 500; font-display: swap; src: url('/fonts/jetbrains-mono-latin-500-normal.woff2') format('woff2'); }
+
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
 html { height: 100%; scroll-behavior: smooth; }
@@ -5806,7 +5813,7 @@ html.light::-webkit-scrollbar-thumb { background: #d1d1d6; }
 }
 
 .blog-body { color: #a1a1aa; line-height: 1.8; font-size: 1rem; }
-.blog-body h1,.blog-body h2 { color: #f4f4f5; font-weight: 800; margin: 2rem 0 1rem; line-height: 1.25; }
+.blog-body h1,.blog-body h2 { color: #f4f4f5; font-weight: 700; margin: 2rem 0 1rem; line-height: 1.25; }
 .blog-body h3,.blog-body h4 { color: #e4e4e7; font-weight: 700; margin: 1.5rem 0 0.75rem; }
 .blog-body p  { margin-bottom: 1.25rem; }
 .blog-body ul,.blog-body ol { padding-left: 1.5rem; margin-bottom: 1.25rem; }

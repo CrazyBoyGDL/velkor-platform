@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import { motion } from 'framer-motion'
+import { m } from 'framer-motion'
 import AdaptiveCTA from '@/components/AdaptiveCTA'
 import { DECISION_ICONS, HeroPhoto, ServicesShowcase, TrustBand } from '@/components/HomeVisuals'
 import RiskExposure from '@/components/RiskExposure'
@@ -130,21 +130,21 @@ function Hero() {
 
       <div className="hero-content-plane relative z-10 max-w-[84rem] mx-auto px-4 sm:px-8 w-full hero-grid">
         <div className="lg:max-w-[38rem] pt-12 pb-6 sm:py-[4.75rem] lg:py-24">
-          <motion.div {...heroUp(0)} className="flex items-center gap-3 mb-6">
+          <m.div {...heroUp(0)} className="flex items-center gap-3 mb-6">
             <div className="w-5 h-px flex-shrink-0 bg-white/[0.10]" />
             <span className="label">Infraestructura operacional</span>
-          </motion.div>
+          </m.div>
 
-          <motion.h1 {...heroUp(0.02)} className="display-heading mb-6 max-w-[44rem]">
+          <m.h1 {...heroUp(0.02)} className="display-heading mb-6 max-w-[44rem]">
             Redes y ciberseguridad para que tu empresa <span className="hero-heading-accent">siga operando.</span>
-          </motion.h1>
+          </m.h1>
 
-          <motion.p {...heroUp(0.04)} className="editorial-lede mb-8 max-w-[34rem]">
+          <m.p {...heroUp(0.04)} className="editorial-lede mb-8 max-w-[34rem]">
             Ayudamos a empresas a proteger sus redes, accesos y equipos. Revisamos tu situación,
             priorizamos los riesgos y te acompañamos en los cambios.
-          </motion.p>
+          </m.p>
 
-          <motion.div {...heroUp(0.06)} className="flex flex-col sm:flex-row gap-3 mb-9">
+          <m.div {...heroUp(0.06)} className="flex flex-col sm:flex-row gap-3 mb-9">
             <AdaptiveCTA intent="operational-review" location="hero" compact className="adaptive-cta-hero" />
             <Link
               href="/casos"
@@ -153,21 +153,21 @@ function Hero() {
             >
               Ver casos reales
             </Link>
-          </motion.div>
+          </m.div>
 
-          <motion.div {...heroUp(0.07)} className="hero-operational-states" aria-label="Estados operacionales">
+          <m.div {...heroUp(0.07)} className="hero-operational-states" aria-label="Estados operacionales">
             {HERO_STATES.map(state => (
               <span key={state.label} className={`hero-operational-state hero-operational-state--${state.tone}`}>
                 <i aria-hidden="true" />
                 {state.label}
               </span>
             ))}
-          </motion.div>
+          </m.div>
 
         </div>
-        <motion.div {...heroUp(0.05)} className="pb-12 lg:py-16">
+        <m.div {...heroUp(0.05)} className="pb-12 lg:py-16">
           <HeroPhoto evidence={HERO_EVIDENCE} />
-        </motion.div>
+        </m.div>
       </div>
     </section>
   )
@@ -178,23 +178,23 @@ function WorkflowSection() {
     <section className="home-section px-4 sm:px-8 continuity-section" data-flow-region="workflow">
       <div className="max-w-7xl mx-auto">
         <div className="grid lg:grid-cols-[0.76fr_1.24fr] gap-12 lg:gap-20 items-start">
-          <motion.div {...fadeUp(0)}>
+          <m.div {...fadeUp(0)}>
             <span className="label block mb-5">Cómo trabaja Velkor</span>
             <h2 className="section-heading max-w-xl mb-5">Primero entendemos la presión. Luego ordenamos el cambio.</h2>
             <p className="text-zinc-500 text-base leading-relaxed max-w-md">
               La primera conversación separa urgencia, dependencia y riesgo aceptable.
             </p>
-          </motion.div>
+          </m.div>
 
           <div className="home-process">
             {WORKFLOW.map(({ step, title, detail }) => (
-              <motion.div key={step} {...fadeUp(0)} className="home-process-row">
+              <m.div key={step} {...fadeUp(0)} className="home-process-row">
                 <span className="font-mono text-xs text-zinc-700 tabular-nums">{step}</span>
                 <div>
                   <h3 className="text-zinc-100 text-[16px] font-semibold mb-2">{title}</h3>
                   <p className="text-zinc-500 text-sm leading-relaxed">{detail}</p>
                 </div>
-              </motion.div>
+              </m.div>
             ))}
             <div className="home-process-proof">
               {PROCESS_PROOF.map(item => (
@@ -241,7 +241,7 @@ function EnterpriseAssuranceSection() {
     >
       <div className="max-w-7xl mx-auto">
         <div className="enterprise-assurance-layout">
-          <motion.div {...fadeUp(0)} className="enterprise-assurance-copy">
+          <m.div {...fadeUp(0)} className="enterprise-assurance-copy">
             <span className="label block mb-5">Consultoría enterprise</span>
             <h2 className="section-heading mb-5 max-w-2xl">
               Un camino visible antes de tocar producción.
@@ -255,9 +255,9 @@ function EnterpriseAssuranceSection() {
                 <span key={item}>{item}</span>
               ))}
             </div>
-          </motion.div>
+          </m.div>
 
-          <motion.div {...fadeUp(0.03)} className="enterprise-assurance-map" aria-label="Ruta visual de consultoría Velkor">
+          <m.div {...fadeUp(0.03)} className="enterprise-assurance-map" aria-label="Ruta visual de consultoría Velkor">
             <div className="enterprise-assurance-route" aria-hidden="true" />
             {ENTERPRISE_ASSURANCE.map(item => (
               <div key={item.step} className={`enterprise-assurance-node enterprise-assurance-node--${item.tone}`}>
@@ -269,7 +269,7 @@ function EnterpriseAssuranceSection() {
                 </div>
               </div>
             ))}
-          </motion.div>
+          </m.div>
         </div>
       </div>
     </section>
@@ -281,13 +281,13 @@ function FeaturedCaseSection({ featuredCase }: { featuredCase: FeaturedCaseSumma
     <section className="home-section px-4 sm:px-8 section-arch continuity-section" data-flow-region="case">
       <div className="max-w-7xl mx-auto relative">
         <div className="grid lg:grid-cols-[0.9fr_1.1fr] gap-12 lg:gap-20 items-center">
-          <motion.div {...fadeUp(0)}>
+          <m.div {...fadeUp(0)}>
             <span className="label block mb-5">Caso destacado</span>
             <h2 className="section-heading mb-5 max-w-2xl">{featuredCase.title}</h2>
             <p className="text-zinc-500 text-base leading-relaxed max-w-xl">{featuredCase.summary}</p>
-          </motion.div>
+          </m.div>
 
-          <motion.div {...fadeUp(0.02)} className="home-case-panel proximity-surface">
+          <m.div {...fadeUp(0.02)} className="home-case-panel proximity-surface">
             <div className="flex items-center justify-between gap-4 mb-8">
               <div>
                 <div className="text-xs font-mono text-zinc-700 mb-2">SECTOR</div>
@@ -309,7 +309,7 @@ function FeaturedCaseSection({ featuredCase }: { featuredCase: FeaturedCaseSumma
                 </div>
               ))}
             </div>
-          </motion.div>
+          </m.div>
         </div>
       </div>
     </section>

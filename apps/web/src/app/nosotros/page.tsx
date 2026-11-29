@@ -2,7 +2,7 @@
 import Link from 'next/link'
 import PagePhoto from '@/components/PagePhoto'
 import photo from '@/assets/photos/client-meeting.jpg'
-import { motion } from 'framer-motion'
+import { m } from 'framer-motion'
 import { reveal as fadeUp } from '@/lib/motion'
 import { TRUST } from '@/lib/config'
 
@@ -71,7 +71,7 @@ export default function NosotrosPage() {
       <div className="page-container [--page-measure:64rem]">
 
         {/* Header */}
-        <motion.div {...fadeUp(0)} className="mb-12">
+        <m.div {...fadeUp(0)} className="mb-12">
           <span className="label">Quiénes somos</span>
           <h1 className="text-4xl sm:text-5xl font-semibold text-noc-white mt-3 mb-6 leading-tight">
             El equipo que implementa,<br />{' '}
@@ -81,25 +81,25 @@ export default function NosotrosPage() {
             Desde 2016 trabajamos con redes, identidad, seguridad y soporte para empresas en México. Cada proyecto conserva un ingeniero responsable de principio a cierre, con decisiones y pendientes documentados.
           </p>
           <PagePhoto src={photo} alt="Reunión de trabajo entre consultor y cliente" priority />
-        </motion.div>
+        </m.div>
 
         {/* Stats strip */}
-        <motion.div {...fadeUp(0)} className="flex flex-wrap gap-10 mb-16 pt-2">
+        <m.div {...fadeUp(0)} className="flex flex-wrap gap-10 mb-16 pt-2">
           {STATS.map(({ val, label, color }) => (
             <div key={label} className="flex flex-col gap-1">
               <div className="text-[2.2rem] font-semibold font-mono leading-none" style={{ color }}>{val}</div>
               <div className="text-zinc-600 text-xs mt-1">{label}</div>
             </div>
           ))}
-        </motion.div>
+        </m.div>
 
         {/* Values */}
-        <motion.div {...fadeUp(0)} className="mb-4">
+        <m.div {...fadeUp(0)} className="mb-4">
           <span className="label block mb-6">Nuestros valores</span>
-        </motion.div>
+        </m.div>
         <div className="mb-16" style={{ borderTop: '1px solid rgba(255,255,255,0.045)' }}>
           {VALUES.map(({ color, title, desc, icon }, i) => (
-            <motion.div key={title} {...fadeUp(i * 0.010)}
+            <m.div key={title} {...fadeUp(i * 0.010)}
               className="flex items-start gap-5 py-7"
               style={{ borderBottom: '1px solid rgba(255,255,255,0.045)' }}
             >
@@ -111,12 +111,12 @@ export default function NosotrosPage() {
                 <div className="text-zinc-100 font-semibold text-[15px] mb-2">{title}</div>
                 <p className="text-zinc-500 text-sm leading-relaxed">{desc}</p>
               </div>
-            </motion.div>
+            </m.div>
           ))}
         </div>
 
         {/* Technology stack */}
-        <motion.div {...fadeUp(0)} className="mb-16">
+        <m.div {...fadeUp(0)} className="mb-16">
           <span className="label block mb-5">Stack operativo</span>
           <div className="flex flex-wrap gap-x-7 gap-y-4">
             {CERTS.map(({ label, color }) => (
@@ -126,9 +126,9 @@ export default function NosotrosPage() {
               </div>
             ))}
           </div>
-        </motion.div>
+        </m.div>
 
-        <motion.div {...fadeUp(0)} className="operator-proof-section mb-16">
+        <m.div {...fadeUp(0)} className="operator-proof-section mb-16">
           <div>
             <span className="label block mb-4">Cómo cuidamos producción</span>
             <h2 className="text-2xl sm:text-3xl font-semibold text-noc-white leading-tight mb-4">
@@ -147,10 +147,10 @@ export default function NosotrosPage() {
               </div>
             ))}
           </div>
-        </motion.div>
+        </m.div>
 
         {/* CTA */}
-        <motion.div {...fadeUp(0)} className="text-center border-t border-surface-border pt-14">
+        <m.div {...fadeUp(0)} className="text-center border-t border-surface-border pt-14">
           <h3 className="text-2xl font-semibold text-noc-white mb-3">¿Listo para trabajar juntos?</h3>
           <p className="text-zinc-500 mb-6 max-w-sm mx-auto">
             Empecemos con una evaluación técnica acotada: contexto, riesgos reales y siguiente paso sin venta forzada.
@@ -158,7 +158,7 @@ export default function NosotrosPage() {
           <Link href="/assessments" className="btn-amber px-10 py-4 text-[15px]">
             Solicitar evaluación →
           </Link>
-        </motion.div>
+        </m.div>
 
       </div>
     </div>

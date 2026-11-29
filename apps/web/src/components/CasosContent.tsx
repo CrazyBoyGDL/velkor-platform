@@ -1,7 +1,7 @@
 'use client'
 import { useEffect } from 'react'
 import Link from 'next/link'
-import { motion } from 'framer-motion'
+import { m } from 'framer-motion'
 import { reveal as fadeUp } from '@/lib/motion'
 import { trackCaseStudyEngagement, trackDeviceBehavior, useCaseStudyDepth } from '@/components/Analytics'
 
@@ -450,7 +450,7 @@ function CaseCard({ c, i }: { c: CaseStudy; i: number }) {
   const tags = c.operationalTags?.length ? c.operationalTags : c.tags
 
   return (
-    <motion.article
+    <m.article
       {...fadeUp(i * 0.06)}
       className="overflow-hidden"
       style={{
@@ -519,7 +519,7 @@ function CaseCard({ c, i }: { c: CaseStudy; i: number }) {
           </span>
         ))}
       </div>
-    </motion.article>
+    </m.article>
   )
 }
 
@@ -544,16 +544,16 @@ export default function CasosContent({ cases }: { cases: CaseStudy[] }) {
       </div>
 
       {/* NDA note */}
-      <motion.p
+      <m.p
         {...fadeUp(0)}
         className="text-center text-xs mt-8"
         style={{ color: '#8E96A3' }}
       >
         Datos de proyecto anonimizados · Arquitectura, configuraciones y métricas verificadas · Referencias completas disponibles bajo NDA
-      </motion.p>
+      </m.p>
 
       {/* CTA */}
-      <motion.div
+      <m.div
         {...fadeUp(0)}
         className="mt-10 card p-8 sm:p-10"
         style={{ borderColor: 'rgba(72,120,176,0.14)' }}
@@ -575,7 +575,7 @@ export default function CasosContent({ cases }: { cases: CaseStudy[] }) {
             Iniciar evaluación →
           </Link>
         </div>
-      </motion.div>
+      </m.div>
     </>
   )
 }

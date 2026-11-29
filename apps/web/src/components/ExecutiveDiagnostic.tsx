@@ -1,6 +1,6 @@
 'use client'
 import Link from 'next/link'
-import { motion } from 'framer-motion'
+import { m } from 'framer-motion'
 import { reveal as appear } from '@/lib/motion'
 import { AnimeGridReveal } from '@/components/AnimeMotion'
 
@@ -40,19 +40,19 @@ export default function ExecutiveDiagnostic() {
 
         {/* Section label */}
         <div className="flex items-center gap-4 mb-10">
-          <motion.span {...appear(0)} className="label">Diagnóstico ejecutivo</motion.span>
+          <m.span {...appear(0)} className="label">Diagnóstico ejecutivo</m.span>
           <div className="flex-1 h-px" style={{ background: 'linear-gradient(90deg, rgba(255,255,255,0.05), transparent)' }} />
         </div>
 
         <div className="grid lg:grid-cols-[1fr_1fr] gap-16 items-end mb-12">
-          <motion.h2 {...appear(0)}
+          <m.h2 {...appear(0)}
             className="section-heading">
             Cuatro preguntas que<br />{' '}
             <span className="text-zinc-600">todo responsable de IT debe poder responder.</span>
-          </motion.h2>
-          <motion.p {...appear(0.010)} className="text-zinc-600 text-sm leading-relaxed max-w-sm self-end">
+          </m.h2>
+          <m.p {...appear(0.010)} className="text-zinc-600 text-sm leading-relaxed max-w-sm self-end">
             Si alguna te obliga a buscar datos en tres sistemas, hay oportunidad de ordenar antes de que se vuelva urgencia.
-          </motion.p>
+          </m.p>
         </div>
 
         {/* Question rows — editorial, full-width, no boxes */}
@@ -82,12 +82,12 @@ export default function ExecutiveDiagnostic() {
         </AnimeGridReveal>
 
         {/* CTA */}
-        <motion.div {...appear(0)} className="mt-10 flex flex-col sm:flex-row items-start sm:items-center gap-5">
+        <m.div {...appear(0)} className="mt-10 flex flex-col sm:flex-row items-start sm:items-center gap-5">
           <Link href="/assessments" className="btn-amber">
             Solicitar evaluación técnica →
           </Link>
           <p className="text-zinc-600 text-sm">Informe en 24 h · Sin contrato · Sin costo</p>
-        </motion.div>
+        </m.div>
 
       </div>
     </section>

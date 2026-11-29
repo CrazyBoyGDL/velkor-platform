@@ -1,5 +1,5 @@
 'use client'
-import { motion } from 'framer-motion'
+import { m } from 'framer-motion'
 import { reveal as fadeUp } from '@/lib/motion'
 import { AnimeGridReveal } from '@/components/AnimeMotion'
 
@@ -114,7 +114,7 @@ export default function ServiceEcosystem() {
 
         {/* Section label */}
         <div className="flex items-center gap-4 mb-8">
-          <motion.span {...fadeUp(0)} className="label">Ecosistema operacional</motion.span>
+          <m.span {...fadeUp(0)} className="label">Ecosistema operacional</m.span>
           <div className="flex-1 h-px" style={{ background: 'linear-gradient(90deg, rgba(255,255,255,0.05), transparent)' }} />
         </div>
 
@@ -122,14 +122,14 @@ export default function ServiceEcosystem() {
 
           {/* Left: editorial statement */}
           <div>
-            <motion.h2 {...fadeUp(0.04)}
+            <m.h2 {...fadeUp(0.04)}
               className="section-heading mb-4">
               Servicios aislados<br />{' '}
               <span className="text-zinc-600">no crean seguridad.</span>
-            </motion.h2>
-            <motion.p {...fadeUp(0.08)} className="text-zinc-500 text-sm leading-relaxed max-w-sm">
+            </m.h2>
+            <m.p {...fadeUp(0.08)} className="text-zinc-500 text-sm leading-relaxed max-w-sm">
               Cada capa depende de la anterior. Diseñamos el sistema completo para que tu equipo no tenga que unir piezas a presión después.
-            </motion.p>
+            </m.p>
           </div>
 
           {/* Right: layer stack */}
