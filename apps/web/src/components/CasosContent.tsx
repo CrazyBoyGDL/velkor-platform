@@ -246,7 +246,7 @@ function Timeline({ phases, hex }: { phases: CasePhase[]; hex: string }) {
             <div className="flex-1 pr-3">
               <div
                 className="text-xs font-mono font-bold mb-1 tabular-nums"
-                style={{ color: hex + '88' }}
+                style={{ color: `color-mix(in srgb, ${hex} 60%, white)` }}
               >
                 {weeks}
               </div>
@@ -289,7 +289,7 @@ function OperationalList({
       <div className="space-y-2">
         {items.slice(0, 4).map((item, i) => (
           <div key={`${title}-${i}`} className="flex items-start gap-2.5">
-            <span className="text-xs font-mono flex-shrink-0 mt-0.5" style={{ color: accent }}>{String(i + 1).padStart(2, '0')}</span>
+            <span className="text-xs font-mono flex-shrink-0 mt-0.5" style={{ color: `color-mix(in srgb, ${accent} 60%, white)` }}>{String(i + 1).padStart(2, '0')}</span>
             <span className="text-xs font-mono text-zinc-500 leading-snug">{itemText(item)}</span>
           </div>
         ))}
@@ -324,7 +324,7 @@ function DependencyMap({ items }: { items?: DependencyItem[] }) {
         {items.slice(0, 4).map(item => (
           <div key={`${item.from}-${item.to}`} className="text-xs font-mono text-zinc-500 leading-snug">
             <span className="text-zinc-700">{item.from}</span>
-            <span className="text-[#4878b0] mx-1">{item.type}</span>
+            <span className="text-[#7FA6D6] mx-1">{item.type}</span>
             <span className="text-zinc-600">{item.to}</span>
             {item.note && <span className="text-zinc-700"> · {item.note}</span>}
           </div>
@@ -470,7 +470,7 @@ function CaseCard({ c, i }: { c: CaseStudy; i: number }) {
         <div className="flex items-center flex-wrap gap-3">
           <span
             className="text-xs font-mono px-2 py-0.5 rounded font-bold uppercase tracking-[0.1em]"
-            style={{ color: c.hex, background: c.hex + '18', border: `1px solid ${c.hex}28` }}
+            style={{ color: `color-mix(in srgb, ${c.hex} 60%, white)`, background: c.hex + '18', border: `1px solid ${c.hex}28` }}
           >
             {c.industry ?? c.sector}
           </span>
@@ -546,8 +546,8 @@ export default function CasosContent({ cases }: { cases: CaseStudy[] }) {
       {/* NDA note */}
       <motion.p
         {...fadeUp(0)}
-        className="text-center text-xs font-mono mt-8"
-        style={{ color: 'rgba(255,255,255,0.12)' }}
+        className="text-center text-xs mt-8"
+        style={{ color: '#8E96A3' }}
       >
         Datos de proyecto anonimizados · Arquitectura, configuraciones y métricas verificadas · Referencias completas disponibles bajo NDA
       </motion.p>

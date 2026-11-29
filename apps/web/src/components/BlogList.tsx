@@ -72,7 +72,7 @@ function MetadataStrip({ post, compact = false }: { post: BlogPost; compact?: bo
         </span>
       ))}
       {post.downloadableArtifact && (
-        <span className="font-mono text-xs text-[#3a7858] px-2 py-0.5 rounded" style={{ background: 'rgba(58,120,88,0.08)', border: '1px solid rgba(58,120,88,0.18)' }}>
+        <span className="font-mono text-xs text-[#5FB08A] px-2 py-0.5 rounded" style={{ background: 'rgba(58,120,88,0.08)', border: '1px solid rgba(58,120,88,0.18)' }}>
           Artefacto {post.downloadableArtifact.gated ? 'bajo NDA' : 'disponible'}
         </span>
       )}

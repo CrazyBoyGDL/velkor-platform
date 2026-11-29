@@ -158,7 +158,7 @@ const jsonLd = {
 export default function VideovigilanciaPage() {
   return (
     <div className="min-h-screen py-16 px-4 sm:px-8">
-      <div className="max-w-5xl mx-auto">
+      <div className="page-container [--page-measure:64rem]">
         <ScrollDepthTracker page="servicios-videovigilancia" />
 
         <script
@@ -173,7 +173,7 @@ export default function VideovigilanciaPage() {
         {/* Breadcrumb */}
         <Link
           href="/servicios"
-          className="inline-flex items-center gap-2 text-zinc-600 text-xs font-mono hover:text-zinc-400 transition-colors mb-10"
+          className="inline-flex items-center gap-2 min-h-11 text-zinc-400 text-sm hover:text-zinc-200 transition-colors mb-6"
         >
           <svg viewBox="0 0 16 16" fill="currentColor" className="w-3 h-3">
             <path d="M3.828 7H14a1 1 0 110 2H3.828l2.829 2.828a1 1 0 11-1.414 1.414L1 9l-.707-.707L1 7.586 5.243 3.343A1 1 0 016.657 4.757L3.828 7z" />
@@ -187,7 +187,7 @@ export default function VideovigilanciaPage() {
           style={{ borderLeft: '3px solid #3d88a5' }}
         >
           <div className="flex items-center gap-3 mb-4">
-            <span className="badge text-xs font-mono" style={{ color: '#3d88a5', backgroundColor: '#3d88a518' }}>
+            <span className="badge text-xs font-mono" style={{ color: '#6FB3CC', backgroundColor: '#3d88a518' }}>
               VIDEOVIGILANCIA IP
             </span>
             <span className="text-zinc-400 text-xs font-mono">ESPECIALISTAS AXIS</span>

@@ -57,7 +57,7 @@ const jsonLd = {
 export default function FrameworkPage() {
   return (
     <div className="min-h-screen py-16 px-4 sm:px-8">
-      <div className="max-w-6xl mx-auto">
+      <div className="page-container [--page-measure:72rem]">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

@@ -7037,3 +7037,13 @@ html.light .home-service-card__icon { color: #9a5b12; }
 
 /* Monospace solo para valores técnicos literales (MASTER.md) */
 code, kbd, samp, pre, .font-code { font-family: var(--font-code); }
+
+/* Contenedor único (MASTER.md): mismo borde izquierdo que inicio en todas las
+   páginas; el ancho de lectura se limita con --page-measure sin centrar el bloque. */
+.page-container {
+  max-width: 80rem;
+  margin-inline: auto;
+}
+.page-container > * {
+  max-width: var(--page-measure, none);
+}

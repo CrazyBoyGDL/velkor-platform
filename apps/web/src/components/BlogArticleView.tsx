@@ -49,7 +49,7 @@ function ReferenceLink({ refItem }: { refItem: AuthorityReference }) {
   const href = refItem.href ?? (refItem.evidenceId ? `/framework/evidence#${refItem.evidenceId}` : null)
   const label = (
     <>
-      <span style={{ color: '#4878b0' }}>→</span> {refItem.label}
+      <span style={{ color: '#7FA6D6' }}>→</span> {refItem.label}
     </>
   )
 

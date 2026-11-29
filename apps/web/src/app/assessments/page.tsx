@@ -216,7 +216,7 @@ function ResultsScreen({
 
   return (
     <div className="min-h-screen py-12 px-4 sm:px-8">
-      <div className="max-w-3xl mx-auto">
+      <div className="page-container [--page-measure:48rem]">
 
         {/* Header */}
         <div className="mb-8">
@@ -315,7 +315,7 @@ function ResultsScreen({
               <div className="space-y-2.5">
                 {scores.immediatePriorities.slice(0, 5).map((p, i) => (
                   <div key={i} className="flex items-start gap-3">
-                    <span className="text-xs font-mono font-bold text-[#4878b0] flex-shrink-0 mt-0.5 tabular-nums">
+                    <span className="text-xs font-mono font-bold text-[#7FA6D6] flex-shrink-0 mt-0.5 tabular-nums">
                       {String(i + 1).padStart(2, '0')}
                     </span>
                     <p className="text-zinc-500 text-[12px] leading-snug">{p}</p>
@@ -331,7 +331,7 @@ function ResultsScreen({
               <div className="space-y-2.5">
                 {scores.quickWins.map((w, i) => (
                   <div key={i} className="flex items-start gap-2.5">
-                    <span className="text-[#3a7858] text-xs flex-shrink-0 mt-0.5">✓</span>
+                    <span className="text-[#5FB08A] text-xs flex-shrink-0 mt-0.5">✓</span>
                     <p className="text-zinc-500 text-xs font-mono leading-snug">{w}</p>
                   </div>
                 ))}

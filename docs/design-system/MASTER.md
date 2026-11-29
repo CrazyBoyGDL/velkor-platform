@@ -41,7 +41,7 @@ Los colores de servicio (azul, verde, cian) solo como tinte de icono de 20–24 
 
 ## Espaciado y retícula
 - Escala 4 px: 4 · 8 · 12 · 16 · 24 · 32 · 48 · 64 · 96 · 128.
-- Contenedor único: `max-width: 1200px`, padding lateral 20 px (móvil) · 32 px (≥ 640) · 40 px (≥ 1024).
+- Contenedor único: contenido de hasta 1280 px (`max-w-[84rem]` con `px-4 sm:px-8`, o `.page-container` dentro de `px-4 sm:px-8`). Borde izquierdo idéntico en encabezado, títulos y pie: 16 px (móvil) · 32 px (tablet) · 80 px (1440). El ancho de lectura se limita con `--page-measure`, sin centrar el bloque.
 - Secciones: 64 px vertical en móvil, 96 px en escritorio. Separación título→contenido: 32/48 px.
 - Retícula: 4 columnas (móvil) · 8 (tablet) · 12 (escritorio), gutter 16/24/32.
 - Breakpoints de prueba: 375 · 768 · 1024 · 1440.

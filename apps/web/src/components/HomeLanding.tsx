@@ -128,7 +128,7 @@ function Hero() {
         <div className="absolute bottom-0 left-0 right-0 h-56 hero-bottom-fade" />
       </div>
 
-      <div className="hero-content-plane relative z-10 max-w-7xl mx-auto px-4 sm:px-8 w-full hero-grid">
+      <div className="hero-content-plane relative z-10 max-w-[84rem] mx-auto px-4 sm:px-8 w-full hero-grid">
         <div className="lg:max-w-[38rem] pt-12 pb-6 sm:py-[4.75rem] lg:py-24">
           <motion.div {...heroUp(0)} className="flex items-center gap-3 mb-6">
             <div className="w-5 h-px flex-shrink-0 bg-white/[0.10]" />

@@ -525,7 +525,7 @@ export default function EvidencePage() {
   return (
     <div className="min-h-screen py-16 px-4 sm:px-8">
       <EvidenceLibraryTracker itemCount={EVIDENCE.length} categoryCount={CATEGORIES.length} />
-      <div className="max-w-5xl mx-auto">
+      <div className="page-container [--page-measure:64rem]">
 
         {/* Breadcrumb */}
         <Link
@@ -639,7 +639,7 @@ export default function EvidencePage() {
                 style={{ borderBottom: '1px solid rgba(255,255,255,0.046)' }}
               >
                 <div className="flex items-center gap-3">
-                  <span className="text-[8.5px] font-mono font-bold uppercase tracking-[0.14em] px-2 py-0.5 rounded" style={{ color: '#3d88a5', background: 'rgba(61,136,165,0.1)', border: '1px solid rgba(61,136,165,0.2)' }}>DIAGRAMA</span>
+                  <span className="text-[8.5px] font-mono font-bold uppercase tracking-[0.14em] px-2 py-0.5 rounded" style={{ color: '#6FB3CC', background: 'rgba(61,136,165,0.1)', border: '1px solid rgba(61,136,165,0.2)' }}>DIAGRAMA</span>
                   <span className="text-zinc-300 text-[12px] font-semibold">Segmentación VLAN · Sede corporativa con sucursales</span>
                 </div>
                 <span className="text-xs font-mono text-zinc-700">Referencia</span>
@@ -665,7 +665,7 @@ export default function EvidencePage() {
                 style={{ borderBottom: '1px solid rgba(255,255,255,0.046)' }}
               >
                 <div className="flex items-center gap-3">
-                  <span className="text-[8.5px] font-mono font-bold uppercase tracking-[0.14em] px-2 py-0.5 rounded" style={{ color: '#3d88a5', background: 'rgba(61,136,165,0.1)', border: '1px solid rgba(61,136,165,0.2)' }}>DIAGRAMA</span>
+                  <span className="text-[8.5px] font-mono font-bold uppercase tracking-[0.14em] px-2 py-0.5 rounded" style={{ color: '#6FB3CC', background: 'rgba(61,136,165,0.1)', border: '1px solid rgba(61,136,165,0.2)' }}>DIAGRAMA</span>
                   <span className="text-zinc-300 text-[12px] font-semibold">Flujo de Gobierno de Identidad · Entra ID + Acceso Condicional</span>
                 </div>
                 <span className="text-xs font-mono text-zinc-700">Referencia</span>
@@ -688,7 +688,7 @@ export default function EvidencePage() {
                 style={{ borderBottom: '1px solid rgba(255,255,255,0.046)' }}
               >
                 <div className="flex items-center gap-3">
-                  <span className="text-[8.5px] font-mono font-bold uppercase tracking-[0.14em] px-2 py-0.5 rounded" style={{ color: '#3d88a5', background: 'rgba(61,136,165,0.1)', border: '1px solid rgba(61,136,165,0.2)' }}>DIAGRAMA</span>
+                  <span className="text-[8.5px] font-mono font-bold uppercase tracking-[0.14em] px-2 py-0.5 rounded" style={{ color: '#6FB3CC', background: 'rgba(61,136,165,0.1)', border: '1px solid rgba(61,136,165,0.2)' }}>DIAGRAMA</span>
                   <span className="text-zinc-300 text-[12px] font-semibold">Ciclo de Vida de Dispositivo · Intune MDM / Autopilot</span>
                 </div>
                 <span className="text-xs font-mono text-zinc-700">Referencia</span>
@@ -711,7 +711,7 @@ export default function EvidencePage() {
                 style={{ borderBottom: '1px solid rgba(255,255,255,0.046)' }}
               >
                 <div className="flex items-center gap-3">
-                  <span className="text-[8.5px] font-mono font-bold uppercase tracking-[0.14em] px-2 py-0.5 rounded" style={{ color: '#3d88a5', background: 'rgba(61,136,165,0.1)', border: '1px solid rgba(61,136,165,0.2)' }}>DIAGRAMA</span>
+                  <span className="text-[8.5px] font-mono font-bold uppercase tracking-[0.14em] px-2 py-0.5 rounded" style={{ color: '#6FB3CC', background: 'rgba(61,136,165,0.1)', border: '1px solid rgba(61,136,165,0.2)' }}>DIAGRAMA</span>
                   <span className="text-zinc-300 text-[12px] font-semibold">Infraestructura Híbrida · Cloud + On-Premises</span>
                 </div>
                 <span className="text-xs font-mono text-zinc-700">Referencia</span>

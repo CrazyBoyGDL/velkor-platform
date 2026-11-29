@@ -130,7 +130,7 @@ const CONTENT = {
 export default function IntuneChecklistPage() {
   return (
     <div className="min-h-screen py-16 px-4 sm:px-8">
-      <div className="max-w-5xl mx-auto">
+      <div className="page-container [--page-measure:64rem]">
 
         <script
           type="application/ld+json"
@@ -151,7 +151,7 @@ export default function IntuneChecklistPage() {
         {/* Header */}
         <div className="mb-12">
           <div className="flex items-center gap-3 mb-4">
-            <span className="badge text-xs font-mono" style={{ color: '#3a7858', backgroundColor: '#3a785818' }}>
+            <span className="badge text-xs font-mono" style={{ color: '#5FB08A', backgroundColor: '#3a785818' }}>
               IDENTIDAD & ACCESO
             </span>
             <span className="text-zinc-400 text-xs font-mono">10 min · 30+ puntos</span>

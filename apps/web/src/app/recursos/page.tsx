@@ -45,7 +45,7 @@ const RESOURCES = [
 export default function RecursosPage() {
   return (
     <div className="min-h-screen py-16 px-4 sm:px-8">
-      <div className="max-w-4xl mx-auto">
+      <div className="page-container [--page-measure:56rem]">
 
         {/* Header */}
         <div className="mb-14">

@@ -436,7 +436,7 @@ export default async function CasosPage() {
 
   return (
     <div className="min-h-screen py-16 px-4 sm:px-8">
-      <div className="max-w-5xl mx-auto">
+      <div className="page-container [--page-measure:64rem]">
 
         {/* Header */}
         <div className="mb-14">

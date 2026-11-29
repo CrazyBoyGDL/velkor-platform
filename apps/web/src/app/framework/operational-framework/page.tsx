@@ -358,7 +358,7 @@ export default function OperationalFrameworkPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      <div className="max-w-5xl mx-auto">
+      <div className="page-container [--page-measure:64rem]">
 
         {/* Header */}
         <div className="mb-4">

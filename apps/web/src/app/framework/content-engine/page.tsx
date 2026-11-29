@@ -135,7 +135,7 @@ function TemplateCard({ template }: { template: ContentTemplate }) {
 export default function ContentEnginePage() {
   return (
     <div className="min-h-screen py-16 px-4 sm:px-8">
-      <div className="max-w-5xl mx-auto">
+      <div className="page-container [--page-measure:64rem]">
 
         {/* Header */}
         <div className="mb-14">
@@ -191,7 +191,7 @@ export default function ContentEnginePage() {
             <div className="space-y-3">
               {authorityAssetRules.map((rule, i) => (
                 <div key={rule} className="flex items-start gap-3">
-                  <span className="text-xs font-mono text-[#4878b0] tabular-nums">{String(i + 1).padStart(2, '0')}</span>
+                  <span className="text-xs font-mono text-[#7FA6D6] tabular-nums">{String(i + 1).padStart(2, '0')}</span>
                   <p className="text-zinc-500 text-xs leading-relaxed">{rule}</p>
                 </div>
               ))}
@@ -249,7 +249,7 @@ export default function ContentEnginePage() {
           <div className="grid md:grid-cols-2 gap-4">
             {linkedinAuthorityFormats.map(format => (
               <div key={format.id} className="rounded-lg p-4" style={{ background: 'rgba(255,255,255,0.018)', border: '1px solid rgba(255,255,255,0.055)' }}>
-                <div className="font-mono text-xs text-[#3a7858] uppercase tracking-wider mb-1">{format.type}</div>
+                <div className="font-mono text-xs text-[#5FB08A] uppercase tracking-wider mb-1">{format.type}</div>
                 <h2 className="text-zinc-200 font-semibold text-sm mb-2">{format.name}</h2>
                 <p className="text-zinc-600 text-xs leading-relaxed mb-3">{format.useWhen}</p>
                 <div className="space-y-1.5 mb-3">
@@ -307,16 +307,16 @@ export default function ContentEnginePage() {
           <div className="font-mono text-xs text-zinc-700 mb-4 uppercase tracking-wider">Referencias relacionadas</div>
           <div className="flex flex-wrap gap-4">
             <Link href="/framework/evidence" className="text-zinc-500 hover:text-zinc-300 text-xs font-mono transition-colors flex items-center gap-1">
-              <span style={{ color: '#4878b0' }}>→</span> Biblioteca de evidencia operacional
+              <span style={{ color: '#7FA6D6' }}>→</span> Biblioteca de evidencia operacional
             </Link>
             <Link href="/framework/operational-framework" className="text-zinc-500 hover:text-zinc-300 text-xs font-mono transition-colors flex items-center gap-1">
-              <span style={{ color: '#4878b0' }}>→</span> Framework operacional de 8 etapas
+              <span style={{ color: '#7FA6D6' }}>→</span> Framework operacional de 8 etapas
             </Link>
             <Link href="/blog" className="text-zinc-500 hover:text-zinc-300 text-xs font-mono transition-colors flex items-center gap-1">
-              <span style={{ color: '#4878b0' }}>→</span> Blog técnico
+              <span style={{ color: '#7FA6D6' }}>→</span> Blog técnico
             </Link>
             <Link href="/casos" className="text-zinc-500 hover:text-zinc-300 text-xs font-mono transition-colors flex items-center gap-1">
-              <span style={{ color: '#4878b0' }}>→</span> Narrativas de transformación
+              <span style={{ color: '#7FA6D6' }}>→</span> Narrativas de transformación
             </Link>
           </div>
         </div>

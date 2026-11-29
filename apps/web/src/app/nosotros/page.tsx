@@ -68,7 +68,7 @@ const CERTS = [
 export default function NosotrosPage() {
   return (
     <div className="min-h-screen py-16 px-4 sm:px-8">
-      <div className="max-w-5xl mx-auto">
+      <div className="page-container [--page-measure:64rem]">
 
         {/* Header */}
         <motion.div {...fadeUp(0)} className="mb-12">

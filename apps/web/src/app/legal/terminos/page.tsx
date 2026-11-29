@@ -15,7 +15,7 @@ const LAST_UPDATED = '13 de mayo de 2026'
 export default function TermsPage() {
   return (
     <div className="min-h-screen py-16 px-4 sm:px-8">
-      <div className="max-w-3xl mx-auto">
+      <div className="page-container [--page-measure:48rem]">
 
         <div className="mb-4">
           <Link
