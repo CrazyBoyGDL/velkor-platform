@@ -205,7 +205,7 @@ export function GovernanceCallout({
       data-visual-id={title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}
     >
       <div className="visual-fragment-header">
-        <span>Governance overlay</span>
+        <span>Capa de gobierno</span>
         <strong>{title}</strong>
       </div>
       <div className="governance-policy-stack">

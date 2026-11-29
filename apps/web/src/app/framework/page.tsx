@@ -31,7 +31,7 @@ const PROCESS = [
   },
   {
     n: '05',
-    title: 'Handoff',
+    title: 'Entrega',
     checkpoint: 'Documentación y responsables para operar.',
   },
 ]

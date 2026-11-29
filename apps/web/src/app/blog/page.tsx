@@ -126,7 +126,7 @@ export default async function BlogPage() {
           <div className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full border border-surface-border bg-surface-card">
             <span className="w-1.5 h-1.5 rounded-full bg-amber animate-pulse-slow" />
             <span className="text-zinc-600 text-xs font-mono">
-              Briefs seleccionados · profundidad bajo contexto
+              Lecturas seleccionadas · profundidad bajo contexto
             </span>
           </div>
         </div>

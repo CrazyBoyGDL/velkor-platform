@@ -273,7 +273,7 @@ const STAGES = [
     color: '#3d88a5',
     bg: 'rgba(61,136,165,0.07)',
     border: 'rgba(61,136,165,0.22)',
-    title: 'Handoff & Mejora Continua',
+    title: 'Entrega y mejora continua',
     subtitle: 'Transferencia operacional y roadmap de evolución',
     duration: 'Semana 8',
     description:

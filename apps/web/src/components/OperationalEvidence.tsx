@@ -38,9 +38,9 @@ export function PacketRouteStrip({
 function DeploymentStateLine({ accent }: { accent: string }) {
   return (
     <div className="deployment-state-line" style={{ '--route-accent': accent } as CSSProperties}>
-      <span>legacy state</span>
+      <span>estado heredado</span>
       <i />
-      <span>controlled state</span>
+      <span>estado controlado</span>
     </div>
   )
 }
@@ -50,7 +50,7 @@ function TrustBoundaryMap({ accent }: { accent: string }) {
     <div className="trust-boundary-map" style={{ '--route-accent': accent } as CSSProperties} aria-hidden="true">
       <span>usuario</span>
       <i />
-      <span>policy</span>
+      <span>política</span>
       <i />
       <span>producción</span>
     </div>
@@ -96,7 +96,7 @@ export function ArchitectureSnapshot({
       className="architecture-snapshot depth-2 proximity-surface"
     >
       <div className="visual-evidence-heading">
-        <span>Architecture snapshot</span>
+        <span>Arquitectura de referencia</span>
         <span style={{ color: accent }}>{title}</span>
       </div>
       <svg viewBox="0 0 360 190" className="w-full h-auto" role="img" aria-label={title}>
@@ -202,7 +202,7 @@ export function DeploymentDiff({
   return (
     <m.div {...proximity.handlers} {...systemReveal(0, 'right')} className="deployment-diff depth-1 proximity-surface">
       <div className="visual-evidence-heading">
-        <span>Deployment diff</span>
+        <span>Antes y después</span>
         <span style={{ color: accent }}>antes / despues</span>
       </div>
       <DeploymentStateLine accent={accent} />
@@ -238,7 +238,7 @@ export function PolicyOverlay({
   return (
     <m.div {...proximity.handlers} {...systemReveal(0, 'up')} className="policy-overlay depth-1 proximity-surface">
       <div className="visual-evidence-heading">
-        <span>Policy overlay</span>
+        <span>Políticas aplicadas</span>
         <span style={{ color: accent }}>{title}</span>
       </div>
       <TrustBoundaryMap accent={accent} />

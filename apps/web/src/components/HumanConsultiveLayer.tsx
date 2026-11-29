@@ -19,7 +19,7 @@ const FIELD_NOTES = [
   {
     label: 'Cierre',
     note: 'La evidencia no fue un PDF bonito: incluyó rollback, excepciones y pendientes.',
-    state: 'handoff real',
+    state: 'entrega real',
   },
 ]
 

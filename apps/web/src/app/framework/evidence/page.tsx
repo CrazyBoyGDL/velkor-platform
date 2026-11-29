@@ -290,11 +290,11 @@ const WALKTHROUGH_STEPS = [
     phase: '03',
     title: 'Cambio controlado',
     note: 'Se mueve CCTV a segmento dedicado en una sede piloto. Se mantiene rollback de puertos y snapshot de FortiGate.',
-    artifact: 'Deployment diff · reglas nuevas · validación por rol',
+    artifact: 'Antes y después · reglas nuevas · validación por rol',
   },
   {
     phase: '04',
-    title: 'Handoff',
+    title: 'Entrega',
     note: 'El cierre deja dueño por segmento, regla y excepción. El cliente recibe qué monitorear y cuándo revisar.',
     artifact: 'Runbook · matriz VLAN · notas de excepción',
   },
@@ -304,7 +304,7 @@ const ASSESSMENT_DEMO = [
   { metric: 'Madurez', value: '61/100', note: 'Infraestructura controlada parcialmente, identidad reactiva y operación sin cadencia de revisión.' },
   { metric: 'Flags', value: '2 críticos · 4 altos', note: 'MFA incompleto, red plana en sedes y backup sin prueba de restauración documentada.' },
   { metric: 'Ruta', value: '30 días', note: 'Bloquear legacy auth, aislar invitados/CCTV y ejecutar restore test antes de rediseños mayores.' },
-  { metric: 'Owner', value: 'Solutions architect', note: 'Lead requiere revisión técnica, no secuencia comercial genérica.' },
+  { metric: 'Responsable', value: 'Arquitecto de soluciones', note: 'Lead requiere revisión técnica, no secuencia comercial genérica.' },
 ]
 
 const EVIDENCE_POLICY_EXCERPTS = [
@@ -457,8 +457,8 @@ function EvidenceIntelligenceBoard() {
         caption="La ruta mantiene decision, rollback y observabilidad juntos: no es diagrama decorativo, es contexto de operacion."
         accent="#587694"
       />
-      <GovernanceCallout title="Policy excerpts" notes={EVIDENCE_POLICY_EXCERPTS} accent="#3f775c" />
-      <ContinuityTrace title="Deployment handoff" steps={EVIDENCE_TRACE_STEPS} accent="#b88748" />
+      <GovernanceCallout title="Extractos de políticas" notes={EVIDENCE_POLICY_EXCERPTS} accent="#3f775c" />
+      <ContinuityTrace title="Entrega del despliegue" steps={EVIDENCE_TRACE_STEPS} accent="#b88748" />
     </section>
   )
 }
