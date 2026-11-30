@@ -171,7 +171,7 @@ export default function RecursoGate({
                   value={value}
                   onChange={e => setter(e.target.value)}
                   placeholder={placeholder}
-                  className="w-full bg-surface-dark border border-surface-border rounded-lg px-4 py-2.5 text-noc-white placeholder-zinc-500 text-sm focus:outline-none focus:border-zinc-600 transition-colors"
+                  className="w-full bg-surface-dark border border-surface-border rounded-lg px-4 py-2.5 text-noc-white placeholder-zinc-500 text-sm focus:outline-none focus:border-[#5CC8E0] transition-colors"
                 />
               </div>
             ))}

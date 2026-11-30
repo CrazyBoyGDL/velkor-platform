@@ -272,7 +272,7 @@ export default function ContactForm() {
                 enterKeyHint={field.enterKeyHint}
                 aria-invalid={errorFor(field.key) ? 'true' : undefined}
                 aria-describedby={errorFor(field.key) ? `${field.id}-error` : undefined}
-                className={`w-full min-h-12 bg-surface-dark border ${errorFor(field.key) ? 'border-red-400/70' : 'border-surface-border'} rounded-lg px-4 py-3 text-noc-white placeholder-zinc-500 text-base sm:text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-amber/40 focus:border-zinc-600 transition-colors`}
+                className={`w-full min-h-12 bg-surface-dark border ${errorFor(field.key) ? 'border-red-400/70' : 'border-surface-border'} rounded-lg px-4 py-3 text-noc-white placeholder-zinc-500 text-base sm:text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-[rgba(92,200,224,0.45)] focus:border-[#5CC8E0] transition-colors`}
               />
               {errorFor(field.key) && (
                 <p id={`${field.id}-error`} className="mt-1.5 text-sm text-red-300">{errorFor(field.key)}</p>
@@ -338,7 +338,7 @@ export default function ContactForm() {
             placeholder="Cuéntanos qué necesitas o qué problema quieres resolver (mínimo 15 caracteres)."
             aria-invalid={errorFor('message') ? 'true' : undefined}
             aria-describedby={errorFor('message') ? 'contact-message-error' : 'contact-message-hint'}
-            className={`w-full min-h-28 bg-surface-dark border ${errorFor('message') ? 'border-red-400/70' : 'border-surface-border'} rounded-lg px-4 py-3 text-noc-white placeholder-zinc-500 text-base sm:text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-amber/40 focus:border-zinc-600 transition-colors resize-y`}
+            className={`w-full min-h-28 bg-surface-dark border ${errorFor('message') ? 'border-red-400/70' : 'border-surface-border'} rounded-lg px-4 py-3 text-noc-white placeholder-zinc-500 text-base sm:text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-[rgba(92,200,224,0.45)] focus:border-[#5CC8E0] transition-colors resize-y`}
           />
           {errorFor('message') ? (
             <p id="contact-message-error" className="mt-1.5 text-sm text-red-300">{errorFor('message')}</p>

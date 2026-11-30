@@ -440,7 +440,7 @@ function Step1({
               autoComplete={autoComplete}
               inputMode={inputMode}
               enterKeyHint={enterKeyHint}
-              className="w-full min-h-12 bg-surface-dark border border-surface-border rounded-xl px-4 py-3 text-noc-white placeholder-zinc-500 text-base sm:text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-amber/40 focus:border-zinc-600 transition-colors"
+              className="w-full min-h-12 bg-surface-dark border border-surface-border rounded-xl px-4 py-3 text-noc-white placeholder-zinc-500 text-base sm:text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-[rgba(92,200,224,0.45)] focus:border-[#5CC8E0] transition-colors"
             />
           </div>
         ))}
@@ -915,7 +915,7 @@ function Step5({
           autoComplete="off"
           enterKeyHint="done"
           placeholder="Describe el contexto específico del proyecto, incidentes recientes, restricciones presupuestarias o cualquier información relevante para la evaluación..."
-          className="w-full min-h-28 bg-surface-dark border border-surface-border rounded-xl px-4 py-3 text-noc-white placeholder-zinc-500 text-base sm:text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-amber/40 focus:border-zinc-600 transition-colors resize-y"
+          className="w-full min-h-28 bg-surface-dark border border-surface-border rounded-xl px-4 py-3 text-noc-white placeholder-zinc-500 text-base sm:text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-[rgba(92,200,224,0.45)] focus:border-[#5CC8E0] transition-colors resize-y"
         />
       </div>
     </div>

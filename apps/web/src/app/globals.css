@@ -26,11 +26,17 @@ body {
   background-size: 256px;
 }
 
-::-webkit-scrollbar { width: 5px; }
-::-webkit-scrollbar-track { background: #060810; }
-::-webkit-scrollbar-thumb { background: #1a2438; border-radius: 3px; }
-::-webkit-scrollbar-thumb:hover { background: rgba(61,120,176,0.30); }
-::selection { background: rgba(61,120,176,0.16); color: #e2e8f0; }
+html { scrollbar-width: thin; scrollbar-color: #24344a #070b12; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: #070b12; }
+::-webkit-scrollbar-thumb {
+  background: #24344a padding-box;
+  border: 3px solid transparent;
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover { background: rgba(92,200,224,0.55) padding-box; border: 2px solid transparent; }
+::-webkit-scrollbar-corner { background: #070b12; }
+::selection { background: rgba(92,200,224,0.28); color: #ffffff; }
 
 @keyframes velkor-route-draw {
   from { stroke-dashoffset: 96; opacity: 0; }
@@ -254,13 +260,16 @@ main::after {
 
 /* Enterprise-grade focus ring — visible, non-intrusive, keyboard navigable */
 :focus-visible {
-  outline: 1.5px solid rgba(61,120,176,0.40);
+  outline: 2px solid var(--signal);
   outline-offset: 3px;
-  border-radius: 4px;
+  border-radius: 6px;
 }
 
 /* ── CSS Custom Properties ── */
 :root {
+  /* Señal técnica: foco, selección, progreso y detalles HUD (no compite con el CTA dorado). */
+  --signal: #5CC8E0;
+  --signal-rgb: 92, 200, 224;
   --font-ui: 'Inter', system-ui, sans-serif;
   --font-code: 'JetBrains Mono', 'Fira Code', Consolas, monospace;
   color-scheme: dark light;
@@ -7076,3 +7085,79 @@ code, kbd, samp, pre, .font-code { font-family: var(--font-code); }
   .human-consultive-copy .home-team-photo, .human-contact-prompts { display: none; }
 }
 
+
+
+/* ═══ Capa de interacción técnica (MASTER.md § Interacción) ═══ */
+
+/* Cursores: mano solo donde se puede actuar; texto en campos; bloqueado si no aplica. */
+a[href], button:not(:disabled), [role="button"], summary, select, label[for],
+input[type="radio"] + *, input[type="checkbox"] + * { cursor: pointer; }
+input:not([type="radio"]):not([type="checkbox"]), textarea { cursor: text; }
+button:disabled, [aria-disabled="true"] { cursor: not-allowed; }
+
+/* Barra de progreso de lectura (CSS scroll-driven; sin JS). */
+.scroll-progress {
+  position: fixed; inset: 0 0 auto 0; height: 2px; z-index: 60;
+  transform-origin: 0 50%; transform: scaleX(0);
+  background: linear-gradient(90deg, rgba(var(--signal-rgb),0.2), var(--signal));
+  pointer-events: none;
+}
+@supports (animation-timeline: scroll()) {
+  .scroll-progress { animation: scroll-progress linear both; animation-timeline: scroll(root); }
+  @keyframes scroll-progress { to { transform: scaleX(1); } }
+}
+
+/* Marco HUD bajo el cursor (TechPointer). */
+.tech-frame {
+  position: fixed; left: 0; top: 0; width: 0; height: 0; z-index: 30;
+  pointer-events: none; opacity: 0;
+  background: radial-gradient(220px circle at var(--mx, 50%) var(--my, 50%), rgba(var(--signal-rgb),0.075), transparent 70%);
+  box-shadow: inset 0 0 0 1px rgba(var(--signal-rgb),0.16);
+  transition: opacity 180ms ease, transform 140ms cubic-bezier(.2,.8,.2,1), width 140ms ease, height 140ms ease;
+}
+.tech-frame[data-active="true"] { opacity: 1; }
+.tech-frame__c { position: absolute; width: 12px; height: 12px; border: 0 solid var(--signal); }
+.tech-frame__c--tl { left: -1px; top: -1px; border-left-width: 2px; border-top-width: 2px; border-top-left-radius: inherit; }
+.tech-frame__c--tr { right: -1px; top: -1px; border-right-width: 2px; border-top-width: 2px; }
+.tech-frame__c--bl { left: -1px; bottom: -1px; border-left-width: 2px; border-bottom-width: 2px; }
+.tech-frame__c--br { right: -1px; bottom: -1px; border-right-width: 2px; border-bottom-width: 2px; }
+html.light .tech-frame { background: radial-gradient(220px circle at var(--mx, 50%) var(--my, 50%), rgba(14,116,144,0.07), transparent 70%); box-shadow: inset 0 0 0 1px rgba(14,116,144,0.22); }
+html.light .tech-frame__c { border-color: #0e7490; }
+
+/* Flechas de enlaces: pequeño desplazamiento al pasar el cursor o enfocar. */
+.home-service-card__more svg, .home-service-card__more span[aria-hidden],
+a.group:hover .group-hover\:translate-x-1 { transition: transform 160ms ease; }
+.home-service-card:hover .home-service-card__more svg,
+.home-service-card:focus-visible .home-service-card__more svg { transform: translateX(3px); }
+
+/* Etiquetas de campos: tick técnico al enfocar el campo. */
+.contact-form-surface div:focus-within > label.label { color: var(--signal); }
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-progress { animation: none !important; transform: scaleX(0); }
+  .tech-frame { transition: none; }
+}
+
+/* Eyebrows de sección: marcador técnico (cuadro de señal 6 px). Solo <span>, no etiquetas de formulario. */
+span.label { display: inline-flex; align-items: center; gap: 0.5rem; }
+span.label::before {
+  content: ''; width: 6px; height: 6px; flex-shrink: 0; border-radius: 1px;
+  background: var(--signal); box-shadow: 0 0 0 3px rgba(var(--signal-rgb), 0.12);
+}
+span.label.block { display: flex; }
+
+/* Botón secundario: borde de señal al pasar el cursor. */
+.btn-ghost:hover { border-color: rgba(var(--signal-rgb), 0.45); }
+
+/* Enlaces dentro de texto (artículos y legales): subrayado que crece. */
+article p a, .legal-content a, main p a:not([class]) {
+  color: var(--signal);
+  text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0% 1px no-repeat;
+  transition: background-size 220ms ease;
+}
+article p a:hover, .legal-content a:hover, main p a:not([class]):hover,
+article p a:focus-visible, main p a:not([class]):focus-visible { background-size: 100% 1px; }
+@media (prefers-reduced-motion: reduce) {
+  article p a, main p a:not([class]) { background-size: 100% 1px; transition: none; }
+}

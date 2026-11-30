@@ -8,6 +8,7 @@ import OperationalAtmosphere from '@/components/OperationalAtmosphere'
 import SpatialFieldSystem from '@/components/SpatialFieldSystem'
 import ThemeProvider from '@/components/ThemeProvider'
 import MotionProvider from '@/components/MotionProvider'
+import TechPointer from '@/components/TechPointer'
 import { Analytics } from '@/components/Analytics'
 import { VisualIntelligenceTracker } from '@/components/VisualIntelligence'
 import { COMPANY, OG_IMAGES, SITE_URL } from '@/lib/config'
@@ -158,6 +159,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <OperationalAtmosphere />
           <SpatialFieldSystem />
           <VisualIntelligenceTracker />
+          <div className="scroll-progress" aria-hidden="true" />
+          <TechPointer />
           <Navbar />
           <main className="flex-1 pt-[64px]">
             {children}
