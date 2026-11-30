@@ -20,8 +20,10 @@ const SERVICES = [
 const WA_HREF = getWhatsAppHref('Hola, quiero contarles un escenario técnico y revisar el primer paso con Velkor.')
 
 type Status = 'idle' | 'loading' | 'done' | 'fallback' | 'error'
+type FieldKey = 'name' | 'email' | 'company' | 'phone' | 'message'
+
 type ContactFieldConfig = {
-  key: string
+  key: Exclude<FieldKey, 'message'>
   id: string
   name: 'name' | 'email' | 'company' | 'phone'
   label: string
@@ -48,6 +50,8 @@ export default function ContactForm() {
   const [errorMsg, setErrorMsg] = useState('')
   const [started, setStarted] = useState(false)
   const [turnstileToken, setTurnstileToken] = useState('')
+  const [fieldErrors, setFieldErrors] = useState<Partial<Record<FieldKey, string>>>({})
+  const [touched, setTouched] = useState<Partial<Record<FieldKey, boolean>>>({})
   const [turnstileResetSignal, setTurnstileResetSignal] = useState(0)
   const turnstileRequired = isTurnstileEnabled()
   const formToken = useFormToken('contact')
@@ -108,6 +112,26 @@ export default function ContactForm() {
     },
   ]
 
+  const values: Record<FieldKey, string> = { name, email, company, phone, message }
+
+  const validate = (v: Record<FieldKey, string>): Partial<Record<FieldKey, string>> => {
+    const e: Partial<Record<FieldKey, string>> = {}
+    if (v.name.trim().length < 2) e.name = 'Escribe tu nombre.'
+    if (!v.email.trim()) e.email = 'Escribe tu correo.'
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.email.trim())) e.email = 'Revisa el formato del correo (ej. nombre@empresa.com).'
+    if (v.company.trim().length < 2) e.company = 'Escribe el nombre de tu empresa.'
+    if (v.phone.trim() && v.phone.replace(/[^\d]/g, '').length < 10) e.phone = 'El teléfono debe tener al menos 10 dígitos.'
+    if (v.message.trim().length < 15) e.message = `Cuéntanos un poco más (mínimo 15 caracteres; llevas ${v.message.trim().length}).`
+    return e
+  }
+
+  const onBlurField = (key: FieldKey) => {
+    setTouched(t => ({ ...t, [key]: true }))
+    setFieldErrors(validate(values))
+  }
+
+  const errorFor = (key: FieldKey) => (touched[key] ? fieldErrors[key] : undefined)
+
   const markStarted = () => {
     if (started) return
     setStarted(true)
@@ -123,6 +147,14 @@ export default function ContactForm() {
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault()
+    const errs = validate(values)
+    setFieldErrors(errs)
+    setTouched({ name: true, email: true, company: true, phone: true, message: true })
+    const firstInvalid = (['name', 'email', 'company', 'phone', 'message'] as FieldKey[]).find(k => errs[k])
+    if (firstInvalid) {
+      document.getElementById(firstInvalid === 'message' ? 'contact-message' : `contact-${firstInvalid}`)?.focus()
+      return
+    }
     if (turnstileRequired && !turnstileToken) {
       setStatus('error')
       setErrorMsg('Confirma la verificación anti-abuso antes de enviar.')
@@ -201,6 +233,8 @@ export default function ContactForm() {
       <form
         onSubmit={submit}
         onFocus={markStarted}
+        noValidate
+        aria-busy={status === 'loading'}
         className="contact-form-surface space-y-6"
         aria-labelledby="contact-form-title"
       >
@@ -227,15 +261,22 @@ export default function ContactForm() {
                 type={field.type}
                 required={field.required}
                 value={field.value}
-                onChange={e => field.setter(e.target.value)}
+                onChange={e => {
+                  field.setter(e.target.value)
+                  if (touched[field.key]) setFieldErrors(validate({ ...values, [field.key]: e.target.value }))
+                }}
+                onBlur={() => onBlurField(field.key)}
                 placeholder={field.placeholder}
                 autoComplete={field.autoComplete}
                 inputMode={field.inputMode}
                 enterKeyHint={field.enterKeyHint}
-                aria-invalid={status === 'error' ? 'true' : undefined}
-                aria-describedby={status === 'error' ? 'contact-error' : undefined}
-                className="w-full min-h-12 bg-surface-dark border border-surface-border rounded-lg px-4 py-3 text-noc-white placeholder-zinc-700 text-base sm:text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-amber/40 focus:border-zinc-600 transition-colors"
+                aria-invalid={errorFor(field.key) ? 'true' : undefined}
+                aria-describedby={errorFor(field.key) ? `${field.id}-error` : undefined}
+                className={`w-full min-h-12 bg-surface-dark border ${errorFor(field.key) ? 'border-red-400/70' : 'border-surface-border'} rounded-lg px-4 py-3 text-noc-white placeholder-zinc-500 text-base sm:text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-amber/40 focus:border-zinc-600 transition-colors`}
               />
+              {errorFor(field.key) && (
+                <p id={`${field.id}-error`} className="mt-1.5 text-sm text-red-300">{errorFor(field.key)}</p>
+              )}
             </div>
           ))}
         </div>
@@ -287,14 +328,23 @@ export default function ContactForm() {
             minLength={15}
             maxLength={2000}
             value={message}
-            onChange={e => setMessage(e.target.value)}
+            onChange={e => {
+              setMessage(e.target.value)
+              if (touched.message) setFieldErrors(validate({ ...values, message: e.target.value }))
+            }}
+            onBlur={() => onBlurField('message')}
             autoComplete="off"
             enterKeyHint="done"
             placeholder="Cuéntanos qué necesitas o qué problema quieres resolver (mínimo 15 caracteres)."
-            aria-invalid={status === 'error' ? 'true' : undefined}
-            aria-describedby={status === 'error' ? 'contact-error' : undefined}
-            className="w-full min-h-28 bg-surface-dark border border-surface-border rounded-lg px-4 py-3 text-noc-white placeholder-zinc-700 text-base sm:text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-amber/40 focus:border-zinc-600 transition-colors resize-y"
+            aria-invalid={errorFor('message') ? 'true' : undefined}
+            aria-describedby={errorFor('message') ? 'contact-message-error' : 'contact-message-hint'}
+            className={`w-full min-h-28 bg-surface-dark border ${errorFor('message') ? 'border-red-400/70' : 'border-surface-border'} rounded-lg px-4 py-3 text-noc-white placeholder-zinc-500 text-base sm:text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-amber/40 focus:border-zinc-600 transition-colors resize-y`}
           />
+          {errorFor('message') ? (
+            <p id="contact-message-error" className="mt-1.5 text-sm text-red-300">{errorFor('message')}</p>
+          ) : (
+            <p id="contact-message-hint" className="mt-1.5 text-xs text-zinc-400">{message.trim().length}/2000 · mínimo 15 caracteres</p>
+          )}
         </div>
 
         <TurnstileWidget
@@ -316,10 +366,18 @@ export default function ContactForm() {
           disabled={status === 'loading' || (turnstileRequired && !turnstileToken)}
           className="w-full btn-amber py-3.5 text-[15px] disabled:opacity-50 disabled:cursor-not-allowed"
         >
-          {status === 'loading' ? 'Enviando...' : 'Enviar mensaje →'}
+          {status === 'loading' ? (
+            <span className="inline-flex items-center justify-center gap-2">
+              <span className="h-4 w-4 rounded-full border-2 border-current border-t-transparent animate-spin motion-reduce:animate-none" aria-hidden="true" />
+              Enviando…
+            </span>
+          ) : 'Enviar mensaje →'}
         </button>
+        {turnstileRequired && !turnstileToken && status !== 'loading' && (
+          <p className="text-center text-zinc-400 text-xs -mt-3">Completa la verificación anti-abuso para habilitar el envío.</p>
+        )}
 
-        <p className="text-center text-zinc-700 text-xs font-mono">
+        <p className="text-center text-zinc-400 text-xs">
           Respondemos en menos de 1 día hábil. Sin spam.
         </p>
       </form>

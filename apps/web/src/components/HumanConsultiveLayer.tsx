@@ -80,7 +80,7 @@ export default function HumanConsultiveLayer() {
               No todo empieza con una herramienta. A veces empieza con una ventana de cambio,
               una cuenta legacy, un switch sin dueño o una excepción que nadie quiere tocar.
             </p>
-            <div className="mt-7 max-w-xl">
+            <div className="mt-7 max-w-xl hidden sm:block">
               <TeamPhoto />
             </div>
           </div>

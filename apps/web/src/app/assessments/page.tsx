@@ -440,7 +440,7 @@ function Step1({
               autoComplete={autoComplete}
               inputMode={inputMode}
               enterKeyHint={enterKeyHint}
-              className="w-full min-h-12 bg-surface-dark border border-surface-border rounded-xl px-4 py-3 text-noc-white placeholder-zinc-700 text-base sm:text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-amber/40 focus:border-zinc-600 transition-colors"
+              className="w-full min-h-12 bg-surface-dark border border-surface-border rounded-xl px-4 py-3 text-noc-white placeholder-zinc-500 text-base sm:text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-amber/40 focus:border-zinc-600 transition-colors"
             />
           </div>
         ))}
@@ -915,7 +915,7 @@ function Step5({
           autoComplete="off"
           enterKeyHint="done"
           placeholder="Describe el contexto específico del proyecto, incidentes recientes, restricciones presupuestarias o cualquier información relevante para la evaluación..."
-          className="w-full min-h-28 bg-surface-dark border border-surface-border rounded-xl px-4 py-3 text-noc-white placeholder-zinc-700 text-base sm:text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-amber/40 focus:border-zinc-600 transition-colors resize-y"
+          className="w-full min-h-28 bg-surface-dark border border-surface-border rounded-xl px-4 py-3 text-noc-white placeholder-zinc-500 text-base sm:text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-amber/40 focus:border-zinc-600 transition-colors resize-y"
         />
       </div>
     </div>
@@ -1032,6 +1032,17 @@ export default function AssessmentsPage() {
       return !!(s5.painPoint && s5.urgency)
     }
     return false
+  }
+
+  // Cuántas respuestas faltan en el paso actual (se muestra junto al botón deshabilitado).
+  const missingCount = (): number => {
+    const req: unknown[] =
+      step === 1 ? [name.trim(), email.includes('@'), company.trim(), s1.industry, s1.companySize, s1.locations, s1.remoteWorkforce, s1.microsoft365, s1.infrastructure]
+      : step === 2 ? [s2.vlanSegmentation, s2.firewall, s2.vpn, s2.backup, s2.wifiSegmentation, s2.endpointInventory, s2.edrAv]
+      : step === 3 ? [s3.entraId, s3.mfa, s3.conditionalAccess, s3.intune, s3.privilegedAccess, s3.onboarding]
+      : step === 4 ? [s4.documentation, s4.monitoring, s4.ticketing, s4.lastAudit, s4.changeManagement]
+      : [s5.painPoint, s5.urgency]
+    return req.filter(v => !v).length
   }
 
   const nextStep = () => {
@@ -1316,8 +1327,14 @@ export default function AssessmentsPage() {
           )}
         </div>
 
+        {!canProceed() && (
+          <p className="text-center sm:text-right text-zinc-400 text-sm mt-3" aria-live="polite">
+            {missingCount() === 1 ? 'Falta 1 respuesta para continuar.' : `Faltan ${missingCount()} respuestas para continuar.`}
+          </p>
+        )}
+
         {/* Completion note */}
-        <p className="text-center text-zinc-700 text-xs font-mono mt-5">
+        <p className="text-center text-zinc-400 text-xs mt-5">
           Resultado inmediato · Sin compromiso · Un ingeniero revisará tu evaluación en &lt; 24 h hábiles
         </p>
       </div>
