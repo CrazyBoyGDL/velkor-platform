@@ -46,7 +46,7 @@ const faqJsonLd = {
 
 const CONTENT = {
   slug: 'fortinet-hardening',
-  hex: '#4878b0',
+  hex: '#7FA6D6',
   title: 'Guía de Hardening: Fortinet FortiGate',
   description:
     'Configuraciones esenciales de seguridad para FortiGate en entornos empresariales: desde el acceso administrativo hasta la segmentación por VLAN y el logging hacia SIEM.',
@@ -142,7 +142,7 @@ export default function FortinetHardeningPage() {
         {/* Breadcrumb */}
         <Link
           href="/recursos"
-          className="inline-flex items-center gap-2 text-zinc-600 text-xs font-mono hover:text-zinc-400 transition-colors mb-10"
+          className="inline-flex items-center gap-2 text-zinc-400 text-xs font-mono hover:text-zinc-400 transition-colors mb-10"
         >
           <svg viewBox="0 0 16 16" fill="currentColor" className="w-3 h-3">
             <path d="M3.828 7H14a1 1 0 110 2H3.828l2.829 2.828a1 1 0 11-1.414 1.414L1 9l-.707-.707L1 7.586 5.243 3.343A1 1 0 016.657 4.757L3.828 7z" />
@@ -153,7 +153,7 @@ export default function FortinetHardeningPage() {
         {/* Header */}
         <div className="mb-12">
           <div className="flex items-center gap-3 mb-4">
-            <span className="badge text-xs font-mono" style={{ color: '#7FA6D6', backgroundColor: '#4878b018' }}>
+            <span className="badge text-xs font-mono" style={{ color: '#7FA6D6', backgroundColor: '#7FA6D618' }}>
               REDES & CIBERSEGURIDAD
             </span>
             <span className="text-zinc-400 text-xs font-mono">12 min · Especialistas Fortinet</span>

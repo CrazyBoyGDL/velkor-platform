@@ -8,23 +8,23 @@ const LAYERS = [
   {
     tier: '01',
     label: 'Infraestructura base',
-    color: '#4878b0',
+    color: '#7FA6D6',
     description:
       'La red marca el terreno. Si no está segmentada, cada servicio nuevo hereda la misma fragilidad.',
     services: [
-      { name: 'Redes segmentadas · FortiGate NGFW · VPN', color: '#4878b0' },
-      { name: 'CCTV IP · Visibilidad física · Analítica IA', color: '#3d88a5' },
+      { name: 'Redes segmentadas · FortiGate NGFW · VPN', color: '#7FA6D6' },
+      { name: 'CCTV IP · Visibilidad física · Analítica IA', color: '#6FB3CC' },
     ],
   },
   {
     tier: '02',
     label: 'Identidad y control de acceso',
-    color: '#3a7858',
+    color: '#5FB08A',
     description:
       'Quién entra, desde qué dispositivo y bajo qué condiciones. Reglas claras antes de excepciones urgentes.',
     services: [
-      { name: 'Entra ID · Acceso Condicional · MFA', color: '#3a7858' },
-      { name: 'Intune MDM · Autopilot · PIM just-in-time', color: '#3a7858' },
+      { name: 'Entra ID · Acceso Condicional · MFA', color: '#5FB08A' },
+      { name: 'Intune MDM · Autopilot · PIM just-in-time', color: '#5FB08A' },
     ],
     dependency: 'Requiere red segmentada para aplicar políticas por segmento',
   },
@@ -35,7 +35,7 @@ const LAYERS = [
     description:
       'Correo, colaboración y soporte funcionan mejor cuando identidad y dispositivos ya tienen gobierno.',
     services: [
-      { name: 'Microsoft 365 · Exchange · Teams · SharePoint', color: '#4878b0' },
+      { name: 'Microsoft 365 · Exchange · Teams · SharePoint', color: '#7FA6D6' },
       { name: 'Soporte activo · Revisiones periódicas · Documentación', color: '#64748b' },
     ],
     dependency: 'Identidad gobernada + dispositivos conformes = M365 seguro',
@@ -52,7 +52,7 @@ function LayerConnector({ note }: { note?: string }) {
         <div className="w-px h-3" style={{ background: 'rgba(255,255,255,0.06)' }} />
       </div>
       {note && (
-        <span className="text-xs font-mono text-zinc-700 italic">{note}</span>
+        <span className="text-xs font-mono text-zinc-400 italic">{note}</span>
       )}
     </div>
   )
@@ -86,7 +86,7 @@ function Layer({
         </div>
 
         {/* Description */}
-        <p className="text-zinc-600 text-sm leading-relaxed mb-4 max-w-xl">{description}</p>
+        <p className="text-zinc-400 text-sm leading-relaxed mb-4 max-w-xl">{description}</p>
 
         {/* Service chips */}
         <div className="flex flex-wrap gap-2">
@@ -125,7 +125,7 @@ export default function ServiceEcosystem() {
             <m.h2 {...fadeUp(0.04)}
               className="section-heading mb-4">
               Servicios aislados<br />{' '}
-              <span className="text-zinc-600">no crean seguridad.</span>
+              <span className="text-zinc-400">no crean seguridad.</span>
             </m.h2>
             <m.p {...fadeUp(0.08)} className="text-zinc-500 text-sm leading-relaxed max-w-sm">
               Cada capa depende de la anterior. Diseñamos el sistema completo para que tu equipo no tenga que unir piezas a presión después.

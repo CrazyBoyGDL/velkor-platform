@@ -58,17 +58,17 @@ export default function Footer() {
               </div>
             </Link>
 
-            <p className="text-zinc-600 text-sm leading-relaxed max-w-xs mb-4">
+            <p className="text-zinc-400 text-sm leading-relaxed max-w-xs mb-4">
               {COMPANY.description}
             </p>
 
             {/* Service regions */}
             <div className="mb-4">
-              <div className="text-zinc-700 text-xs font-mono tracking-normal mb-2">COBERTURA</div>
+              <div className="text-zinc-400 text-xs font-mono tracking-normal mb-2">COBERTURA</div>
               {TRUST.serviceRegions.slice(0, 2).map(r => (
                 <div key={r} className="flex items-center gap-1.5 mb-1">
                   <span className="w-1 h-1 rounded-full bg-zinc-700 flex-shrink-0" />
-                  <span className="text-zinc-700 text-xs font-mono">{r}</span>
+                  <span className="text-zinc-400 text-xs font-mono">{r}</span>
                 </div>
               ))}
             </div>
@@ -76,15 +76,15 @@ export default function Footer() {
             {/* Operational status */}
             <div className="flex items-center gap-2 mb-5">
               <span className="w-1.5 h-1.5 rounded-full bg-noc-green animate-pulse-slow" />
-              <span className="text-zinc-600 text-xs font-mono tracking-normal">SOPORTE TÉCNICO ACTIVO</span>
+              <span className="text-zinc-400 text-xs font-mono tracking-normal">SOPORTE TÉCNICO ACTIVO</span>
             </div>
 
             <div className="mb-5">
-              <div className="text-zinc-700 text-xs font-mono tracking-normal mb-2">OPERACIÓN</div>
+              <div className="text-zinc-400 text-xs font-mono tracking-normal mb-2">OPERACIÓN</div>
               {TRUST.engagementModels.map(model => (
                 <div key={model} className="flex items-start gap-1.5 mb-1">
                   <span className="w-1 h-1 rounded-full bg-zinc-700 flex-shrink-0 mt-1.5" />
-                  <span className="text-zinc-700 text-xs font-mono leading-relaxed">{model}</span>
+                  <span className="text-zinc-400 text-xs font-mono leading-relaxed">{model}</span>
                 </div>
               ))}
             </div>
@@ -94,7 +94,7 @@ export default function Footer() {
               {TRUST.technologies.map(({ label, color }) => (
                 <span
                   key={label}
-                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-mono text-zinc-600"
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-mono text-zinc-400"
                   style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.05)' }}
                 >
                   <span className="w-1.5 h-1.5 rounded-full" style={{ background: color }} />
@@ -103,11 +103,11 @@ export default function Footer() {
               ))}
             </div>
 
-            <div className="mt-5 text-xs font-mono text-zinc-700 leading-relaxed max-w-sm">
+            <div className="mt-5 text-xs font-mono text-zinc-400 leading-relaxed max-w-sm">
               Consultoría e implementación de tecnología para empresas.
             </div>
 
-            <div className="mt-3 text-xs font-mono text-zinc-700 leading-relaxed max-w-sm">
+            <div className="mt-3 text-xs font-mono text-zinc-400 leading-relaxed max-w-sm">
               {TRUST.secureCommunications.join(' · ')}
             </div>
           </div>
@@ -167,15 +167,15 @@ export default function Footer() {
             <Link href={LEGAL.privacyPolicyUrl} className="hover:text-zinc-200 transition-colors inline-flex items-center min-h-11 sm:min-h-0">
               Privacidad
             </Link>
-            <span className="text-zinc-800">·</span>
+            <span className="text-zinc-400">·</span>
             <Link href={LEGAL.termsOfServiceUrl} className="hover:text-zinc-200 transition-colors inline-flex items-center min-h-11 sm:min-h-0">
               Términos
             </Link>
-            <span className="text-zinc-800">·</span>
+            <span className="text-zinc-400">·</span>
             <Link href={LEGAL.cookiePolicyUrl} className="hover:text-zinc-200 transition-colors inline-flex items-center min-h-11 sm:min-h-0">
               Cookies
             </Link>
-            <span className="text-zinc-800">·</span>
+            <span className="text-zinc-400">·</span>
             <Link href="/contacto" className="hover:text-zinc-200 transition-colors inline-flex items-center min-h-11 sm:min-h-0">
               Contacto
             </Link>
@@ -184,10 +184,10 @@ export default function Footer() {
 
         {/* Copyright + version */}
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
-          <p className="text-zinc-700 text-xs font-mono">
+          <p className="text-zinc-400 text-xs font-mono">
             © {new Date().getFullYear()} {COMPANY.name} · Todos los derechos reservados · {COMPANY.region}
           </p>
-          <div className="flex items-center gap-3 text-zinc-800 text-xs font-mono">
+          <div className="flex items-center gap-3 text-zinc-400 text-xs font-mono">
             <span>{SITE_DOMAIN}</span>
             <span>·</span>
             <span>{COMPANY.version}</span>

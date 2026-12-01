@@ -27,12 +27,12 @@ export const metadata: Metadata = {
 type DocType = 'policy' | 'diagram' | 'checklist' | 'template' | 'excerpt' | 'workflow'
 
 const TYPE_META: Record<DocType, { label: string; color: string }> = {
-  policy:    { label: 'POLÍTICA',    color: '#4878b0' },
-  diagram:   { label: 'DIAGRAMA',   color: '#3d88a5' },
-  checklist: { label: 'CHECKLIST',  color: '#3a7858' },
-  template:  { label: 'TEMPLATE',   color: '#b07828' },
+  policy:    { label: 'POLÍTICA',    color: '#7FA6D6' },
+  diagram:   { label: 'DIAGRAMA',   color: '#6FB3CC' },
+  checklist: { label: 'CHECKLIST',  color: '#5FB08A' },
+  template:  { label: 'TEMPLATE',   color: '#D29A4C' },
   excerpt:   { label: 'FRAGMENTO',  color: '#6060a0' },
-  workflow:  { label: 'FLUJO',      color: '#3d88a5' },
+  workflow:  { label: 'FLUJO',      color: '#6FB3CC' },
 }
 
 // ─── Evidence items ────────────────────────────────────────────────────────────
@@ -323,14 +323,14 @@ const EVIDENCE_TRACE_STEPS = [
 
 function StatusBadge({ status }: { status: EvidenceItem['status'] }) {
   const map = {
-    sanitized: { label: 'Sanitizado',     color: '#3a7858' },
-    reference: { label: 'Referencia',     color: '#4878b0' },
-    template:  { label: 'Plantilla',      color: '#b07828' },
+    sanitized: { label: 'Sanitizado',     color: '#5FB08A' },
+    reference: { label: 'Referencia',     color: '#7FA6D6' },
+    template:  { label: 'Plantilla',      color: '#D29A4C' },
   }
   const { label, color } = map[status]
   return (
     <span
-      className="text-[8.5px] font-mono font-bold uppercase tracking-[0.12em] px-2 py-0.5 rounded"
+      className="text-xs font-mono font-bold uppercase tracking-[0.12em] px-2 py-0.5 rounded"
       style={{ color, background: color + '18', border: `1px solid ${color}28` }}
     >
       {label}
@@ -365,7 +365,7 @@ function EvidenceCard({ item }: { item: EvidenceItem }) {
         <div className="flex items-start justify-between gap-3 mb-2">
           <div className="flex items-center gap-2 flex-wrap">
             <span
-              className="text-[8.5px] font-mono font-bold uppercase tracking-[0.14em] px-2 py-0.5 rounded"
+              className="text-xs font-mono font-bold uppercase tracking-[0.14em] px-2 py-0.5 rounded"
               style={{ color: typeColor, background: typeColor + '15', border: `1px solid ${typeColor}25` }}
             >
               {typeLabel}
@@ -387,19 +387,19 @@ function EvidenceCard({ item }: { item: EvidenceItem }) {
           >
             {item.environment && (
               <div className="grid grid-cols-[5.5rem_1fr] gap-3">
-                <span className="text-[8.5px] font-mono text-zinc-700">Contexto</span>
+                <span className="text-xs font-mono text-zinc-400">Contexto</span>
                 <span className="text-xs font-mono text-zinc-500 leading-snug">{item.environment}</span>
               </div>
             )}
             {item.fieldNote && (
               <div className="grid grid-cols-[5.5rem_1fr] gap-3">
-                <span className="text-[8.5px] font-mono text-zinc-700">Nota</span>
+                <span className="text-xs font-mono text-zinc-400">Nota</span>
                 <span className="text-xs font-mono text-zinc-500 leading-snug">{item.fieldNote}</span>
               </div>
             )}
             {item.decision && (
               <div className="grid grid-cols-[5.5rem_1fr] gap-3">
-                <span className="text-[8.5px] font-mono text-zinc-700">Decisión</span>
+                <span className="text-xs font-mono text-zinc-400">Decisión</span>
                 <span className="text-xs font-mono text-zinc-400 leading-snug">{item.decision}</span>
               </div>
             )}
@@ -410,7 +410,7 @@ function EvidenceCard({ item }: { item: EvidenceItem }) {
       {/* Elements list */}
       <div className="px-5 py-4">
         <div
-          className="text-[8.5px] font-mono font-bold uppercase tracking-[0.16em] mb-3"
+          className="text-xs font-mono font-bold uppercase tracking-[0.16em] mb-3"
           style={{ color: 'rgba(255,255,255,0.2)' }}
         >
           Contenido incluido
@@ -418,7 +418,7 @@ function EvidenceCard({ item }: { item: EvidenceItem }) {
         <div className="evidence-elements-mobile space-y-1.5" data-hidden-count="Más controles disponibles en versión completa">
           {item.elements.map((el, i) => (
             <div key={i} className="evidence-element flex items-start gap-2">
-              <span className="text-xs font-mono text-zinc-700 flex-shrink-0 mt-0.5">→</span>
+              <span className="text-xs font-mono text-zinc-400 flex-shrink-0 mt-0.5">→</span>
               <span className="text-xs font-mono text-zinc-500 leading-snug">{el}</span>
             </div>
           ))}
@@ -430,7 +430,7 @@ function EvidenceCard({ item }: { item: EvidenceItem }) {
         className="px-5 py-2.5 flex items-center justify-between gap-3"
         style={{ borderTop: '1px solid rgba(255,255,255,0.04)' }}
       >
-        <span className="text-xs font-mono text-zinc-700 leading-snug flex-1 min-w-0">
+        <span className="text-xs font-mono text-zinc-400 leading-snug flex-1 min-w-0">
           {item.redaction ??
            (item.status === 'sanitized' ? 'Datos de proyecto anonimizados' :
            item.status === 'template'  ? 'Disponible bajo NDA' :
@@ -455,10 +455,10 @@ function EvidenceIntelligenceBoard() {
       <TopologyFragment
         title="Ruta de cambio sanitizada"
         caption="La ruta mantiene decision, rollback y observabilidad juntos: no es diagrama decorativo, es contexto de operacion."
-        accent="#587694"
+        accent="#8AA6C4"
       />
-      <GovernanceCallout title="Extractos de políticas" notes={EVIDENCE_POLICY_EXCERPTS} accent="#3f775c" />
-      <ContinuityTrace title="Entrega del despliegue" steps={EVIDENCE_TRACE_STEPS} accent="#b88748" />
+      <GovernanceCallout title="Extractos de políticas" notes={EVIDENCE_POLICY_EXCERPTS} accent="#5FB08A" />
+      <ContinuityTrace title="Entrega del despliegue" steps={EVIDENCE_TRACE_STEPS} accent="#D6A25A" />
     </section>
   )
 }
@@ -471,13 +471,13 @@ function OperationalWalkthrough() {
         style={{ borderBottom: '1px solid rgba(255,255,255,0.05)', paddingBottom: '14px' }}
       >
         <span className="text-zinc-300 font-semibold text-sm">Walkthrough operacional</span>
-        <span className="text-zinc-700 text-xs font-mono">Incidente sanitizado · red + video + continuidad</span>
+        <span className="text-zinc-400 text-xs font-mono">Incidente sanitizado · red + video + continuidad</span>
       </div>
 
       <div className="evidence-operation-panel p-5 sm:p-6">
         <div className="grid lg:grid-cols-[1.1fr_0.9fr] gap-6">
           <div>
-            <div className="text-xs font-mono text-zinc-700 uppercase tracking-[0.16em] mb-3">
+            <div className="text-xs font-mono text-zinc-400 uppercase tracking-[0.16em] mb-3">
               Rastro de decisión
             </div>
             <div className="space-y-3">
@@ -487,7 +487,7 @@ function OperationalWalkthrough() {
                   <div>
                     <h3 className="text-zinc-300 text-sm font-semibold">{step.title}</h3>
                     <p className="text-zinc-500 text-[12px] leading-relaxed mt-1">{step.note}</p>
-                    <p className="text-zinc-700 text-xs font-mono mt-2">{step.artifact}</p>
+                    <p className="text-zinc-400 text-xs font-mono mt-2">{step.artifact}</p>
                   </div>
                 </div>
               ))}
@@ -495,13 +495,13 @@ function OperationalWalkthrough() {
           </div>
 
           <aside className="evidence-assessment-demo">
-            <div className="text-xs font-mono text-zinc-700 uppercase tracking-[0.16em] mb-3">
+            <div className="text-xs font-mono text-zinc-400 uppercase tracking-[0.16em] mb-3">
               Assessment interpretado
             </div>
             <div className="space-y-3">
               {ASSESSMENT_DEMO.map(row => (
                 <div key={row.metric} className="grid grid-cols-[5.5rem_1fr] gap-3">
-                  <span className="text-xs font-mono text-zinc-700">{row.metric}</span>
+                  <span className="text-xs font-mono text-zinc-400">{row.metric}</span>
                   <div>
                     <div className="text-zinc-300 text-sm font-semibold">{row.value}</div>
                     <p className="text-zinc-500 text-xs leading-relaxed mt-0.5">{row.note}</p>
@@ -530,7 +530,7 @@ export default function EvidencePage() {
         {/* Breadcrumb */}
         <Link
           href="/framework"
-          className="inline-flex items-center gap-2 text-zinc-600 text-xs font-mono hover:text-zinc-400 transition-colors mb-10"
+          className="inline-flex items-center gap-2 text-zinc-400 text-xs font-mono hover:text-zinc-400 transition-colors mb-10"
         >
           <svg viewBox="0 0 16 16" fill="currentColor" className="w-3 h-3">
             <path d="M3.828 7H14a1 1 0 110 2H3.828l2.829 2.828a1 1 0 11-1.414 1.414L1 9l-.707-.707L1 7.586 5.243 3.343A1 1 0 016.657 4.757L3.828 7z" />
@@ -562,7 +562,7 @@ export default function EvidencePage() {
               { k: 'Acceso full',  v: 'NDA / proyecto activo' },
             ].map(({ k, v }) => (
               <div key={k} className="flex items-center gap-1.5">
-                <span className="text-xs font-mono text-zinc-700 uppercase tracking-widest">{k}</span>
+                <span className="text-xs font-mono text-zinc-400 uppercase tracking-widest">{k}</span>
                 <span className="text-xs font-mono text-zinc-400">{v}</span>
               </div>
             ))}
@@ -576,7 +576,7 @@ export default function EvidencePage() {
               { label: 'Hallazgo', value: 'Uplinks sin etiqueta y reglas any-any heredadas.' },
               { label: 'Decisión', value: 'Mover VLANs por ventana, con rollback y dueño de excepción.' },
             ]}
-            accent="#587694"
+            accent="#8AA6C4"
           />
           <AuditFragment
             title="Acceso condicional"
@@ -584,7 +584,7 @@ export default function EvidencePage() {
               { label: 'Hallazgo', value: 'Legacy auth activo antes de exigir MFA global.' },
               { label: 'Decisión', value: 'Report-only, bloqueo legacy y break-glass monitoreado.' },
             ]}
-            accent="#3f775c"
+            accent="#5FB08A"
           />
           <AuditFragment
             title="Onboarding"
@@ -610,7 +610,7 @@ export default function EvidencePage() {
                 style={{ borderBottom: '1px solid rgba(255,255,255,0.05)', paddingBottom: '14px' }}
               >
                 <span className="text-zinc-300 font-semibold text-sm">{cat}</span>
-                <span className="text-zinc-700 text-xs font-mono">{items.length} documentos</span>
+                <span className="text-zinc-400 text-xs font-mono">{items.length} documentos</span>
               </div>
               <div className="evidence-grid grid sm:grid-cols-2 gap-4">
                 {items.map(item => (
@@ -628,7 +628,7 @@ export default function EvidencePage() {
             style={{ borderBottom: '1px solid rgba(255,255,255,0.05)', paddingBottom: '14px' }}
           >
             <span className="text-zinc-300 font-semibold text-sm">Diagramas de arquitectura</span>
-            <span className="text-zinc-700 text-xs font-mono">4 diagramas operacionales</span>
+            <span className="text-zinc-400 text-xs font-mono">4 diagramas operacionales</span>
           </div>
 
           <div className="space-y-8">
@@ -639,14 +639,14 @@ export default function EvidencePage() {
                 style={{ borderBottom: '1px solid rgba(255,255,255,0.046)' }}
               >
                 <div className="flex items-center gap-3">
-                  <span className="text-[8.5px] font-mono font-bold uppercase tracking-[0.14em] px-2 py-0.5 rounded" style={{ color: '#6FB3CC', background: 'rgba(61,136,165,0.1)', border: '1px solid rgba(61,136,165,0.2)' }}>DIAGRAMA</span>
+                  <span className="text-xs font-mono font-bold uppercase tracking-[0.14em] px-2 py-0.5 rounded" style={{ color: '#6FB3CC', background: 'rgba(61,136,165,0.1)', border: '1px solid rgba(61,136,165,0.2)' }}>DIAGRAMA</span>
                   <span className="text-zinc-300 text-[12px] font-semibold">Segmentación VLAN · Sede corporativa con sucursales</span>
                 </div>
-                <span className="text-xs font-mono text-zinc-700">Referencia</span>
+                <span className="text-xs font-mono text-zinc-400">Referencia</span>
               </div>
               <div className="p-5" style={{ background: '#06080f' }}>
                 <DiagramTracker diagramId="vlan-architecture" context="evidence-library" />
-                <p className="diagram-scroll-hint text-xs font-mono text-zinc-700 mb-2 items-center gap-1">
+                <p className="diagram-scroll-hint text-xs font-mono text-zinc-400 mb-2 items-center gap-1">
                   <span>←</span><span>Desplaza para ver el diagrama</span><span>→</span>
                 </p>
                 <div className="arch-diagram-wrapper">
@@ -654,7 +654,7 @@ export default function EvidencePage() {
                 </div>
               </div>
               <div className="px-5 py-2.5" style={{ borderTop: '1px solid rgba(255,255,255,0.04)' }}>
-                <p className="text-xs font-mono text-zinc-700">FortiGate NGFW · 6 VLANs funcionales · ACL inter-VLAN explícita · deny implícito como regla final</p>
+                <p className="text-xs font-mono text-zinc-400">FortiGate NGFW · 6 VLANs funcionales · ACL inter-VLAN explícita · deny implícito como regla final</p>
               </div>
             </div>
 
@@ -665,10 +665,10 @@ export default function EvidencePage() {
                 style={{ borderBottom: '1px solid rgba(255,255,255,0.046)' }}
               >
                 <div className="flex items-center gap-3">
-                  <span className="text-[8.5px] font-mono font-bold uppercase tracking-[0.14em] px-2 py-0.5 rounded" style={{ color: '#6FB3CC', background: 'rgba(61,136,165,0.1)', border: '1px solid rgba(61,136,165,0.2)' }}>DIAGRAMA</span>
+                  <span className="text-xs font-mono font-bold uppercase tracking-[0.14em] px-2 py-0.5 rounded" style={{ color: '#6FB3CC', background: 'rgba(61,136,165,0.1)', border: '1px solid rgba(61,136,165,0.2)' }}>DIAGRAMA</span>
                   <span className="text-zinc-300 text-[12px] font-semibold">Flujo de Gobierno de Identidad · Entra ID + Acceso Condicional</span>
                 </div>
-                <span className="text-xs font-mono text-zinc-700">Referencia</span>
+                <span className="text-xs font-mono text-zinc-400">Referencia</span>
               </div>
               <div className="p-5" style={{ background: '#06080f' }}>
                 <DiagramTracker diagramId="entra-id-governance-flow" context="evidence-library" />
@@ -677,7 +677,7 @@ export default function EvidencePage() {
                 </div>
               </div>
               <div className="px-5 py-2.5" style={{ borderTop: '1px solid rgba(255,255,255,0.04)' }}>
-                <p className="text-xs font-mono text-zinc-700">Entra ID P2 · Identity Protection · Acceso Condicional · PIM · Decisión: Grant / Deny por condición</p>
+                <p className="text-xs font-mono text-zinc-400">Entra ID P2 · Identity Protection · Acceso Condicional · PIM · Decisión: Grant / Deny por condición</p>
               </div>
             </div>
 
@@ -688,10 +688,10 @@ export default function EvidencePage() {
                 style={{ borderBottom: '1px solid rgba(255,255,255,0.046)' }}
               >
                 <div className="flex items-center gap-3">
-                  <span className="text-[8.5px] font-mono font-bold uppercase tracking-[0.14em] px-2 py-0.5 rounded" style={{ color: '#6FB3CC', background: 'rgba(61,136,165,0.1)', border: '1px solid rgba(61,136,165,0.2)' }}>DIAGRAMA</span>
+                  <span className="text-xs font-mono font-bold uppercase tracking-[0.14em] px-2 py-0.5 rounded" style={{ color: '#6FB3CC', background: 'rgba(61,136,165,0.1)', border: '1px solid rgba(61,136,165,0.2)' }}>DIAGRAMA</span>
                   <span className="text-zinc-300 text-[12px] font-semibold">Ciclo de Vida de Dispositivo · Intune MDM / Autopilot</span>
                 </div>
-                <span className="text-xs font-mono text-zinc-700">Referencia</span>
+                <span className="text-xs font-mono text-zinc-400">Referencia</span>
               </div>
               <div className="p-5" style={{ background: '#06080f' }}>
                 <DiagramTracker diagramId="intune-lifecycle" context="evidence-library" />
@@ -700,7 +700,7 @@ export default function EvidencePage() {
                 </div>
               </div>
               <div className="px-5 py-2.5" style={{ borderTop: '1px solid rgba(255,255,255,0.04)' }}>
-                <p className="text-xs font-mono text-zinc-700">Windows Autopilot · Enrollment · Compliance check · Provisioning de apps · Retire / Wipe en offboarding</p>
+                <p className="text-xs font-mono text-zinc-400">Windows Autopilot · Enrollment · Compliance check · Provisioning de apps · Retire / Wipe en offboarding</p>
               </div>
             </div>
 
@@ -711,10 +711,10 @@ export default function EvidencePage() {
                 style={{ borderBottom: '1px solid rgba(255,255,255,0.046)' }}
               >
                 <div className="flex items-center gap-3">
-                  <span className="text-[8.5px] font-mono font-bold uppercase tracking-[0.14em] px-2 py-0.5 rounded" style={{ color: '#6FB3CC', background: 'rgba(61,136,165,0.1)', border: '1px solid rgba(61,136,165,0.2)' }}>DIAGRAMA</span>
+                  <span className="text-xs font-mono font-bold uppercase tracking-[0.14em] px-2 py-0.5 rounded" style={{ color: '#6FB3CC', background: 'rgba(61,136,165,0.1)', border: '1px solid rgba(61,136,165,0.2)' }}>DIAGRAMA</span>
                   <span className="text-zinc-300 text-[12px] font-semibold">Infraestructura Híbrida · Cloud + On-Premises</span>
                 </div>
-                <span className="text-xs font-mono text-zinc-700">Referencia</span>
+                <span className="text-xs font-mono text-zinc-400">Referencia</span>
               </div>
               <div className="p-5" style={{ background: '#06080f' }}>
                 <DiagramTracker diagramId="hybrid-infra-map" context="evidence-library" />
@@ -723,7 +723,7 @@ export default function EvidencePage() {
                 </div>
               </div>
               <div className="px-5 py-2.5" style={{ borderTop: '1px solid rgba(255,255,255,0.04)' }}>
-                <p className="text-xs font-mono text-zinc-700">AD on-premises + Entra Connect Sync · Entra ID / Intune / Defender en Azure · FortiGate perimetral en sede</p>
+                <p className="text-xs font-mono text-zinc-400">AD on-premises + Entra Connect Sync · Entra ID / Intune / Defender en Azure · FortiGate perimetral en sede</p>
               </div>
             </div>
           </div>
@@ -734,7 +734,7 @@ export default function EvidencePage() {
           className="card p-8 text-center mb-8"
           style={{ borderColor: 'rgba(72,120,176,0.12)' }}
         >
-          <div className="text-xs font-mono text-zinc-700 uppercase tracking-widest mb-3">Acceso a documentación completa</div>
+          <div className="text-xs font-mono text-zinc-400 uppercase tracking-widest mb-3">Acceso a documentación completa</div>
           <h2 className="text-xl font-semibold text-noc-white mb-3">
             Políticas, runbooks y arquitecturas sin sanitizar
           </h2>
@@ -747,12 +747,12 @@ export default function EvidencePage() {
         </div>
 
         {/* Evidence links */}
-        <div className="flex flex-wrap items-center gap-4 justify-center text-xs font-mono text-zinc-700">
-          <Link href="/framework" className="hover:text-zinc-500 transition-colors">← Metodología</Link>
+        <div className="flex flex-wrap items-center gap-4 justify-center text-xs font-mono text-zinc-400">
+          <Link href="/framework" className="text-sm hover:text-zinc-200 transition-colors">← Metodología</Link>
           <span>·</span>
-          <Link href="/casos" className="hover:text-zinc-500 transition-colors">Casos de ingeniería</Link>
+          <Link href="/casos" className="text-sm hover:text-zinc-200 transition-colors">Casos de ingeniería</Link>
           <span>·</span>
-          <Link href="/assessments" className="hover:text-zinc-500 transition-colors">Evaluación operacional</Link>
+          <Link href="/assessments" className="text-sm hover:text-zinc-200 transition-colors">Evaluación operacional</Link>
         </div>
 
       </div>

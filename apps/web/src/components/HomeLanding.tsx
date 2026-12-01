@@ -189,7 +189,7 @@ function WorkflowSection() {
           <div className="home-process">
             {WORKFLOW.map(({ step, title, detail }) => (
               <m.div key={step} {...fadeUp(0)} className="home-process-row">
-                <span className="font-mono text-xs text-zinc-700 tabular-nums">{step}</span>
+                <span className="font-mono text-xs text-zinc-400 tabular-nums">{step}</span>
                 <div>
                   <h3 className="text-zinc-100 text-[16px] font-semibold mb-2">{title}</h3>
                   <p className="text-zinc-500 text-sm leading-relaxed">{detail}</p>
@@ -290,7 +290,7 @@ function FeaturedCaseSection({ featuredCase }: { featuredCase: FeaturedCaseSumma
           <m.div {...fadeUp(0.02)} className="home-case-panel proximity-surface">
             <div className="flex items-center justify-between gap-4 mb-8">
               <div>
-                <div className="text-xs font-mono text-zinc-700 mb-2">SECTOR</div>
+                <div className="text-xs font-mono text-zinc-400 mb-2">SECTOR</div>
                 <div className="text-zinc-200 font-semibold">{featuredCase.sector}</div>
               </div>
               <Link

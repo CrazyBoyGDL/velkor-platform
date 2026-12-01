@@ -34,7 +34,7 @@ function QLabel({ children, hint }: { children: React.ReactNode; hint?: string }
   return (
     <div className="mb-3">
       <div className="text-zinc-300 text-sm font-medium leading-snug">{children}</div>
-      {hint && <div className="text-zinc-600 text-xs mt-1 leading-snug">{hint}</div>}
+      {hint && <div className="text-zinc-400 text-xs mt-1 leading-snug">{hint}</div>}
     </div>
   )
 }
@@ -48,12 +48,12 @@ function Radio({
       onClick={onChange}
       className={`text-left px-4 py-3 rounded-xl border transition-all duration-150 ${
         selected
-          ? 'border-[#4878b0]/50 bg-[#4878b0]/08 text-zinc-200'
+          ? 'border-[#7FA6D6]/50 bg-[#7FA6D6]/08 text-zinc-200'
           : 'border-surface-border text-zinc-500 hover:border-zinc-600 hover:text-zinc-400'
       }`}
     >
       <div className="text-sm font-medium leading-snug">{label}</div>
-      {sub && <div className="text-xs text-zinc-600 mt-0.5 leading-snug">{sub}</div>}
+      {sub && <div className="text-xs text-zinc-400 mt-0.5 leading-snug">{sub}</div>}
     </button>
   )
 }
@@ -67,12 +67,12 @@ function Check({
       onClick={onChange}
       className={`flex items-center gap-3 px-4 py-2.5 rounded-xl border text-sm text-left transition-all duration-150 ${
         selected
-          ? 'border-[#4878b0]/50 bg-[#4878b0]/08 text-zinc-200'
+          ? 'border-[#7FA6D6]/50 bg-[#7FA6D6]/08 text-zinc-200'
           : 'border-surface-border text-zinc-500 hover:border-zinc-600'
       }`}
     >
       <div className={`w-4 h-4 rounded border flex items-center justify-center flex-shrink-0 transition-all ${
-        selected ? 'bg-[#4878b0] border-[#4878b0]' : 'border-zinc-700'
+        selected ? 'bg-[#7FA6D6] border-[#7FA6D6]' : 'border-zinc-700'
       }`}>
         {selected && (
           <svg className="w-2.5 h-2.5 text-white" viewBox="0 0 12 12" fill="none">
@@ -88,7 +88,7 @@ function Check({
 function Divider({ label }: { label: string }) {
   return (
     <div className="flex items-center gap-3 mt-6 mb-5">
-      <span className="text-xs font-mono font-bold uppercase tracking-[0.18em] text-zinc-700">{label}</span>
+      <span className="text-xs font-mono font-bold uppercase tracking-[0.18em] text-zinc-400">{label}</span>
       <div className="flex-1 h-px" style={{ background: 'rgba(255,255,255,0.05)' }} />
     </div>
   )
@@ -110,9 +110,9 @@ function StepProgress({ current }: { current: number }) {
         {STEPS.map((step, i) => (
           <div key={step.n} className="flex items-center gap-1 flex-1">
             <div className={`w-6 h-6 rounded-full border flex items-center justify-center text-xs font-mono font-bold transition-all ${
-              step.n < current  ? 'border-[#4878b0] bg-[#4878b0] text-white' :
-              step.n === current ? 'border-[#4878b0]/70 bg-[#4878b0]/12 text-[#7aa8cc]' :
-                                   'border-zinc-800 text-zinc-700'
+              step.n < current  ? 'border-[#7FA6D6] bg-[#7FA6D6] text-white' :
+              step.n === current ? 'border-[#7FA6D6]/70 bg-[#7FA6D6]/12 text-[#7aa8cc]' :
+                                   'border-zinc-800 text-zinc-400'
             }`}>
               {step.n < current ? (
                 <svg className="w-3 h-3" viewBox="0 0 12 12" fill="none">
@@ -121,14 +121,14 @@ function StepProgress({ current }: { current: number }) {
               ) : step.n}
             </div>
             {i < STEPS.length - 1 && (
-              <div className={`flex-1 h-px transition-all ${step.n < current ? 'bg-[#4878b0]/40' : 'bg-zinc-800'}`} />
+              <div className={`flex-1 h-px transition-all ${step.n < current ? 'bg-[#7FA6D6]/40' : 'bg-zinc-800'}`} />
             )}
           </div>
         ))}
       </div>
       <div className="flex items-baseline gap-2">
         <span className="text-zinc-400 text-sm font-semibold">{STEPS[current - 1].label}</span>
-        <span className="text-zinc-700 text-xs font-mono">Paso {current} de {STEPS.length}</span>
+        <span className="text-zinc-400 text-xs font-mono">Paso {current} de {STEPS.length}</span>
       </div>
     </div>
   )
@@ -140,8 +140,8 @@ function ScoreBar({ label, score, color }: { label: string; score: number; color
   return (
     <div className="mb-4">
       <div className="flex items-center justify-between mb-1.5">
-        <span className="text-xs font-mono uppercase tracking-[0.14em] text-zinc-600">{label}</span>
-        <span className="text-xs font-mono font-bold" style={{ color }}>{score}<span className="text-zinc-700">/100</span></span>
+        <span className="text-xs font-mono uppercase tracking-[0.14em] text-zinc-400">{label}</span>
+        <span className="text-xs font-mono font-bold" style={{ color }}>{score}<span className="text-zinc-400">/100</span></span>
       </div>
       <div className="h-1 bg-surface-raised rounded-full overflow-hidden">
         <div
@@ -154,10 +154,10 @@ function ScoreBar({ label, score, color }: { label: string; score: number; color
 }
 
 const SEVERITY_COLORS: Record<string, string> = {
-  critical: '#c04040',
-  high:     '#b07828',
+  critical: '#E26D6D',
+  high:     '#D29A4C',
   medium:   '#5a7a4a',
-  low:      '#4878b0',
+  low:      '#7FA6D6',
 }
 const SEVERITY_LABELS: Record<string, string> = {
   critical: 'CRÍTICO',
@@ -167,10 +167,10 @@ const SEVERITY_LABELS: Record<string, string> = {
 }
 
 const EXPOSURE_COLORS: Record<string, string> = {
-  critical: '#c04040',
-  high:     '#b07828',
-  medium:   '#7a7050',
-  managed:  '#4878b0',
+  critical: '#E26D6D',
+  high:     '#D29A4C',
+  medium:   '#B3A57A',
+  managed:  '#7FA6D6',
 }
 
 // ─── Results screen ────────────────────────────────────────────────────────────
@@ -185,7 +185,7 @@ function ResultsScreen({
   answers:        AssessmentAnswers
   onReset:        () => void
 }) {
-  const expColor = EXPOSURE_COLORS[scores.exposureLevel] || '#4878b0'
+  const expColor = EXPOSURE_COLORS[scores.exposureLevel] || '#7FA6D6'
 
   const openPdf = useCallback(() => {
     const html = generateReportHtml({
@@ -247,10 +247,10 @@ function ResultsScreen({
                 <span className="text-[3.5rem] font-semibold font-mono leading-none tabular-nums" style={{ color: expColor }}>
                   {scores.overall}
                 </span>
-                <span className="text-zinc-700 text-xl font-mono">/100</span>
+                <span className="text-zinc-400 text-xl font-mono">/100</span>
               </div>
               <div className="text-zinc-300 text-sm font-semibold mb-1">{scores.maturityLabel}</div>
-              <div className="text-zinc-600 text-xs leading-relaxed">{scores.maturityDesc}</div>
+              <div className="text-zinc-400 text-xs leading-relaxed">{scores.maturityDesc}</div>
               <div
                 className="inline-flex items-center gap-2 mt-3 px-3 py-1.5 rounded-lg text-xs font-mono font-semibold"
                 style={{ background: expColor + '14', border: `1px solid ${expColor}28`, color: expColor }}
@@ -261,9 +261,9 @@ function ResultsScreen({
             </div>
             <div className="pt-1">
               <div className="label text-xs mb-4">Evaluación por dominio</div>
-              <ScoreBar label="Infraestructura"     score={scores.infrastructure} color="#4878b0" />
-              <ScoreBar label="Identidad & Gobierno" score={scores.identity}      color="#3a7858" />
-              <ScoreBar label="Operaciones"          score={scores.operations}    color="#3d88a5" />
+              <ScoreBar label="Infraestructura"     score={scores.infrastructure} color="#7FA6D6" />
+              <ScoreBar label="Identidad & Gobierno" score={scores.identity}      color="#5FB08A" />
+              <ScoreBar label="Operaciones"          score={scores.operations}    color="#6FB3CC" />
             </div>
           </div>
         </div>
@@ -295,12 +295,12 @@ function ResultsScreen({
                     >
                       {SEVERITY_LABELS[flag.severity]}
                     </span>
-                    <span className="text-xs font-mono uppercase tracking-[0.12em] text-zinc-700">
+                    <span className="text-xs font-mono uppercase tracking-[0.12em] text-zinc-400">
                       {flag.category}
                     </span>
                   </div>
                   <p className="text-zinc-300 text-[13px] font-medium leading-snug mb-1.5">{flag.finding}</p>
-                  <p className="text-zinc-600 text-xs font-mono leading-relaxed">→ {flag.recommendation}</p>
+                  <p className="text-zinc-400 text-xs font-mono leading-relaxed">→ {flag.recommendation}</p>
                 </div>
               ))}
             </div>
@@ -358,7 +358,7 @@ function ResultsScreen({
         <div className="card p-6 mb-5" style={{ borderColor: 'rgba(72,120,176,0.16)' }}>
           <div className="label text-xs mb-3">Fase recomendada</div>
           <p className="text-zinc-200 text-base font-semibold mb-2 leading-snug">{scores.recommendedPhase}</p>
-          <p className="text-zinc-600 text-xs font-mono mb-5">
+          <p className="text-zinc-400 text-xs font-mono mb-5">
             Alcance estimado: {classification.estimatedScope} · {classification.engagementLabel}
           </p>
           <div className="flex flex-wrap gap-3">
@@ -379,22 +379,22 @@ function ResultsScreen({
           <div className="label text-xs mb-3">Clasificación del engagement</div>
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs font-mono">
             <div>
-              <div className="text-zinc-700 mb-1">Segmento</div>
+              <div className="text-zinc-400 mb-1">Segmento</div>
               <div className="text-zinc-400">{classification.segment}</div>
             </div>
             <div>
-              <div className="text-zinc-700 mb-1">Tipo</div>
+              <div className="text-zinc-400 mb-1">Tipo</div>
               <div className="text-zinc-400">{classification.engagementLabel}</div>
             </div>
             <div>
-              <div className="text-zinc-700 mb-1">Seguimiento</div>
+              <div className="text-zinc-400 mb-1">Seguimiento</div>
               <div className="text-zinc-400">{classification.followUpLabel}</div>
             </div>
           </div>
         </div>
 
         <div className="text-center">
-          <button onClick={onReset} className="text-zinc-700 text-xs font-mono hover:text-zinc-500 transition-colors">
+          <button onClick={onReset} className="text-zinc-400 text-xs font-mono hover:text-zinc-500 transition-colors">
             Iniciar nueva evaluación
           </button>
         </div>
@@ -905,7 +905,7 @@ function Step5({
       </div>
 
       <div>
-        <label htmlFor="assessment-notes" className="label text-xs block mb-1.5">Contexto adicional <span className="text-zinc-700">(opcional)</span></label>
+        <label htmlFor="assessment-notes" className="label text-xs block mb-1.5">Contexto adicional <span className="text-zinc-400">(opcional)</span></label>
         <textarea
           id="assessment-notes"
           name="notes"
@@ -1234,7 +1234,7 @@ export default function AssessmentsPage() {
             Diagnóstico técnico<br />{' '}
             <span className="text-zinc-500">acotado y documentado</span>
           </h1>
-          <p className="text-zinc-600 text-sm leading-relaxed max-w-lg">
+          <p className="text-zinc-400 text-sm leading-relaxed max-w-lg">
             5 módulos · 10–15 minutos · Resultado inmediato con nivel de madurez, hallazgos y prioridades.
           </p>
         </div>

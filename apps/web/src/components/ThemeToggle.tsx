@@ -22,7 +22,7 @@ export default function ThemeToggle() {
         </>
       ) : (
         <>
-          <svg viewBox="0 0 20 20" fill="none" className="w-3.5 h-3.5 text-zinc-600">
+          <svg viewBox="0 0 20 20" fill="none" className="w-3.5 h-3.5 text-zinc-400">
             <path d="M17.5 11.5A7.5 7.5 0 1 1 8.5 2.5a5.5 5.5 0 0 0 9 9z"
               stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
           </svg>

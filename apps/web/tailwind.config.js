@@ -16,23 +16,23 @@ module.exports = {
         },
         // Warm brass — restrained CTA accent (not electric amber)
         amber: {
-          DEFAULT: '#b07828',   // warm brass
+          DEFAULT: '#D29A4C',   // warm brass
           light:   '#c88e38',   // muted gold
           dark:    '#9a6518',   // deep brass
           bg:      'rgba(176,120,40,0.10)',
         },
         // Domain and status palette — all desaturated/institutional
         noc: {
-          green:      '#3a7858',   // restrained emerald (identity/Intune)
+          green:      '#5FB08A',   // restrained emerald (identity/Intune)
           'green-bg': 'rgba(58,120,88,0.10)',
           'green-dim':'#1e4030',
           yellow:     '#b09020',   // muted yellow-gold
           'yellow-bg':'rgba(176,144,32,0.10)',
-          red:        '#c04040',   // muted operational red
+          red:        '#E26D6D',   // muted operational red
           'red-bg':   'rgba(192,64,64,0.10)',
-          blue:       '#4878b0',   // graphite steel blue (networks/cloud)
+          blue:       '#7FA6D6',   // graphite steel blue (networks/cloud)
           'blue-bg':  'rgba(72,120,176,0.10)',
-          cyan:       '#3d88a5',   // muted steel cyan (CCTV/video)
+          cyan:       '#6FB3CC',   // muted steel cyan (CCTV/video)
           gray:       '#6b7280',
           'gray-mid': '#9ca3af',
           white:      '#f4f4f5',

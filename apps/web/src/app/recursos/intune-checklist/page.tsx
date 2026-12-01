@@ -46,7 +46,7 @@ const faqJsonLd = {
 
 const CONTENT = {
   slug: 'intune-checklist',
-  hex: '#3a7858',
+  hex: '#5FB08A',
   title: 'Lista de verificación: Implementación de Microsoft Intune',
   description:
     'Checklist técnico de 30+ puntos para implementar Intune de forma correcta y completa, desde la configuración inicial hasta Autopilot y Acceso Condicional.',
@@ -140,7 +140,7 @@ export default function IntuneChecklistPage() {
         {/* Breadcrumb */}
         <Link
           href="/recursos"
-          className="inline-flex items-center gap-2 text-zinc-600 text-xs font-mono hover:text-zinc-400 transition-colors mb-10"
+          className="inline-flex items-center gap-2 text-zinc-400 text-xs font-mono hover:text-zinc-400 transition-colors mb-10"
         >
           <svg viewBox="0 0 16 16" fill="currentColor" className="w-3 h-3">
             <path d="M3.828 7H14a1 1 0 110 2H3.828l2.829 2.828a1 1 0 11-1.414 1.414L1 9l-.707-.707L1 7.586 5.243 3.343A1 1 0 016.657 4.757L3.828 7z" />
@@ -151,7 +151,7 @@ export default function IntuneChecklistPage() {
         {/* Header */}
         <div className="mb-12">
           <div className="flex items-center gap-3 mb-4">
-            <span className="badge text-xs font-mono" style={{ color: '#5FB08A', backgroundColor: '#3a785818' }}>
+            <span className="badge text-xs font-mono" style={{ color: '#5FB08A', backgroundColor: '#5FB08A18' }}>
               IDENTIDAD & ACCESO
             </span>
             <span className="text-zinc-400 text-xs font-mono">10 min · 30+ puntos</span>

@@ -405,7 +405,7 @@ export default function ContactForm() {
                 <div className="text-noc-white font-semibold text-sm group-hover:text-white transition-colors">WhatsApp técnico</div>
                 <div className="text-zinc-500 text-xs">Cuéntanos el escenario</div>
               </div>
-              <svg viewBox="0 0 16 16" fill="currentColor" className="w-4 h-4 text-zinc-600 ml-auto">
+              <svg viewBox="0 0 16 16" fill="currentColor" className="w-4 h-4 text-zinc-400 ml-auto">
                 <path d="M6.22 3.22a.75.75 0 011.06 0l4.25 4.25a.75.75 0 010 1.06l-4.25 4.25a.75.75 0 01-1.06-1.06L9.94 8 6.22 4.28a.75.75 0 010-1.06z"/>
               </svg>
             </div>
@@ -428,7 +428,7 @@ export default function ContactForm() {
               <div className="text-noc-white font-semibold text-sm group-hover:text-white transition-colors">Correo directo</div>
               <div className="text-zinc-500 text-xs">{address}</div>
             </div>
-            <svg viewBox="0 0 16 16" fill="currentColor" className="w-4 h-4 text-zinc-600 ml-auto">
+            <svg viewBox="0 0 16 16" fill="currentColor" className="w-4 h-4 text-zinc-400 ml-auto">
               <path d="M6.22 3.22a.75.75 0 011.06 0l4.25 4.25a.75.75 0 010 1.06l-4.25 4.25a.75.75 0 01-1.06-1.06L9.94 8 6.22 4.28a.75.75 0 010-1.06z"/>
             </svg>
           </div>
@@ -437,7 +437,7 @@ export default function ContactForm() {
 
         {/* Diagnóstico CTA */}
         <div className="contact-route contact-route--diagnostic">
-          <div className="text-xs font-mono text-zinc-600 mb-3">EVALUACIÓN TÉCNICA</div>
+          <div className="text-xs font-mono text-zinc-400 mb-3">EVALUACIÓN TÉCNICA</div>
           <h3 className="text-noc-white font-bold text-sm mb-2">¿Necesitas una auditoría completa?</h3>
           <p className="text-zinc-500 text-xs leading-relaxed mb-4">
             El diagnóstico técnico es más profundo que un mensaje. Evaluamos redes, identidades y dispositivos en detalle.

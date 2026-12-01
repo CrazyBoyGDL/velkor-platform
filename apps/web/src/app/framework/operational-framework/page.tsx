@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 const STAGES = [
   {
     n: '01',
-    color: '#b07828',
+    color: '#D29A4C',
     bg: 'rgba(176,120,40,0.07)',
     border: 'rgba(176,120,40,0.22)',
     title: 'Discovery',
@@ -54,7 +54,7 @@ const STAGES = [
   },
   {
     n: '02',
-    color: '#4878b0',
+    color: '#7FA6D6',
     bg: 'rgba(72,120,176,0.07)',
     border: 'rgba(72,120,176,0.22)',
     title: 'Assessment',
@@ -126,7 +126,7 @@ const STAGES = [
   },
   {
     n: '04',
-    color: '#3d88a5',
+    color: '#6FB3CC',
     bg: 'rgba(61,136,165,0.07)',
     border: 'rgba(61,136,165,0.22)',
     title: 'Arquitectura',
@@ -162,7 +162,7 @@ const STAGES = [
   },
   {
     n: '05',
-    color: '#3a7858',
+    color: '#5FB08A',
     bg: 'rgba(58,120,88,0.07)',
     border: 'rgba(58,120,88,0.22)',
     title: 'Implementación',
@@ -198,7 +198,7 @@ const STAGES = [
   },
   {
     n: '06',
-    color: '#b07828',
+    color: '#D29A4C',
     bg: 'rgba(176,120,40,0.07)',
     border: 'rgba(176,120,40,0.22)',
     title: 'Gobernanza',
@@ -234,7 +234,7 @@ const STAGES = [
   },
   {
     n: '07',
-    color: '#4878b0',
+    color: '#7FA6D6',
     bg: 'rgba(72,120,176,0.07)',
     border: 'rgba(72,120,176,0.22)',
     title: 'Validación',
@@ -270,7 +270,7 @@ const STAGES = [
   },
   {
     n: '08',
-    color: '#3d88a5',
+    color: '#6FB3CC',
     bg: 'rgba(61,136,165,0.07)',
     border: 'rgba(61,136,165,0.22)',
     title: 'Entrega y mejora continua',
@@ -312,17 +312,17 @@ const PRINCIPLES = [
   {
     title: 'Decisiones documentadas, no solo resultados',
     desc: 'Cada elección técnica tiene justificación escrita y alternativas consideradas. El cliente entiende por qué, no solo qué.',
-    color: '#b07828',
+    color: '#D29A4C',
   },
   {
     title: 'Continuidad protegida durante el cambio',
     desc: 'Ningún cambio no planificado en producción. Rollback disponible para cada modificación crítica. Las interrupciones se programan.',
-    color: '#4878b0',
+    color: '#7FA6D6',
   },
   {
     title: 'Gobernanza desde el diseño, no como afterthought',
     desc: 'Los procesos de onboarding, revisión de acceso y propiedad operacional se diseñan con la arquitectura — no se añaden al final.',
-    color: '#3a7858',
+    color: '#5FB08A',
   },
   {
     title: 'Transferencia real de propiedad operacional',
@@ -364,7 +364,7 @@ export default function OperationalFrameworkPage() {
         <div className="mb-4">
           <Link
             href="/framework"
-            className="inline-flex items-center gap-2 text-zinc-600 text-xs font-mono hover:text-zinc-400 transition-colors"
+            className="inline-flex items-center gap-2 text-zinc-400 text-xs font-mono hover:text-zinc-400 transition-colors"
           >
             <svg viewBox="0 0 16 16" fill="currentColor" className="w-3 h-3">
               <path d="M3.828 7H14a1 1 0 110 2H3.828l2.829 2.828a1 1 0 11-1.414 1.414L1 9l-.707-.707L1 7.586 5.243 3.343A1 1 0 016.657 4.757L3.828 7z" />
@@ -440,7 +440,7 @@ export default function OperationalFrameworkPage() {
                       </div>
                       <div>
                         <h2 className="text-noc-white font-semibold text-xl leading-tight">{stage.title}</h2>
-                        <p className="text-zinc-600 text-xs font-mono mt-0.5">{stage.subtitle}</p>
+                        <p className="text-zinc-400 text-xs font-mono mt-0.5">{stage.subtitle}</p>
                       </div>
                     </div>
                     <span
@@ -469,7 +469,7 @@ export default function OperationalFrameworkPage() {
                           >
                             {act.label}
                           </div>
-                          <p className="text-zinc-600 text-xs leading-relaxed">{act.detail}</p>
+                          <p className="text-zinc-400 text-xs leading-relaxed">{act.detail}</p>
                         </div>
                       ))}
                     </div>

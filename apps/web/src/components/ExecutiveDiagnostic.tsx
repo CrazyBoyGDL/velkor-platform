@@ -7,25 +7,25 @@ import { AnimeGridReveal } from '@/components/AnimeMotion'
 // Four diagnostic questions — the ones a senior engineer asks on a first visit
 const QUESTIONS = [
   {
-    color:    '#4878b0',
+    color:    '#7FA6D6',
     question: '¿Sabes cuántos endpoints de tu red no tienen un parche activo?',
     context:  'Si la respuesta depende de revisar varias hojas o preguntar por chat, hay una brecha operativa. El inventario debe servir para decidir, no solo para cumplir.',
     implication: 'Incluimos inventario y priorización en la evaluación inicial.',
   },
   {
-    color:    '#3a7858',
+    color:    '#5FB08A',
     question: '¿Cuánto tiempo tardarías en recuperar operaciones si cifran tus servidores hoy?',
     context:  'La respuesta útil no es "tenemos backup"; es saber qué se restaura primero, quién autoriza, cuánto tarda y cuándo fue la última prueba.',
     implication: 'Evaluamos el plan de recuperación como parte del diagnóstico.',
   },
   {
-    color:    '#3a7858',
+    color:    '#5FB08A',
     question: '¿Qué pasa si un empleado deja la empresa hoy y no desactivas su cuenta?',
     context:  'Offboarding manual significa depender de que nadie olvide un paso. Identidad, correo, grupos y dispositivos deben salir del mismo flujo.',
     implication: 'Revisamos ciclo de vida de identidades y permisos.',
   },
   {
-    color:    '#3d88a5',
+    color:    '#6FB3CC',
     question: '¿Tienes visibilidad completa de quién accede físicamente a tus instalaciones críticas?',
     context:  'Cuartos de red, bodegas y accesos laterales suelen quedar fuera del mapa. La cobertura sirve cuando ayuda a reconstruir un evento sin adivinar.',
     implication: 'Incluimos evaluación de cobertura física en el mismo diagnóstico.',
@@ -48,9 +48,9 @@ export default function ExecutiveDiagnostic() {
           <m.h2 {...appear(0)}
             className="section-heading">
             Cuatro preguntas que<br />{' '}
-            <span className="text-zinc-600">todo responsable de IT debe poder responder.</span>
+            <span className="text-zinc-400">todo responsable de IT debe poder responder.</span>
           </m.h2>
-          <m.p {...appear(0.010)} className="text-zinc-600 text-sm leading-relaxed max-w-sm self-end">
+          <m.p {...appear(0.010)} className="text-zinc-400 text-sm leading-relaxed max-w-sm self-end">
             Si alguna te obliga a buscar datos en tres sistemas, hay oportunidad de ordenar antes de que se vuelva urgencia.
           </m.p>
         </div>
@@ -72,7 +72,7 @@ export default function ExecutiveDiagnostic() {
               <p className="text-zinc-500 text-[13px] leading-relaxed">{q.context}</p>
 
               <div className="md:pl-5" style={{ borderLeft: `1px solid ${q.color}33` }}>
-                <div className="text-xs font-mono text-zinc-600 mb-2">siguiente dato</div>
+                <div className="text-xs font-mono text-zinc-400 mb-2">siguiente dato</div>
                 <p className="text-xs font-mono leading-relaxed" style={{ color: 'rgba(100,116,139,0.55)' }}>
                   {q.implication}
                 </p>
@@ -86,7 +86,7 @@ export default function ExecutiveDiagnostic() {
           <Link href="/assessments" className="btn-amber">
             Solicitar evaluación técnica →
           </Link>
-          <p className="text-zinc-600 text-sm">Informe en 24 h · Sin contrato · Sin costo</p>
+          <p className="text-zinc-400 text-sm">Informe en 24 h · Sin contrato · Sin costo</p>
         </m.div>
 
       </div>

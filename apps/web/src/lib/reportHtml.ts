@@ -14,10 +14,10 @@ export interface ReportData {
 }
 
 function severityColor(s: string): string {
-  if (s === 'critical') return '#c04040'
-  if (s === 'high')     return '#b07828'
+  if (s === 'critical') return '#E26D6D'
+  if (s === 'high')     return '#D29A4C'
   if (s === 'medium')   return '#5a7a4a'
-  return '#4878b0'
+  return '#7FA6D6'
 }
 
 function severityLabel(s: string): string {
@@ -44,12 +44,12 @@ export function generateReportHtml(data: ReportData): string {
   })
 
   const EXPOSURE_COLOR: Record<string, string> = {
-    critical: '#c04040',
-    high:     '#b07828',
-    medium:   '#7a7050',
-    managed:  '#4878b0',
+    critical: '#E26D6D',
+    high:     '#D29A4C',
+    medium:   '#B3A57A',
+    managed:  '#7FA6D6',
   }
-  const expColor = EXPOSURE_COLOR[s.exposureLevel] || '#4878b0'
+  const expColor = EXPOSURE_COLOR[s.exposureLevel] || '#7FA6D6'
 
   const flagsHtml = s.flags.slice(0, 8).map(f => `
     <div style="margin-bottom:16px;padding:14px 16px;border-left:3px solid ${severityColor(f.severity)};background:rgba(255,255,255,0.02);border-radius:0 6px 6px 0;">
@@ -63,13 +63,13 @@ export function generateReportHtml(data: ReportData): string {
 
   const prioritiesHtml = s.immediatePriorities.slice(0, 5).map((p, i) => `
     <div style="display:flex;align-items:flex-start;gap:12px;margin-bottom:10px;">
-      <span style="font-family:monospace;font-size:10px;font-weight:700;color:#4878b0;min-width:20px;padding-top:1px;">${String(i + 1).padStart(2, '0')}</span>
+      <span style="font-family:monospace;font-size:10px;font-weight:700;color:#7FA6D6;min-width:20px;padding-top:1px;">${String(i + 1).padStart(2, '0')}</span>
       <p style="font-size:13px;color:#b0b0c8;margin:0;">${p}</p>
     </div>`).join('')
 
   const quickWinsHtml = s.quickWins.map(w => `
     <div style="display:flex;align-items:flex-start;gap:10px;margin-bottom:8px;">
-      <span style="color:#3a7858;font-size:12px;margin-top:2px;">✓</span>
+      <span style="color:#5FB08A;font-size:12px;margin-top:2px;">✓</span>
       <p style="font-size:12px;color:#909090;margin:0;font-family:monospace;">${w}</p>
     </div>`).join('')
 
@@ -260,9 +260,9 @@ export function generateReportHtml(data: ReportData): string {
         </div>
 
         <div style="padding-top:8px;">
-          ${scoreSection('Infraestructura', s.infrastructure, '#4878b0')}
-          ${scoreSection('Identidad & Gobierno', s.identity, '#3a7858')}
-          ${scoreSection('Operaciones', s.operations, '#3d88a5')}
+          ${scoreSection('Infraestructura', s.infrastructure, '#7FA6D6')}
+          ${scoreSection('Identidad & Gobierno', s.identity, '#5FB08A')}
+          ${scoreSection('Operaciones', s.operations, '#6FB3CC')}
         </div>
       </div>
     </div>

@@ -199,7 +199,7 @@ export default function RecursoGate({
               {status === 'loading' ? 'Verificando...' : ctaLabel}
             </button>
 
-            <p className="text-zinc-700 text-xs text-center font-mono">
+            <p className="text-zinc-400 text-xs text-center font-mono">
               Sin spam. Puedes darte de baja en cualquier momento.
             </p>
           </form>

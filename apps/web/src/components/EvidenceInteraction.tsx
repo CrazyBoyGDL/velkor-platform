@@ -24,7 +24,7 @@ export function EvidenceRequestLink({
   return (
     <Link
       href={href}
-      className="text-xs font-mono text-zinc-600 hover:text-zinc-400 transition-colors"
+      className="text-xs font-mono text-zinc-400 hover:text-zinc-400 transition-colors"
       onClick={() => trackEvidenceClick(title, category, status)}
     >
       {children}

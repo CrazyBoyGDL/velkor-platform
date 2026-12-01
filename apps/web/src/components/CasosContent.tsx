@@ -133,11 +133,11 @@ function ContextStrip({ c }: { c: CaseStudy }) {
         { k: 'Plataforma',     v: c.envPlatform },
       ].map(({ k, v }) => v ? (
         <div key={k} className="flex items-center gap-1.5">
-          <span className="text-xs font-mono text-zinc-700 uppercase tracking-widest">{k}</span>
+          <span className="text-xs font-mono text-zinc-400 uppercase tracking-widest">{k}</span>
           <span className="text-xs font-mono text-zinc-400">{v}</span>
         </div>
       ) : null)}
-      <div className="ml-auto text-xs font-mono text-zinc-700">{c.durationWeeks} semanas</div>
+      <div className="ml-auto text-xs font-mono text-zinc-400">{c.durationWeeks} semanas</div>
     </div>
   )
 }
@@ -222,8 +222,8 @@ function ArchDecisions({ decisions }: { decisions: ArchDecision[]; hex?: string 
             </span>
             <div>
               <span className="text-[12px] text-zinc-300 font-medium">{d.decision}</span>
-              <span className="text-zinc-700 mx-2 font-mono">──</span>
-              <span className="text-xs text-zinc-600 font-mono">{d.rationale}</span>
+              <span className="text-zinc-400 mx-2 font-mono">──</span>
+              <span className="text-xs text-zinc-400 font-mono">{d.rationale}</span>
             </div>
           </div>
         ))}
@@ -252,12 +252,12 @@ function Timeline({ phases, hex }: { phases: CasePhase[]; hex: string }) {
               </div>
               <div className="text-xs text-zinc-400 leading-snug">{label}</div>
               {milestone && (
-                <div className="text-xs font-mono text-zinc-700 mt-0.5 leading-snug">{milestone}</div>
+                <div className="text-xs font-mono text-zinc-400 mt-0.5 leading-snug">{milestone}</div>
               )}
             </div>
             {/* Connector */}
             {i < phases.length - 1 && (
-              <div className="flex-shrink-0 mt-3 mr-3 text-zinc-800 font-mono text-xs">→</div>
+              <div className="flex-shrink-0 mt-3 mr-3 text-zinc-400 font-mono text-xs">→</div>
             )}
           </div>
         ))}
@@ -307,7 +307,7 @@ function GovernanceMatrix({ rows }: { rows?: GovernanceMatrixRow[] }) {
         {rows.slice(0, 4).map(row => (
           <div key={`${row.system}-${row.owner}`} className="rounded p-2" style={{ background: 'rgba(255,255,255,0.018)', border: '1px solid rgba(255,255,255,0.045)' }}>
             <div className="text-xs text-zinc-400 font-medium">{row.system}</div>
-            <div className="text-xs font-mono text-zinc-700 mt-0.5">{row.owner} · {row.operations} · {row.reviewCycle}</div>
+            <div className="text-xs font-mono text-zinc-400 mt-0.5">{row.owner} · {row.operations} · {row.reviewCycle}</div>
           </div>
         ))}
       </div>
@@ -323,10 +323,10 @@ function DependencyMap({ items }: { items?: DependencyItem[] }) {
       <div className="space-y-2">
         {items.slice(0, 4).map(item => (
           <div key={`${item.from}-${item.to}`} className="text-xs font-mono text-zinc-500 leading-snug">
-            <span className="text-zinc-700">{item.from}</span>
+            <span className="text-zinc-400">{item.from}</span>
             <span className="text-[#7FA6D6] mx-1">{item.type}</span>
-            <span className="text-zinc-600">{item.to}</span>
-            {item.note && <span className="text-zinc-700"> · {item.note}</span>}
+            <span className="text-zinc-400">{item.to}</span>
+            {item.note && <span className="text-zinc-400"> · {item.note}</span>}
           </div>
         ))}
       </div>
@@ -367,12 +367,12 @@ function OperationalReview({ c }: { c: CaseStudy }) {
         )}
         <GovernanceMatrix rows={c.governanceMatrix} />
         <DependencyMap items={c.dependencyMap} />
-        <OperationalList title="Dependencias" items={c.deploymentDependencies} accent="#4878b0" />
-        <OperationalList title="Tradeoffs" items={c.operationalTradeoffs} accent="#b07828" />
-        <OperationalList title="Rollback" items={c.rollbackConsiderations} accent="#c04040" />
-        <OperationalList title="Restricciones" items={c.implementationConstraints} accent="#b07828" />
-        <OperationalList title="Lecciones aprendidas" items={c.lessonsLearned} accent="#3a7858" />
-        <OperationalList title="Riesgo residual" items={c.riskResidual} accent="#7a7050" />
+        <OperationalList title="Dependencias" items={c.deploymentDependencies} accent="#7FA6D6" />
+        <OperationalList title="Tradeoffs" items={c.operationalTradeoffs} accent="#D29A4C" />
+        <OperationalList title="Rollback" items={c.rollbackConsiderations} accent="#E26D6D" />
+        <OperationalList title="Restricciones" items={c.implementationConstraints} accent="#D29A4C" />
+        <OperationalList title="Lecciones aprendidas" items={c.lessonsLearned} accent="#5FB08A" />
+        <OperationalList title="Riesgo residual" items={c.riskResidual} accent="#B3A57A" />
         {(c.governanceNotes || c.postmortemNote) && (
           <div>
             <SectionLabel>Nota de handoff</SectionLabel>
@@ -407,7 +407,7 @@ function DeliverablesOutcomes({ c }: { c: CaseStudy }) {
           <div className="space-y-2">
             {c.deliverables.map((d, i) => (
               <div key={i} className="flex items-start gap-2">
-                <span className="text-xs font-mono text-zinc-700 flex-shrink-0 mt-0.5">→</span>
+                <span className="text-xs font-mono text-zinc-400 flex-shrink-0 mt-0.5">→</span>
                 <span className="text-xs font-mono text-zinc-500 leading-snug">{d}</span>
               </div>
             ))}
@@ -426,7 +426,7 @@ function DeliverablesOutcomes({ c }: { c: CaseStudy }) {
                   <span className="text-[12px] font-semibold text-zinc-300">{metric}</span>
                 </div>
                 {detail && (
-                  <div className="text-xs font-mono text-zinc-600 ml-4 mt-0.5">{detail}</div>
+                  <div className="text-xs font-mono text-zinc-400 ml-4 mt-0.5">{detail}</div>
                 )}
               </div>
             ))}
@@ -478,9 +478,9 @@ function CaseCard({ c, i }: { c: CaseStudy; i: number }) {
         </div>
         <div className="flex items-center gap-4 flex-wrap justify-end">
           {metadata.slice(0, 3).map(item => (
-            <span key={item} className="text-xs font-mono text-zinc-700">{item}</span>
+            <span key={item} className="text-xs font-mono text-zinc-400">{item}</span>
           ))}
-          <span className="text-xs font-mono text-zinc-700">{c.year}</span>
+          <span className="text-xs font-mono text-zinc-400">{c.year}</span>
         </div>
       </div>
 
@@ -512,7 +512,7 @@ function CaseCard({ c, i }: { c: CaseStudy; i: number }) {
         {tags.map(t => (
           <span
             key={t}
-            className="text-xs font-mono text-zinc-700 px-2 py-0.5 rounded"
+            className="text-xs font-mono text-zinc-400 px-2 py-0.5 rounded"
             style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.05)' }}
           >
             {t}

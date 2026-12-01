@@ -394,7 +394,7 @@ export function generateOperationalEmail(data: OperationalEmailData): string {
               <p style="margin:0 0 14px;font-family:Arial,sans-serif;font-size:13px;color:#404050;line-height:1.6;">
                 Damos seguimiento a ${data.company} con una recomendación concreta y operativa, no una automatización comercial genérica.
               </p>
-              ${data.primaryFinding ? `<p style="margin:0 0 14px;font-family:Courier New,monospace;font-size:12px;color:#505070;line-height:1.6;border-left:3px solid #b07828;padding-left:12px;">${data.primaryFinding}</p>` : ''}
+              ${data.primaryFinding ? `<p style="margin:0 0 14px;font-family:Courier New,monospace;font-size:12px;color:#505070;line-height:1.6;border-left:3px solid #D29A4C;padding-left:12px;">${data.primaryFinding}</p>` : ''}
               ${evidence}
               ${artifact}
               <p style="margin:0;font-family:Arial,sans-serif;font-size:13px;color:#404050;line-height:1.6;">

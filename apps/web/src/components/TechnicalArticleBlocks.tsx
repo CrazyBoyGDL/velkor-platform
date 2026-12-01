@@ -2,11 +2,11 @@ import Link from 'next/link'
 import type { TechnicalArticleBlock } from '@/lib/contentEngine'
 
 const BLOCK_STYLE: Record<TechnicalArticleBlock['type'], { label: string; color: string }> = {
-  'architecture-callout':     { label: 'ARQUITECTURA', color: '#4878b0' },
-  'operational-warning':      { label: 'RIESGO OPERACIONAL', color: '#b07828' },
-  'governance-insight':       { label: 'GOBERNANZA', color: '#3a7858' },
-  'evidence-reference':       { label: 'EVIDENCIA', color: '#3d88a5' },
-  'rollout-consideration':    { label: 'ROLLOUT', color: '#7a7050' },
+  'architecture-callout':     { label: 'ARQUITECTURA', color: '#7FA6D6' },
+  'operational-warning':      { label: 'RIESGO OPERACIONAL', color: '#D29A4C' },
+  'governance-insight':       { label: 'GOBERNANZA', color: '#5FB08A' },
+  'evidence-reference':       { label: 'EVIDENCIA', color: '#6FB3CC' },
+  'rollout-consideration':    { label: 'ROLLOUT', color: '#B3A57A' },
 }
 
 function blockHref(block: TechnicalArticleBlock): string | null {
@@ -46,8 +46,8 @@ export default function TechnicalArticleBlocks({ blocks }: { blocks: TechnicalAr
               <span className="text-xs font-mono uppercase tracking-[0.16em]" style={{ color: style.color }}>
                 {style.label}
               </span>
-              {block.owner && <span className="text-xs font-mono text-zinc-700">Owner: {block.owner}</span>}
-              {block.severity && <span className="text-xs font-mono text-zinc-700">Severidad: {block.severity}</span>}
+              {block.owner && <span className="text-xs font-mono text-zinc-400">Owner: {block.owner}</span>}
+              {block.severity && <span className="text-xs font-mono text-zinc-400">Severidad: {block.severity}</span>}
             </div>
 
             <h2 className="text-zinc-200 font-bold text-base leading-snug mb-2">{block.title}</h2>

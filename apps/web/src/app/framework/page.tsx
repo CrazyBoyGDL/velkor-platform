@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { ScanSearch, Compass, Wrench, ShieldCheck, FileCheck2 } from 'lucide-react'
 
 export const metadata: Metadata = {
   title: 'Metodología Velkor | Proceso Operacional',
@@ -12,26 +13,31 @@ const PROCESS = [
   {
     n: '01',
     title: 'Diagnóstico',
+    Icon: ScanSearch,
     checkpoint: 'Riesgo, dependencias y restricciones reales.',
   },
   {
     n: '02',
     title: 'Diseño',
+    Icon: Compass,
     checkpoint: 'Arquitectura, alcance, exclusiones y rollback.',
   },
   {
     n: '03',
     title: 'Implementación',
+    Icon: Wrench,
     checkpoint: 'Cambios por ventana, evidencia por fase.',
   },
   {
     n: '04',
     title: 'Validación',
+    Icon: ShieldCheck,
     checkpoint: 'Pruebas, aceptación técnica y pendientes.',
   },
   {
     n: '05',
     title: 'Entrega',
+    Icon: FileCheck2,
     checkpoint: 'Documentación y responsables para operar.',
   },
 ]
@@ -74,9 +80,12 @@ export default function FrameworkPage() {
         </header>
 
         <section className="framework-process-map depth-1">
-          {PROCESS.map(({ n, title, checkpoint }) => (
+          {PROCESS.map(({ n, title, checkpoint, Icon }) => (
             <div key={n} className="framework-process-node">
-              <span>{n}</span>
+              <div className="framework-process-node__head">
+                <span className="framework-process-node__icon" aria-hidden="true"><Icon size={20} strokeWidth={1.75} /></span>
+                <span>{n}</span>
+              </div>
               <h2>{title}</h2>
               <p>{checkpoint}</p>
             </div>

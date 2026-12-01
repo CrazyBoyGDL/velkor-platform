@@ -1,3 +1,4 @@
+import { fallbackCover } from '@/lib/fallbackCovers'
 import Image from 'next/image'
 import Link from 'next/link'
 import {
@@ -54,7 +55,7 @@ function ReferenceLink({ refItem }: { refItem: AuthorityReference }) {
   )
 
   if (!href) {
-    return <span className="text-zinc-600 text-xs font-mono flex items-center gap-1">{label}</span>
+    return <span className="text-zinc-400 text-xs font-mono flex items-center gap-1">{label}</span>
   }
 
   if (href.startsWith('/')) {
@@ -72,6 +73,26 @@ function ReferenceLink({ refItem }: { refItem: AuthorityReference }) {
   )
 }
 
+// Índice del artículo: ids estables en los <h2> del HTML del CMS.
+function slugifyHeading(text: string): string {
+  return text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/<[^>]+>/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60)
+}
+
+function withHeadingIds(html: string): { html: string; toc: Array<{ id: string; text: string }> } {
+  const toc: Array<{ id: string; text: string }> = []
+  const seen = new Set<string>()
+  const out = html.replace(/<h2(\s[^>]*)?>([\s\S]*?)<\/h2>/g, (match, attrs = '', inner: string) => {
+    if (/\sid=/.test(attrs)) return match
+    const text = inner.replace(/<[^>]+>/g, '').trim()
+    let id = slugifyHeading(text) || `seccion-${toc.length + 1}`
+    while (seen.has(id)) id = `${id}-2`
+    seen.add(id)
+    toc.push({ id, text })
+    return `<h2${attrs} id="${id}">${inner}</h2>`
+  })
+  return { html: out, toc }
+}
+
 export default function BlogArticleView({
   slug,
   post,
@@ -84,8 +105,8 @@ export default function BlogArticleView({
   isPreview?: boolean
 }) {
   const date = formatDate(post.publishedAt)
-  const hex = post.hex || '#b07828'
-  const cover = mediaAsset(post.coverImage, post.coverAlt || post.title)
+  const hex = post.hex || '#D29A4C'
+  const cover = mediaAsset(post.coverImage, post.coverAlt || post.title) ?? fallbackCover(post.category, post.slug, post.title)
   const gallery = mediaGallery(post.gallery, post.title)
   const operationalTags = asStringArray(post.operationalTags)
   const relatedEvidence = asAuthorityReferences(post.relatedEvidence, 'evidence')
@@ -95,7 +116,7 @@ export default function BlogArticleView({
   const downloadableArtifacts = asDownloadableArtifacts(post.downloadableArtifact, post.downloadableArtifacts)
   const articleBlocks = asTechnicalArticleBlocks(post.articleBlocks)
   const architectureRef = architectureReferenceHref(post.architectureDiagram)
-  const safeContentHtml = post.content ? sanitizeCmsHtml(post.content) : ''
+  const { html: safeContentHtml, toc } = withHeadingIds(post.content ? sanitizeCmsHtml(post.content) : '')
   const metadataItems = [
     post.technicalCategory ? TECHNICAL_CATEGORY_LABEL[post.technicalCategory] ?? post.technicalCategory : null,
     post.technicalLevel ? TECHNICAL_LEVEL_LABEL[post.technicalLevel] ?? post.technicalLevel : null,
@@ -120,7 +141,7 @@ export default function BlogArticleView({
           technicalLevel={post.technicalLevel}
         />
       )}
-      <article className="enterprise-article-shell max-w-5xl mx-auto">
+      <article className="enterprise-article-shell page-container">
         {isPreview && (
           <div className="blog-preview-ribbon" role="status">
             <span>Vista previa editorial</span>
@@ -132,7 +153,7 @@ export default function BlogArticleView({
 
         <Link
           href="/blog"
-          className="inline-flex items-center gap-2 text-zinc-600 text-xs font-mono hover:text-zinc-400 transition-colors mb-10"
+          className="inline-flex items-center gap-2 text-zinc-400 text-xs font-mono hover:text-zinc-400 transition-colors mb-10"
         >
           <svg viewBox="0 0 16 16" fill="currentColor" className="w-3 h-3">
             <path d="M3.828 7H14a1 1 0 110 2H3.828l2.829 2.828a1 1 0 11-1.414 1.414L1 9l-.707-.707L1 7.586 5.243 3.343A1 1 0 016.657 4.757L3.828 7z" />
@@ -149,7 +170,7 @@ export default function BlogArticleView({
               {post.category}
             </span>
             {post.readTime && (
-              <span className="text-zinc-700 text-xs font-mono">{post.readTime} de lectura</span>
+              <span className="text-zinc-400 text-xs font-mono">{post.readTime} de lectura</span>
             )}
           </div>
 
@@ -164,12 +185,12 @@ export default function BlogArticleView({
           )}
 
           {post.industryContext && (
-            <p className="text-zinc-600 text-xs font-mono leading-relaxed mb-5">
+            <p className="text-zinc-400 text-xs font-mono leading-relaxed mb-5">
               Contexto de industria: {post.industryContext}
             </p>
           )}
 
-          <div className="text-zinc-700 text-xs font-mono">{date}</div>
+          <div className="text-zinc-400 text-xs font-mono">{date}</div>
 
           {(post.authorName || post.reviewedBy) && (
             <div className="article-trust-rail">
@@ -191,12 +212,12 @@ export default function BlogArticleView({
           {(metadataItems.length > 0 || operationalTags.length > 0) && (
             <div className="mt-5 flex flex-wrap gap-2">
               {metadataItems.map(item => (
-                <span key={item} className="text-xs font-mono text-zinc-600 px-2 py-0.5 rounded" style={{ background: 'rgba(255,255,255,0.025)', border: '1px solid rgba(255,255,255,0.05)' }}>
+                <span key={item} className="text-xs font-mono text-zinc-400 px-2 py-0.5 rounded" style={{ background: 'rgba(255,255,255,0.025)', border: '1px solid rgba(255,255,255,0.05)' }}>
                   {item}
                 </span>
               ))}
               {operationalTags.slice(0, 6).map(tag => (
-                <span key={tag} className="text-xs font-mono text-zinc-700 px-2 py-0.5 rounded" style={{ background: 'rgba(255,255,255,0.018)', border: '1px solid rgba(255,255,255,0.045)' }}>
+                <span key={tag} className="text-xs font-mono text-zinc-400 px-2 py-0.5 rounded" style={{ background: 'rgba(255,255,255,0.018)', border: '1px solid rgba(255,255,255,0.045)' }}>
                   {tag}
                 </span>
               ))}
@@ -220,14 +241,26 @@ export default function BlogArticleView({
           </figure>
         )}
 
-        {safeContentHtml ? (
-          <div
-            className="blog-body"
-            dangerouslySetInnerHTML={{ __html: safeContentHtml }}
-          />
-        ) : (
-          <p className="text-zinc-600 text-sm italic">Contenido completo próximamente.</p>
-        )}
+        <div className="article-layout">
+          {toc.length >= 3 && (
+            <nav className="article-toc" aria-label="Contenido del artículo">
+              <p className="article-toc__title">En este artículo</p>
+              <ol>
+                {toc.map(item => (
+                  <li key={item.id}><a href={`#${item.id}`}>{item.text}</a></li>
+                ))}
+              </ol>
+            </nav>
+          )}
+          {safeContentHtml ? (
+            <div
+              className="blog-body"
+              dangerouslySetInnerHTML={{ __html: safeContentHtml }}
+            />
+          ) : (
+            <p className="text-zinc-400 text-sm italic">Contenido completo próximamente.</p>
+          )}
+        </div>
 
         <TechnicalArticleBlocks blocks={articleBlocks} />
 
@@ -253,11 +286,11 @@ export default function BlogArticleView({
 
         {(downloadableArtifacts.length > 0 || post.governanceNotes) && (
           <div className="my-10 p-5 rounded-xl" style={{ background: 'rgba(58,120,88,0.04)', border: '1px solid rgba(58,120,88,0.12)' }}>
-            <div className="text-xs font-mono text-zinc-600 mb-2">ACTIVO OPERACIONAL</div>
+            <div className="text-xs font-mono text-zinc-400 mb-2">ACTIVO OPERACIONAL</div>
             {downloadableArtifacts.map(artifact => (
               <div className="mb-3" key={artifact.title}>
                 <div className="text-zinc-300 text-sm font-semibold">{artifact.title}</div>
-                <p className="text-zinc-600 text-xs font-mono mt-1">
+                <p className="text-zinc-400 text-xs font-mono mt-1">
                   {artifact.gated ? 'Disponible bajo NDA o discovery técnico' : 'Artefacto disponible para descarga'}
                   {artifact.format ? ` · ${artifact.format.toUpperCase()}` : ''}
                 </p>
@@ -273,7 +306,7 @@ export default function BlogArticleView({
           className="my-12 card p-7"
           style={{ borderLeftColor: hex, borderLeftWidth: 3 }}
         >
-          <div className="text-xs font-mono text-zinc-600 mb-2">IMPLEMENTACIÓN DISPONIBLE</div>
+          <div className="text-xs font-mono text-zinc-400 mb-2">IMPLEMENTACIÓN DISPONIBLE</div>
           <h3 className="text-noc-white font-bold text-base mb-2">
             Nuestros ingenieros lo implementan en tu infraestructura
           </h3>
@@ -293,7 +326,7 @@ export default function BlogArticleView({
         </div>
 
         <div className="my-10 p-5 rounded-xl" style={{ background: 'rgba(72,120,176,0.04)', border: '1px solid rgba(72,120,176,0.12)' }}>
-          <div className="text-xs font-mono text-zinc-600 mb-2">REFERENCIAS TÉCNICAS</div>
+          <div className="text-xs font-mono text-zinc-400 mb-2">REFERENCIAS TÉCNICAS</div>
           <div className="flex flex-wrap gap-3">
             {(dynamicReferences.length > 0 ? dynamicReferences : [
               { label: 'Biblioteca de evidencia operacional', href: '/framework/evidence', relation: 'evidence' as const },
@@ -326,7 +359,7 @@ export default function BlogArticleView({
                     {p.title}
                   </h4>
                   {p.readTime && (
-                    <span className="text-zinc-600 text-xs font-mono">{p.readTime} de lectura</span>
+                    <span className="text-zinc-400 text-xs font-mono">{p.readTime} de lectura</span>
                   )}
                 </Link>
               ))}
@@ -337,7 +370,7 @@ export default function BlogArticleView({
         <div className="mt-12 pt-8 border-t border-surface-border flex items-center justify-between gap-4">
           <Link
             href="/blog"
-            className="text-zinc-600 text-xs font-mono hover:text-zinc-400 transition-colors"
+            className="text-zinc-400 text-xs font-mono hover:text-zinc-400 transition-colors"
           >
             ← Más artículos
           </Link>

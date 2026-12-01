@@ -7,8 +7,8 @@ import { systemReveal, useOperationalActivity, useProximitySurface } from '@/lib
 export type EvidenceTone = 'network' | 'identity' | 'video' | 'risk' | 'neutral'
 
 const TONE: Record<EvidenceTone, string> = {
-  network: '#587694',
-  identity: '#3f775c',
+  network: '#8AA6C4',
+  identity: '#5FB08A',
   video: '#638fa9',
   risk: '#a47135',
   neutral: '#748093',
@@ -16,7 +16,7 @@ const TONE: Record<EvidenceTone, string> = {
 
 export function PacketRouteStrip({
   items,
-  accent = '#587694',
+  accent = '#8AA6C4',
 }: {
   items: string[]
   accent?: string
@@ -76,7 +76,7 @@ export function ArchitectureSnapshot({
   caption,
   nodes,
   links,
-  accent = '#587694',
+  accent = '#8AA6C4',
 }: {
   title: string
   caption?: string
@@ -191,7 +191,7 @@ export function ArchitectureSnapshot({
 export function DeploymentDiff({
   before,
   after,
-  accent = '#587694',
+  accent = '#8AA6C4',
 }: {
   before: string[]
   after: string[]
@@ -227,7 +227,7 @@ export function DeploymentDiff({
 export function PolicyOverlay({
   title,
   policies,
-  accent = '#3f775c',
+  accent = '#5FB08A',
 }: {
   title: string
   policies: string[]
@@ -286,7 +286,7 @@ export function InfrastructureStatePanel({
   objective,
   outcome,
   tags,
-  accent = '#587694',
+  accent = '#8AA6C4',
 }: {
   layer: string
   objective: string

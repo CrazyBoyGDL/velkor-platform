@@ -93,10 +93,10 @@ export const TRUST = {
     'Diseño CCTV IP Axis / Hikvision',
   ],
   technologies: [
-    { label: 'Fortinet FortiGate', color: '#4878b0' },
-    { label: 'Microsoft 365',      color: '#3a7858' },
-    { label: 'Axis · Hikvision',   color: '#3d88a5' },
-    { label: 'Entra ID · Intune',  color: '#4878b0' },
+    { label: 'Fortinet FortiGate', color: '#7FA6D6' },
+    { label: 'Microsoft 365',      color: '#5FB08A' },
+    { label: 'Axis · Hikvision',   color: '#6FB3CC' },
+    { label: 'Entra ID · Intune',  color: '#7FA6D6' },
   ],
   serviceRegions: [
     'Monterrey y Área Metropolitana',

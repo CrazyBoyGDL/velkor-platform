@@ -12,7 +12,7 @@ function DocHeader({ tag, title, meta }: { tag: string; title: string; meta: str
   return (
     <div className="flex items-start justify-between mb-1">
       <div>
-        <div className="text-[8.5px] font-semibold font-mono tracking-normal mb-1.5" style={{ color: 'rgba(176,120,40,0.7)' }}>
+        <div className="text-xs font-semibold font-mono tracking-normal mb-1.5" style={{ color: 'rgba(176,120,40,0.7)' }}>
           {tag}
         </div>
         <div className="text-zinc-300 text-xs font-mono">{title}</div>
@@ -27,7 +27,7 @@ function DocHeader({ tag, title, meta }: { tag: string; title: string; meta: str
 function FieldNote({ label, text }: { label: string; text: string }) {
   return (
     <div className="mt-3 pt-3" style={{ borderTop: '1px solid rgba(255,255,255,0.045)' }}>
-      <div className="text-xs font-mono text-zinc-700 mb-1">{label}</div>
+      <div className="text-xs font-mono text-zinc-400 mb-1">{label}</div>
       <p className="text-zinc-500 text-xs leading-relaxed">{text}</p>
     </div>
   )
@@ -54,7 +54,7 @@ function AssessmentCard() {
       <div className="space-y-1.5">
         {rows.map(({ label, value, risk }) => (
           <div key={label} className="flex items-baseline justify-between gap-4">
-            <span className="text-zinc-600 flex-shrink-0">{label}</span>
+            <span className="text-zinc-400 flex-shrink-0">{label}</span>
             <span
               className="text-right"
               style={{ color: risk ? 'rgba(239,68,68,0.72)' : 'rgba(161,161,170,0.75)' }}
@@ -66,11 +66,11 @@ function AssessmentCard() {
       </div>
       <DocLine />
       <div className="flex items-center justify-between">
-        <span className="text-zinc-600">Riesgo general</span>
+        <span className="text-zinc-400">Riesgo general</span>
         <span className="font-semibold tracking-normal" style={{ color: 'rgba(239,68,68,0.75)' }}>ALTO</span>
       </div>
       <div className="flex items-center justify-between mt-1.5">
-        <span className="text-zinc-600">Prioridad acordada</span>
+        <span className="text-zinc-400">Prioridad acordada</span>
         <span style={{ color: 'rgba(161,161,170,0.6)' }}>MFA antes de VPN</span>
       </div>
       <FieldNote
@@ -102,7 +102,7 @@ function TimelineCard() {
         {phases.map(({ week, label, progress, color }) => (
           <div key={week} className="space-y-1">
             <div className="flex items-center justify-between">
-              <span className="text-[8.5px] text-zinc-700">{week}</span>
+              <span className="text-xs text-zinc-400">{week}</span>
               <span className="text-xs text-zinc-500 text-right">{label}</span>
             </div>
             <div className="h-0.5 rounded-full" style={{ background: 'rgba(255,255,255,0.06)' }}>
@@ -117,7 +117,7 @@ function TimelineCard() {
       <DocLine />
       <div className="flex items-center justify-between">
         <span style={{ color: 'rgba(58,120,88,0.65)', fontSize: '9px' }}>Cerrado · 31 días</span>
-        <span className="text-zinc-700 text-[8.5px]">excepción documentada</span>
+        <span className="text-zinc-400 text-xs">excepción documentada</span>
       </div>
       <FieldNote
         label="BLOQUEO REAL"
@@ -148,7 +148,7 @@ function PolicyCard() {
       <div className="space-y-2">
         {policies.map(({ id, text }) => (
           <div key={id} className="flex gap-3">
-            <span className="text-[8.5px] flex-shrink-0" style={{ color: 'rgba(255,255,255,0.2)' }}>
+            <span className="text-xs flex-shrink-0" style={{ color: 'rgba(255,255,255,0.2)' }}>
               {id}
             </span>
             <span className="text-zinc-500">{text}</span>
@@ -157,8 +157,8 @@ function PolicyCard() {
       </div>
       <DocLine />
       <div className="flex items-center justify-between">
-        <span className="text-zinc-600 text-[8.5px]">Revisado: 2025-02-28</span>
-        <span className="text-[8.5px]" style={{ color: 'rgba(58,120,88,0.65)' }}>Activo con excepción</span>
+        <span className="text-zinc-400 text-xs">Revisado: 2025-02-28</span>
+        <span className="text-xs" style={{ color: 'rgba(58,120,88,0.65)' }}>Activo con excepción</span>
       </div>
       <FieldNote
         label="DECISIÓN DE GOBIERNO"
@@ -183,10 +183,10 @@ export default function OperationalArtifacts() {
         <m.h2 {...fadeUp(0.04)}
           className="section-heading mb-3">
           Evidencia que se puede revisar,<br />{' '}
-          <span className="text-zinc-600">con marcas de operación real</span>
+          <span className="text-zinc-400">con marcas de operación real</span>
         </m.h2>
         <m.p {...fadeUp(0.08)}
-          className="text-zinc-600 text-sm mb-10 max-w-lg leading-relaxed">
+          className="text-zinc-400 text-sm mb-10 max-w-lg leading-relaxed">
           Fragmentos anonimizados del tipo de entregables que usamos cuando hay que explicar hallazgos, decisiones incómodas y pendientes que no deben perderse.
         </m.p>
 

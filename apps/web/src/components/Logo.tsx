@@ -105,28 +105,28 @@ export default function Logo({
 
         <path
           d="M19.6 28.8 23 35 29.2 32.3"
-          stroke="var(--brand-critical, #b88748)"
+          stroke="var(--brand-critical, #D6A25A)"
           strokeWidth="1.55"
           opacity=".78"
           className="velkor-brand-arrow"
         />
         <path
           d="M44.4 28.8 41 35 34.8 32.3"
-          stroke="var(--brand-critical, #b88748)"
+          stroke="var(--brand-critical, #D6A25A)"
           strokeWidth="1.55"
           opacity=".78"
           className="velkor-brand-arrow"
         />
         <path
           d="M28.7 44.2 32 52 35.3 44.2"
-          stroke="var(--brand-critical, #b88748)"
+          stroke="var(--brand-critical, #D6A25A)"
           strokeWidth="1.55"
           opacity=".72"
           className="velkor-brand-arrow"
         />
         <path
           d="M26.2 24H19.8M44.2 24H37.8"
-          stroke="var(--brand-critical, #b88748)"
+          stroke="var(--brand-critical, #D6A25A)"
           strokeWidth="1.35"
           opacity=".62"
           className="velkor-brand-direction"

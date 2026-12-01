@@ -168,7 +168,7 @@ const FALLBACK_CASES: CaseStudy[] = [
       'La reduccion de reglas any/any requiere observacion de trafico antes de bloquear',
     ],
 
-    hex:  '#4878b0',
+    hex:  '#7FA6D6',
     tags: ['FortiGate 100F', 'VLAN', 'SD-WAN', 'IPS/IDS', 'FortiManager', 'Acceso gobernado', 'Segmentación'],
   },
 
@@ -264,7 +264,7 @@ const FALLBACK_CASES: CaseStudy[] = [
       'Los accesos privilegiados requieren dueno operativo, no solo configuracion PIM',
     ],
 
-    hex:  '#3a7858',
+    hex:  '#5FB08A',
     tags: ['Entra ID P2', 'Intune MDM', 'MFA', 'Acceso Condicional', 'PIM', 'Purview DLP', 'NOM-024'],
   },
 
@@ -361,7 +361,7 @@ const FALLBACK_CASES: CaseStudy[] = [
       'Cutover por zonas para evitar perdida de evidencia durante horario comercial',
     ],
 
-    hex:  '#3d88a5',
+    hex:  '#6FB3CC',
     tags: ['Axis 4K', 'NVR centralizado', 'PoE+', 'Axis Camera Station', 'VLAN vigilancia', 'Cat6A'],
   },
 ]
@@ -402,7 +402,7 @@ async function getCasos(): Promise<CaseStudy[]> {
       : a.result
       ? [{ metric: a.result, detail: a.resultSub ?? '' }]
       : [],
-    hex:           a.hex || '#4878b0',
+    hex:           a.hex || '#7FA6D6',
     tags:          Array.isArray(a.tags) ? a.tags : [],
     industry:      a.industry,
     technicalLevel:    a.technicalLevel,

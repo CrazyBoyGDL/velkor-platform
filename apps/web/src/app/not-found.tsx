@@ -1,39 +1,53 @@
 import Link from 'next/link'
+import { ArrowRight, BookOpen, Briefcase, Layers, MessageSquare } from 'lucide-react'
+
+const DESTINOS = [
+  { href: '/servicios', Icon: Layers, title: 'Servicios', desc: 'Redes, identidad y videovigilancia.' },
+  { href: '/casos', Icon: Briefcase, title: 'Casos', desc: 'Proyectos reales con decisiones y resultados.' },
+  { href: '/recursos', Icon: BookOpen, title: 'Guías técnicas', desc: 'Checklists de Fortinet, Intune y CCTV.' },
+  { href: '/contacto', Icon: MessageSquare, title: 'Contacto', desc: 'Respuesta de un ingeniero en menos de 24 h.' },
+]
 
 export default function NotFound() {
   return (
-    <div className="min-h-screen flex items-center justify-center px-4">
-      <div className="text-center max-w-md">
-        {/* Terminal header */}
-        <div className="inline-flex items-center gap-2 mb-8 px-4 py-2 rounded-full border border-noc-red/20 bg-noc-red-bg">
-          <span className="w-1.5 h-1.5 rounded-full bg-noc-red animate-pulse-fast" />
-          <span className="text-noc-red text-xs font-mono tracking-widest">404 // RUTA NO ENCONTRADA</span>
-        </div>
+    <div className="min-h-[70vh] py-16 px-4 sm:px-8">
+      <div className="page-container [--page-measure:48rem]">
+        <div>
+          <span className="label">Error 404</span>
+          <h1 className="text-4xl sm:text-5xl font-semibold text-noc-white mt-3 mb-4 leading-tight">
+            Esta página no existe <span className="text-gradient-amber">o cambió de lugar.</span>
+          </h1>
+          <p className="text-zinc-400 text-lg leading-relaxed mb-8 max-w-xl">
+            Revisa la dirección o elige a dónde quieres ir. Si llegaste desde un enlace nuestro, avísanos y lo corregimos.
+          </p>
 
-        <div className="text-[6rem] font-semibold font-mono leading-none text-surface-border mb-4">
-          404
-        </div>
+          <pre className="mb-10 overflow-x-auto rounded-lg border border-surface-border bg-surface-card p-4 text-sm leading-relaxed text-zinc-300" aria-label="Respuesta del servidor">
+            <code>
+              <span className="text-noc-green">GET</span> /ruta-solicitada{'\n'}
+              <span className="text-noc-red">404</span> Not Found · sin redirección automática
+            </code>
+          </pre>
 
-        <h1 className="text-2xl font-bold text-noc-white mb-3">
-          Recurso no disponible
-        </h1>
-        <p className="text-zinc-500 text-sm mb-8 leading-relaxed">
-          La ruta solicitada no existe en este sistema. Verifica la URL o regresa al inicio.
-        </p>
+          <nav aria-label="Destinos sugeridos" className="grid sm:grid-cols-2 gap-3 mb-10">
+            {DESTINOS.map(({ href, Icon, title, desc }) => (
+              <Link key={href} href={href} className="card group flex items-start gap-4 p-5 hover:border-zinc-500 transition-colors">
+                <span className="inline-flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg border border-[rgba(92,200,224,0.22)] bg-[rgba(92,200,224,0.08)] text-[#5CC8E0]" aria-hidden="true">
+                  <Icon size={20} strokeWidth={1.75} />
+                </span>
+                <span className="flex-1">
+                  <span className="flex items-center gap-1.5 font-semibold text-noc-white">
+                    {title}
+                    <ArrowRight size={16} className="transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+                  </span>
+                  <span className="mt-1 block text-sm text-zinc-400">{desc}</span>
+                </span>
+              </Link>
+            ))}
+          </nav>
 
-        <div className="flex flex-col sm:flex-row gap-3 justify-center">
           <Link href="/" className="btn-amber px-8 py-3">
             Volver al inicio →
           </Link>
-          <Link href="/assessments" className="btn-ghost px-8 py-3">
-            Contactar soporte
-          </Link>
-        </div>
-
-        <div className="mt-10 p-4 rounded-lg bg-surface-card border border-surface-border font-mono text-left text-xs text-zinc-600">
-          <div><span className="text-noc-green">velkor-noc</span><span className="text-zinc-700">@</span><span className="text-amber">prod</span> ~ % <span className="text-zinc-400">GET /ruta-no-encontrada</span></div>
-          <div className="text-noc-red mt-1">→ 404 Not Found</div>
-          <div className="text-zinc-700 mt-1">→ Redirigiendo a dashboard principal…</div>
         </div>
       </div>
     </div>

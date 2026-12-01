@@ -6,7 +6,7 @@ import { reveal as appear } from '@/lib/motion'
 const RISKS = [
   {
     domain:  'Red',
-    color:   '#4878b0',
+    color:   '#7FA6D6',
     title:   'Red plana con demasiada confianza interna',
     body:    'Un equipo comprometido no debe alcanzar servidores y respaldos.',
     control: 'Reglas entre zonas revisables.',
@@ -18,7 +18,7 @@ const RISKS = [
   },
   {
     domain:  'Identidad',
-    color:   '#3a7858',
+    color:   '#5FB08A',
     title:   'Identidad sin contexto suficiente',
     body:    'Una contraseña filtrada no puede abrir sistemas críticos.',
     control: 'MFA, contexto y roles temporales.',
@@ -30,7 +30,7 @@ const RISKS = [
   },
   {
     domain:  'Endpoints',
-    color:   '#3a7858',
+    color:   '#5FB08A',
     title:   'Endpoints fuera de inventario operativo',
     body:    'Ante una vulnerabilidad, el inventario no debe empezar desde cero.',
     control: 'Inventario, MDM y parcheo con dueño.',
@@ -62,12 +62,12 @@ function RiskItem({ risk }: { risk: typeof RISKS[number] }) {
         <p className="text-zinc-500 text-[13px] leading-relaxed">{body}</p>
         <div className="grid gap-3">
           <div className="pl-4" style={{ borderLeft: `1px solid ${color}55` }}>
-            <div className="text-xs font-mono text-zinc-600 mb-1">control mínimo</div>
+            <div className="text-xs font-mono text-zinc-400 mb-1">control mínimo</div>
             <p className="text-zinc-400 text-[12.5px] leading-relaxed">{control}</p>
           </div>
           <div className="hidden sm:grid gap-1.5">
             {signals.slice(0, 1).map((s) => (
-              <span key={s} className="text-xs font-mono leading-snug text-zinc-700">
+              <span key={s} className="text-xs font-mono leading-snug text-zinc-400">
                 {s}
               </span>
             ))}
@@ -97,7 +97,7 @@ export default function RiskExposure() {
             <m.h2 {...appear(0)} className="section-heading mb-4">
               Lo que suele romper la operación no siempre se ve en el dashboard.
             </m.h2>
-            <m.p {...appear(0.010)} className="text-zinc-600 text-sm leading-relaxed max-w-xs">
+            <m.p {...appear(0.010)} className="text-zinc-400 text-sm leading-relaxed max-w-xs">
               Primero ubicamos dónde una falla puede moverse demasiado rápido: red, identidad y equipos.
             </m.p>
           </div>

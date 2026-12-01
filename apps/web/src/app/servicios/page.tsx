@@ -49,7 +49,7 @@ type ServiceModule = {
 const SERVICES: ServiceModule[] = [
   {
     href: '/servicios/ciberseguridad',
-    accent: '#587694',
+    accent: '#8AA6C4',
     eyebrow: 'Redes & ciberseguridad',
     title: 'Segmentación, perímetro y acceso remoto gobernable.',
     summary:
@@ -78,7 +78,7 @@ const SERVICES: ServiceModule[] = [
   },
   {
     href: '/servicios/identidad-acceso',
-    accent: '#3f775c',
+    accent: '#5FB08A',
     eyebrow: 'Identidad & acceso',
     title: 'Acceso condicional y dispositivos confiables.',
     summary:

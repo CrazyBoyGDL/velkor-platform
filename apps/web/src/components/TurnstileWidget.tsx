@@ -180,7 +180,7 @@ export default function TurnstileWidget({
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <div className="label text-xs mb-1">{verificationLabel}</div>
-          <p className="text-xs text-zinc-600 leading-snug">
+          <p className="text-xs text-zinc-400 leading-snug">
             {verificationHelp}
           </p>
         </div>
@@ -216,7 +216,7 @@ export default function TurnstileWidget({
         </div>
       )}
       {status === 'loading' && (
-        <p className="text-xs text-zinc-700 mt-2">Cargando verificación...</p>
+        <p className="text-xs text-zinc-400 mt-2">Cargando verificación...</p>
       )}
     </div>
   )

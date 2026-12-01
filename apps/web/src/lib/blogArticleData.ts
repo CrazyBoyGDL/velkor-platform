@@ -98,7 +98,7 @@ export async function getRelatedBlogPosts(excludeSlug: string): Promise<RelatedP
     excerpt: a.excerpt ?? '',
     category: a.category,
     readTime: a.readTime ?? '',
-    hex: a.hex ?? '#b07828',
+    hex: a.hex ?? '#D29A4C',
   }))
   const seen = new Set<string>()
   return [...getFallbackRelatedPosts(excludeSlug), ...cmsRelated]

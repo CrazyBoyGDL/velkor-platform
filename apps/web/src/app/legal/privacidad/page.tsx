@@ -20,7 +20,7 @@ export default function PrivacyPage() {
         <div className="mb-4">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 text-zinc-600 text-xs font-mono hover:text-zinc-400 transition-colors"
+            className="inline-flex items-center gap-2 text-zinc-400 text-xs font-mono hover:text-zinc-400 transition-colors"
           >
             <svg viewBox="0 0 16 16" fill="currentColor" className="w-3 h-3">
               <path d="M3.828 7H14a1 1 0 110 2H3.828l2.829 2.828a1 1 0 11-1.414 1.414L1 9l-.707-.707L1 7.586 5.243 3.343A1 1 0 016.657 4.757L3.828 7z" />
@@ -34,7 +34,7 @@ export default function PrivacyPage() {
           <h1 className="text-3xl sm:text-4xl font-semibold text-noc-white mb-3">
             Aviso de Privacidad
           </h1>
-          <p className="text-zinc-600 text-xs font-mono">
+          <p className="text-zinc-400 text-xs font-mono">
             Última actualización: {LAST_UPDATED}
           </p>
         </div>
@@ -128,7 +128,7 @@ export default function PrivacyPage() {
         </div>
 
         <div className="mt-12 pt-8 border-t border-surface-border">
-          <p className="text-zinc-600 text-xs font-mono">
+          <p className="text-zinc-400 text-xs font-mono">
             ¿Tienes preguntas?{' '}
             <ProtectedEmail className="text-zinc-400 hover:text-zinc-300 transition-colors" />
           </p>

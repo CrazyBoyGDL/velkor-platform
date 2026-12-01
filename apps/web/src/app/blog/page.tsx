@@ -1,3 +1,4 @@
+import { fallbackCover } from '@/lib/fallbackCovers'
 import type { Metadata } from 'next'
 import { strapi } from '@/lib/strapi'
 import { architectureReferenceHref, asDownloadableArtifacts, asStringArray } from '@/lib/contentEngine'
@@ -77,8 +78,8 @@ async function getPosts(): Promise<BlogPost[]> {
     category: a.category,
     date: formatDate(a.publishedAt),
     readTime: a.readTime ?? '',
-    hex: a.hex ?? '#b07828',
-    coverImage: mediaAsset(a.coverImage, a.coverAlt || a.title),
+    hex: a.hex ?? '#D29A4C',
+    coverImage: mediaAsset(a.coverImage, a.coverAlt || a.title) ?? fallbackCover(a.category, a.slug, a.title),
     coverCaption: a.coverCaption ?? null,
     authorName: a.authorName ?? null,
     reviewedBy: a.reviewedBy ?? null,
@@ -125,7 +126,7 @@ export default async function BlogPage() {
         <div className="text-center">
           <div className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full border border-surface-border bg-surface-card">
             <span className="w-1.5 h-1.5 rounded-full bg-amber animate-pulse-slow" />
-            <span className="text-zinc-600 text-xs font-mono">
+            <span className="text-zinc-400 text-xs font-mono">
               Lecturas seleccionadas · profundidad bajo contexto
             </span>
           </div>

@@ -55,7 +55,7 @@ export default function TrustValidationLayer() {
               </Link>
             </div>
 
-            <div className="text-xs font-mono text-zinc-700 leading-relaxed">
+            <div className="text-xs font-mono text-zinc-400 leading-relaxed">
               {TRUST.engagementModels.join(' · ')}
             </div>
           </div>

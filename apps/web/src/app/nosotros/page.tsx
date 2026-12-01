@@ -7,15 +7,15 @@ import { reveal as fadeUp } from '@/lib/motion'
 import { TRUST } from '@/lib/config'
 
 const STATS = [
-  { val: '2016',  label: 'Experiencia en campo',   color: '#b07828' },
-  { val: '50+',   label: 'Entornos revisados',     color: '#3a7858' },
-  { val: '3',     label: 'Áreas de especialidad',  color: '#4878b0' },
-  { val: '<48h',  label: 'Ruta inicial',           color: '#3d88a5' },
+  { val: '2016',  label: 'Experiencia en campo',   color: '#D29A4C' },
+  { val: '50+',   label: 'Entornos revisados',     color: '#5FB08A' },
+  { val: '3',     label: 'Áreas de especialidad',  color: '#7FA6D6' },
+  { val: '<48h',  label: 'Ruta inicial',           color: '#6FB3CC' },
 ]
 
 const VALUES = [
   {
-    color: '#b07828',
+    color: '#D29A4C',
     title: 'Respuesta inmediata',
     desc: 'Respuesta con contexto técnico. Cuando algo se escala, lo atiende alguien que puede leer la configuración y hablar con el responsable operativo.',
     icon: (
@@ -25,7 +25,7 @@ const VALUES = [
     ),
   },
   {
-    color: '#4878b0',
+    color: '#7FA6D6',
     title: 'Seguridad por diseño',
     desc: 'Primero se corrigen accesos de mayor riesgo, cuentas compartidas y rutas externas. Después se madura la arquitectura sin detener operación.',
     icon: (
@@ -35,7 +35,7 @@ const VALUES = [
     ),
   },
   {
-    color: '#3a7858',
+    color: '#5FB08A',
     title: 'Transparencia total',
     desc: 'Documentación de cambios, decisiones, excepciones y pendientes aceptados. El cliente sabe qué se tocó y qué falta revisar.',
     icon: (
@@ -45,7 +45,7 @@ const VALUES = [
     ),
   },
   {
-    color: '#3d88a5',
+    color: '#6FB3CC',
     title: 'Resultados medibles',
     desc: 'Acordamos criterios de cierre antes de iniciar: evidencia, validación con usuarios y pendientes que quedan bajo dueño interno.',
     icon: (
@@ -58,11 +58,11 @@ const VALUES = [
 
 // Technology specializations — platforms we implement operationally
 const CERTS = [
-  { label: 'Fortinet FortiGate', color: '#4878b0' },
-  { label: 'Microsoft 365',      color: '#3a7858' },
-  { label: 'Intune & Entra ID',  color: '#3a7858' },
-  { label: 'Axis · Hikvision',   color: '#3d88a5' },
-  { label: 'Cisco · HP Aruba',   color: '#4878b0' },
+  { label: 'Fortinet FortiGate', color: '#7FA6D6' },
+  { label: 'Microsoft 365',      color: '#5FB08A' },
+  { label: 'Intune & Entra ID',  color: '#5FB08A' },
+  { label: 'Axis · Hikvision',   color: '#6FB3CC' },
+  { label: 'Cisco · HP Aruba',   color: '#7FA6D6' },
 ]
 
 export default function NosotrosPage() {
@@ -88,7 +88,7 @@ export default function NosotrosPage() {
           {STATS.map(({ val, label, color }) => (
             <div key={label} className="flex flex-col gap-1">
               <div className="text-[2.2rem] font-semibold font-mono leading-none" style={{ color }}>{val}</div>
-              <div className="text-zinc-600 text-xs mt-1">{label}</div>
+              <div className="text-zinc-400 text-xs mt-1">{label}</div>
             </div>
           ))}
         </m.div>

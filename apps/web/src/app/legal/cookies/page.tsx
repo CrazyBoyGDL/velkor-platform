@@ -17,7 +17,7 @@ export default function CookiesPage() {
     <div className="min-h-screen py-16 px-4 sm:px-8">
       <div className="page-container [--page-measure:48rem]">
         <div className="mb-4">
-          <Link href="/" className="inline-flex items-center gap-2 text-zinc-600 text-xs font-mono hover:text-zinc-400 transition-colors">
+          <Link href="/" className="inline-flex items-center gap-2 text-zinc-400 text-xs font-mono hover:text-zinc-400 transition-colors">
             ← Inicio
           </Link>
         </div>
@@ -27,7 +27,7 @@ export default function CookiesPage() {
           <h1 className="text-3xl sm:text-4xl font-semibold text-noc-white mb-3">
             Política de Cookies
           </h1>
-          <p className="text-zinc-600 text-xs font-mono">Última actualización: {LAST_UPDATED}</p>
+          <p className="text-zinc-400 text-xs font-mono">Última actualización: {LAST_UPDATED}</p>
         </div>
 
         <div className="mb-8 p-5 rounded-xl" style={{ background: 'rgba(72,120,176,0.05)', border: '1px solid rgba(72,120,176,0.15)' }}>

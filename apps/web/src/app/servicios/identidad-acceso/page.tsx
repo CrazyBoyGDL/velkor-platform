@@ -69,7 +69,7 @@ const PROBLEMS = [
     desc: 'El 81 % de las brechas comienzan con credenciales robadas. Sin MFA, una sola contraseña comprometida da acceso irrestricto a todo.',
   },
   {
-    hex: '#b07828',
+    hex: '#D29A4C',
     title: 'Dispositivos sin inventario ni política',
     desc: 'Equipos sin MDM pueden acceder a datos corporativos sin que IT lo sepa, sin cifrado y sin posibilidad de borrado remoto.',
   },
@@ -82,32 +82,32 @@ const PROBLEMS = [
 
 const SOLUTIONS = [
   {
-    hex: '#3a7858',
+    hex: '#5FB08A',
     title: 'Cada acceso evalúa contexto — no solo contraseña',
     desc: 'Acceso Condicional: ¿quién es, desde qué dispositivo, desde dónde y con qué riesgo? El acceso se concede o bloquea por política, no por inercia.',
   },
   {
-    hex: '#3a7858',
+    hex: '#5FB08A',
     title: 'Credencial comprometida no alcanza los datos',
     desc: 'MFA obligatorio con Authenticator o FIDO2. Si la contraseña se filtra, el atacante se detiene en la segunda barrera — sin excepción.',
   },
   {
-    hex: '#3a7858',
+    hex: '#5FB08A',
     title: 'Dispositivos sin gestión dejan de tener acceso corporativo',
     desc: 'Intune MDM evalúa cumplimiento antes de que el dispositivo acceda a M365. Un equipo sin cifrado o sin AV activo no llega a los datos, aunque tenga credenciales válidas.',
   },
   {
-    hex: '#3a7858',
+    hex: '#5FB08A',
     title: 'Nuevos empleados acceden al 100% de sus herramientas desde el día uno',
     desc: 'Autopilot + provisioning automático. El equipo llega por mensajería, el usuario lo enciende y en 45 minutos tiene todo configurado sin intervención de IT.',
   },
   {
-    hex: '#3a7858',
+    hex: '#5FB08A',
     title: 'Administradores sin privilegios permanentes — sin superficie de ataque',
     desc: 'PIM just-in-time: los admins elevan permisos cuando los necesitan, por el tiempo justo, con aprobación. Sin cuentas con acceso root las 24 horas.',
   },
   {
-    hex: '#3a7858',
+    hex: '#5FB08A',
     title: 'Datos sensibles que no pueden salir de los canales autorizados',
     desc: 'Purview DLP previene que información de pacientes, contratos o datos financieros salga por correo personal, USB o share externo — sin bloquear el flujo de trabajo normal.',
   },
@@ -184,10 +184,10 @@ export default function IdentidadAccesoPage() {
         {/* Hero */}
         <div
           className="mb-14 pl-5"
-          style={{ borderLeft: '3px solid #3a7858' }}
+          style={{ borderLeft: '3px solid #5FB08A' }}
         >
           <div className="flex items-center gap-3 mb-4">
-            <span className="badge text-xs font-mono" style={{ color: '#5FB08A', backgroundColor: '#3a785818' }}>
+            <span className="badge text-xs font-mono" style={{ color: '#5FB08A', backgroundColor: '#5FB08A18' }}>
               IDENTIDAD & ACCESO
             </span>
             <span className="text-zinc-400 text-xs font-mono">ESPECIALISTAS MICROSOFT</span>
@@ -240,7 +240,7 @@ export default function IdentidadAccesoPage() {
               <div
                 key={title}
                 className="card p-6 hover:border-zinc-600 transition-colors group"
-                style={{ borderLeftColor: '#3a7858', borderLeftWidth: 2 }}
+                style={{ borderLeftColor: '#5FB08A', borderLeftWidth: 2 }}
               >
                 <h3 className="text-noc-white font-semibold text-sm mb-2 group-hover:text-white transition-colors">
                   {title}
@@ -280,8 +280,8 @@ export default function IdentidadAccesoPage() {
         </div>
 
         {/* CTA */}
-        <div className="card p-10 text-center" style={{ borderColor: '#3a785830' }}>
-          <div className="text-xs font-mono text-zinc-600 mb-3">SIGUIENTE PASO</div>
+        <div className="card p-10 text-center" style={{ borderColor: '#5FB08A30' }}>
+          <div className="text-xs font-mono text-zinc-400 mb-3">SIGUIENTE PASO</div>
           <h2 className="text-2xl font-semibold text-noc-white mb-3">
             Auditoría de identidad en 24 horas
           </h2>

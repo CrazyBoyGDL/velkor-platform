@@ -27,7 +27,7 @@ const FALLBACK: Testimonial[] = [
     role: 'Director de Operaciones',
     company: 'Empresa de distribución · Monterrey',
     initials: 'DO',
-    hex: '#b07828',
+    hex: '#D29A4C',
   },
   {
     quote:
@@ -35,7 +35,7 @@ const FALLBACK: Testimonial[] = [
     role: 'Responsable TI',
     company: 'Grupo de salud · CDMX',
     initials: 'RT',
-    hex: '#3a7858',
+    hex: '#5FB08A',
   },
   {
     quote:
@@ -43,7 +43,7 @@ const FALLBACK: Testimonial[] = [
     role: 'Gerente General',
     company: 'Cadena de retail · Guadalajara',
     initials: 'GG',
-    hex: '#3d88a5',
+    hex: '#6FB3CC',
   },
 ]
 
@@ -58,7 +58,7 @@ async function getTestimonials(): Promise<Testimonial[]> {
     role:     a.role,
     company:  a.company,
     initials: a.initials ?? a.role.slice(0, 2).toUpperCase(),
-    hex:      a.hex ?? '#b07828',
+    hex:      a.hex ?? '#D29A4C',
   }))
 }
 
@@ -100,7 +100,7 @@ export default async function TestimonialSection({
               </div>
               <div>
                 <div className="text-zinc-300 text-sm font-semibold">{role}</div>
-                <div className="text-zinc-600 text-xs">{company}</div>
+                <div className="text-zinc-400 text-xs">{company}</div>
               </div>
             </div>
           </div>

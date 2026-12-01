@@ -1,10 +1,15 @@
 'use client'
+
+import { fallbackCover } from '@/lib/fallbackCovers'
 import Image from 'next/image'
 import Link from 'next/link'
 import { m } from 'framer-motion'
 import { reveal as fadeUp } from '@/lib/motion'
 import type { DownloadableArtifact, EngagementType, MaturityLevel, TechnicalCategory, TechnicalLevel } from '@/lib/contentEngine'
 import type { MediaAsset } from '@/lib/strapiMedia'
+
+const coverOf = (p: { coverImage?: MediaAsset | null; category: string; slug: string; title: string }): MediaAsset =>
+  p.coverImage ?? fallbackCover(p.category, p.slug, p.title)
 
 export type BlogPost = {
   slug: string
@@ -67,7 +72,7 @@ function MetadataStrip({ post, compact = false }: { post: BlogPost; compact?: bo
   return (
     <div className={`flex flex-wrap items-center gap-2 ${compact ? 'mb-3' : 'mb-4'}`}>
       {items.slice(0, compact ? 2 : 4).map(item => (
-        <span key={item} className="font-mono text-xs text-zinc-700 px-2 py-0.5 rounded" style={{ background: 'rgba(255,255,255,0.025)', border: '1px solid rgba(255,255,255,0.05)' }}>
+        <span key={item} className="font-mono text-xs text-zinc-400 px-2 py-0.5 rounded" style={{ background: 'rgba(255,255,255,0.025)', border: '1px solid rgba(255,255,255,0.05)' }}>
           {item}
         </span>
       ))}
@@ -85,7 +90,7 @@ export default function BlogList({ posts }: { posts: BlogPost[] }) {
   const briefs = rest.slice(0, 5)
 
   if (!featured) return (
-    <p className="text-zinc-600 text-sm text-center py-12">No hay artículos publicados aún.</p>
+    <p className="text-zinc-400 text-sm text-center py-12">No hay artículos publicados aún.</p>
   )
 
   return (
@@ -96,11 +101,11 @@ export default function BlogList({ posts }: { posts: BlogPost[] }) {
           className="intelligence-brief-featured p-0 overflow-hidden transition-all duration-300 cursor-pointer"
           style={{ borderLeftColor: featured.hex, borderLeftWidth: 3 }}
         >
-          {featured.coverImage && (
+          {coverOf(featured) && (
             <div className="intelligence-brief-media">
               <Image
-                src={featured.coverImage.url}
-                alt={featured.coverImage.alt}
+                src={coverOf(featured).url}
+                alt={coverOf(featured).alt}
                 fill
                 priority
                 sizes="(max-width: 768px) 100vw, 960px"
@@ -113,7 +118,7 @@ export default function BlogList({ posts }: { posts: BlogPost[] }) {
               <span className="badge text-xs" style={{ color: featured.hex, backgroundColor: featured.hex + '20' }}>
                 {featured.category}
               </span>
-              <span className="label text-xs text-zinc-700">ARTÍCULO DESTACADO</span>
+              <span className="label text-xs text-zinc-400">ARTÍCULO DESTACADO</span>
             </div>
             <h2 className="text-noc-white font-semibold text-2xl sm:text-3xl mb-4 leading-tight group-hover:text-amber transition-colors">
               {featured.title}
@@ -124,7 +129,7 @@ export default function BlogList({ posts }: { posts: BlogPost[] }) {
             <MetadataStrip post={featured} />
             {featured.architectureRef && (
               <div className="mb-4">
-                <span className="text-zinc-600 text-xs font-mono">
+                <span className="text-zinc-400 text-xs font-mono">
                   <span style={{ color: featured.hex }}>→</span> Referencia de arquitectura vinculada
                 </span>
               </div>
@@ -136,7 +141,7 @@ export default function BlogList({ posts }: { posts: BlogPost[] }) {
               </div>
             )}
             <div className="flex items-center justify-between">
-              <div className="flex items-center gap-3 text-zinc-600 text-xs font-mono">
+              <div className="flex items-center gap-3 text-zinc-400 text-xs font-mono">
                 <span>{featured.date}</span>
                 <span>·</span>
                 <span>{featured.readTime} de lectura</span>
@@ -165,10 +170,10 @@ export default function BlogList({ posts }: { posts: BlogPost[] }) {
                 <span className="label text-xs">{category} · {readTime}</span>
                 <h2>{title}</h2>
               </div>
-              {post.coverImage && (
+              {coverOf(post) && (
                 <div className="intelligence-brief-row-thumb" aria-hidden="true">
                   <Image
-                    src={post.coverImage.url}
+                    src={coverOf(post).url}
                     alt=""
                     fill
                     sizes="96px"

@@ -69,7 +69,7 @@ const PROBLEMS = [
     desc: 'Resolución insuficiente para identificar personas, sin acceso remoto y grabaciones que se pierden o corrompen sin alertas.',
   },
   {
-    hex: '#b07828',
+    hex: '#D29A4C',
     title: 'Sin analítica de comportamiento',
     desc: 'Solo grabas, no detectas. Las alertas llegan horas después del incidente, cuando ya no hay nada que hacer.',
   },
@@ -82,32 +82,32 @@ const PROBLEMS = [
 
 const SOLUTIONS = [
   {
-    hex: '#3d88a5',
+    hex: '#6FB3CC',
     title: 'Cámaras IP 4K Axis e Hikvision',
     desc: 'Imagen ultraHD con visión nocturna, WDR y rango dinámico para cualquier condición de iluminación. Conectividad PoE+.',
   },
   {
-    hex: '#3d88a5',
+    hex: '#6FB3CC',
     title: 'NVR centralizado multi-sede',
     desc: 'Grabación continua con retención de 30, 60 o 90 días según necesidad. Redundancia RAID y acceso remoto cifrado.',
   },
   {
-    hex: '#3d88a5',
+    hex: '#6FB3CC',
     title: 'Analítica con IA',
     desc: 'Detección de intrusos, conteo de personas, zonas restringidas, reconocimiento de vehículos y alertas de comportamiento.',
   },
   {
-    hex: '#3d88a5',
+    hex: '#6FB3CC',
     title: 'Acceso remoto y app móvil',
     desc: 'Visualización desde app móvil y web con notificaciones push en tiempo real. Consola unificada para todas las sedes.',
   },
   {
-    hex: '#3d88a5',
+    hex: '#6FB3CC',
     title: 'Integración con control de acceso',
     desc: 'Video vinculado a lectores de tarjeta y torniquetes. Correlación de eventos de acceso con imágenes de cámara.',
   },
   {
-    hex: '#3d88a5',
+    hex: '#6FB3CC',
     title: 'Diseño profesional y documentación',
     desc: 'Relevamiento técnico, plano de ubicación de cámaras, cableado PoE+ y entrega de manual de operación.',
   },
@@ -184,10 +184,10 @@ export default function VideovigilanciaPage() {
         {/* Hero */}
         <div
           className="mb-14 pl-5"
-          style={{ borderLeft: '3px solid #3d88a5' }}
+          style={{ borderLeft: '3px solid #6FB3CC' }}
         >
           <div className="flex items-center gap-3 mb-4">
-            <span className="badge text-xs font-mono" style={{ color: '#6FB3CC', backgroundColor: '#3d88a518' }}>
+            <span className="badge text-xs font-mono" style={{ color: '#6FB3CC', backgroundColor: '#6FB3CC18' }}>
               VIDEOVIGILANCIA IP
             </span>
             <span className="text-zinc-400 text-xs font-mono">ESPECIALISTAS AXIS</span>
@@ -240,7 +240,7 @@ export default function VideovigilanciaPage() {
               <div
                 key={title}
                 className="card p-6 hover:border-zinc-600 transition-colors group"
-                style={{ borderLeftColor: '#3d88a5', borderLeftWidth: 2 }}
+                style={{ borderLeftColor: '#6FB3CC', borderLeftWidth: 2 }}
               >
                 <h3 className="text-noc-white font-semibold text-sm mb-2 group-hover:text-white transition-colors">
                   {title}
@@ -280,8 +280,8 @@ export default function VideovigilanciaPage() {
         </div>
 
         {/* CTA */}
-        <div className="card p-10 text-center" style={{ borderColor: '#3d88a530' }}>
-          <div className="text-xs font-mono text-zinc-600 mb-3">SIGUIENTE PASO</div>
+        <div className="card p-10 text-center" style={{ borderColor: '#6FB3CC30' }}>
+          <div className="text-xs font-mono text-zinc-400 mb-3">SIGUIENTE PASO</div>
           <h2 className="text-2xl font-semibold text-noc-white mb-3">
             Diseño de sistema sin costo
           </h2>

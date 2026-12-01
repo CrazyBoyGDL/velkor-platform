@@ -69,7 +69,7 @@ export default function OperationalStoryboard() {
                   <div className="label mb-2">Antes / después</div>
                   <h3 className="text-zinc-100 font-semibold text-lg">Mapa de madurez operativa</h3>
                 </div>
-                <div className="hidden sm:flex items-center gap-2 font-mono text-xs text-zinc-600">
+                <div className="hidden sm:flex items-center gap-2 font-mono text-xs text-zinc-400">
                   <span>riesgo</span>
                   <span className="h-px w-12 bg-white/[0.10]" />
                   <span>control</span>
@@ -103,7 +103,7 @@ export default function OperationalStoryboard() {
                     className="relative py-4 sm:px-4"
                     style={index > 0 ? { borderLeft: '1px solid rgba(255,255,255,0.07)' } : undefined}
                   >
-                    <div className="font-mono text-xs text-zinc-600 mb-3">{number}</div>
+                    <div className="font-mono text-xs text-zinc-400 mb-3">{number}</div>
                     <div className="text-zinc-200 font-semibold text-sm mb-2">{label}</div>
                     <p className="text-zinc-500 text-xs leading-relaxed">{detail}</p>
                   </div>
@@ -117,7 +117,7 @@ export default function OperationalStoryboard() {
                   <div className="label mb-2">Ambiente real sanitizado</div>
                   <h3 className="text-zinc-100 font-semibold text-lg">Notas que normalmente no aparecen en una propuesta</h3>
                 </div>
-                <span className="hidden sm:inline text-xs font-mono text-zinc-700">sin datos sensibles</span>
+                <span className="hidden sm:inline text-xs font-mono text-zinc-400">sin datos sensibles</span>
               </div>
               <div className="grid gap-0">
                 {FIELD_FRAGMENTS.map(([area, observation, decision]) => (
@@ -126,9 +126,9 @@ export default function OperationalStoryboard() {
                     className="grid sm:grid-cols-[0.45fr_1fr_1fr] gap-2 sm:gap-5 py-4"
                     style={{ borderTop: '1px solid rgba(255,255,255,0.045)' }}
                   >
-                    <div className="text-zinc-600 text-xs font-mono">{area}</div>
+                    <div className="text-zinc-400 text-xs font-mono">{area}</div>
                     <div className="text-zinc-400 text-sm leading-relaxed">{observation}</div>
-                    <div className="text-zinc-600 text-xs leading-relaxed">{decision}</div>
+                    <div className="text-zinc-400 text-xs leading-relaxed">{decision}</div>
                   </div>
                 ))}
               </div>

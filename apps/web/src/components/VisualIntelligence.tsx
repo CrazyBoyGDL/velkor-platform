@@ -190,7 +190,7 @@ export function TopologyFragment({
 export function GovernanceCallout({
   title,
   notes,
-  accent = '#3f775c',
+  accent = '#5FB08A',
 }: {
   title: string
   notes: string[]
@@ -223,7 +223,7 @@ export function GovernanceCallout({
 export function ContinuityTrace({
   title,
   steps,
-  accent = '#b88748',
+  accent = '#D6A25A',
 }: {
   title: string
   steps: TraceStep[]
