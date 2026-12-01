@@ -75,6 +75,7 @@ Los colores de servicio (azul, verde, cian) solo como tinte de icono de 20–24 
 | Botones | Primario: barrido de luz una sola vez al hover + elevación 1 px. Secundario: borde `signal` al hover. |
 | Enlaces en texto | Color `signal`, subrayado de 1 px que crece en 220 ms. |
 | Movimiento | Sin bucles infinitos nuevos; todo efecto respeta `prefers-reduced-motion`. |
+| Pintura | Prohibido `filter: blur`, `mix-blend-mode` o `backdrop-filter` en capas de pantalla completa o paneles grandes (solo el encabezado fijo usa blur). Usar fondos semiopacos. |
 
 ## Mensajes y textos
 - Nunca exponer identificadores internos (`mobile-sticky`, `adaptive-cta`) en textos al cliente (p. ej. WhatsApp).
